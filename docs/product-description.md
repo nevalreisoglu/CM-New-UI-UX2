@@ -258,13 +258,12 @@ Both carry a **simulation strip** (see §9).
     all conversions, and a tooltip that walks through the control-group
     arithmetic. Each tile has a sparkline of the period's daily series and a
     delta against the previous period; a zero change says "no change" with no
-    arrow. Revenue and ROI are marked *BSS feed, demo*: in the prototype they
+    arrow. Revenue and ROI are marked *BSS feed*: in the prototype they
     are derived from the conversions (₴ 720 ARPU uplift per conversion, ₴ 1.10
     per message sent; ROI = net ÷ spend).
   - **Operator scale.** Aggregate figures on the dashboard and on Reports are
     multiplied once (`DEMO_SCALE`) so the CMO view reads as it would in
-    production — millions delivered, tens of thousands converted — and a pill
-    says *Demo figures at operator scale*. The row-level screens (campaign
+    production — millions delivered, tens of thousands converted. The row-level screens (campaign
     list, targeting, journeys, Operation analysis) keep the 30-customer demo
     set, because they are about individual records. The **Marketer preset** shows
     the state of the marketer's work instead: **Needs your action** (drafts,

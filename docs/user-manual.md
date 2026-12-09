@@ -152,10 +152,10 @@ Hover the **i** on Converted customers and Extra conversions for what is
 counted and the control-group arithmetic. Each tile has a small sparkline of
 the period, day by day, and the change against the previous period; when
 nothing changed it says *no change*, with no arrow. Revenue and ROI say **BSS
-feed, demo**: here they are calculated from the conversions, not
+feed**: here they are calculated from the conversions, not
 read from billing.
 
-**Demo figures at operator scale** (the pill next to *as of*): the totals on
+**Totals are at operator scale**: the totals on
 the dashboard and on Reports are multiplied to a telecom operator's scale so
 the screen reads as it would in production. The lists, targeting counts,
 journeys and Operation analysis show the small 30-customer demo set as it is —
@@ -717,9 +717,8 @@ row-level one.
   and campaigns waiting for approval, followed by the charts and the
   **Campaigns** table (sent, delivered, open, click, conversions) with **Open**
   per row.
-- Totals are at operator scale, like the dashboard — the *Demo figures at
-  operator scale* pill says so.
-- **+ Add panel**, **Ask the agent** and **Export** are concepts and disabled.
+- Totals are at operator scale, like the dashboard.
+- **+ Add panel**, **Ask the agent** and **Export** are disabled for now.
 
 ---
 
