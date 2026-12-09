@@ -49,7 +49,7 @@ test.describe('dashboard headline strip', () => {
   test('the executive figures read at operator scale and stay consistent', async ({ app }) => {
     await setRole(app, 'cmo');
     await app.locator('.nav button[data-view="dashboard"]').click();
-    await expect(app.locator('#db-card .card-h .pill', { hasText: 'Demo figures at operator scale' })).toHaveCount(1);
+    await expect(app.locator('#db-card .card-h .pill', { hasText: 'Demo figures at operator scale' })).toHaveCount(0);
     const t = await app.$$eval('#db-card .db-hd .tile', (ts) => ts.map((x) => x.innerText));
     const conv = +t[1].match(/([\d,]+)\s+customers/)[1].replace(/,/g, '');
     expect(conv).toBeGreaterThan(20000);

@@ -2,6 +2,9 @@
 
 Version numbers follow the published artifact versions.
 
+## v64 — 9 Dec 2026
+**Concept and demo labels removed from Dashboard and Reports** (decision X12). The *Demo figures at operator scale* pill (both pages), the *concept* pill and the "Concept for the flexible dashboard…" sentence on Reports, "(concept)" on the dashboard intro, the "Concept" tooltips on the disabled buttons and ", demo" after *BSS feed* are gone. The figures themselves are unchanged. The user manual is reworded to match; `dashboard.spec.js` now asserts the pill is absent.
+
 ## v63 — 18 Nov 2026
 **Demo Telco: a sample operator website for web self-care and web push** (decision X11).
 - The sender site serves a fictional operator's website at `/telco/`: a home page with a plan builder, ready-made plans and perks, and **My account** with a one-button test sign-in (no credentials).
