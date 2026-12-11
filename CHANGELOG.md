@@ -2,6 +2,13 @@
 
 Version numbers follow the published artifact versions.
 
+## v66 — 11 Dec 2026
+**Campaign type on the creation screen; Loyalty and Universal** (decision C25).
+- Campaign types are **Offer, Information, Loyalty, Universal**. *Create your campaign* has an optional **Campaign type** row; a goal selects the type and the marketer can pick another.
+- The type chip in the editor header is a button that opens the four types. Only Information skips the Offer step. The campaign list's Type filter shows all four.
+- Survey and Event stay out as types (a survey is content, an event starts a journey).
+- Tests: a new spec in `campaign.spec.js`. Manual, product description and decisions updated.
+
 ## v65 — 11 Dec 2026
 **Optional goal and reach; push and pull in one campaign** (decisions C23, C24).
 - *Create your campaign*: only the name is required. *What is it for?* and *How will it reach people?* are marked optional, no reach card is preselected, a second click clears a card, and both reach cards can be chosen.

@@ -445,7 +445,8 @@ pre.code{margin:0;background:var(--brand-navy);color:#E6E6F0;border-radius:6px;p
 .kpi{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink-2)}
 .kpi b{color:var(--ink)}
 .typechip{display:inline-block;border-radius:3px;padding:1px 7px;font-size:11.5px;font-weight:600}
-.typechip.Offer{background:var(--t-offer);color:var(--t-offer-i)} .typechip.Information{background:var(--t-delivery);color:var(--t-delivery-i)} .typechip.Event{background:var(--t-wait);color:var(--t-wait-i)} .typechip.Survey{background:var(--t-cond);color:var(--t-cond-i)}
+.typechip.Offer{background:var(--t-offer);color:var(--t-offer-i)} .typechip.Information{background:var(--t-delivery);color:var(--t-delivery-i)} button.typechip{border:0;cursor:pointer;font-family:inherit;line-height:inherit} button.typechip::after{content:" ▾";font-weight:400} button.typechip:hover{box-shadow:inset 0 0 0 1px currentColor}
+.typechip.Loyalty{background:var(--t-wait);color:var(--t-wait-i)} .typechip.Universal{background:var(--t-cond);color:var(--t-cond-i)} .typechip.Event{background:var(--t-wait);color:var(--t-wait-i)} .typechip.Survey{background:var(--t-cond);color:var(--t-cond-i)}
 .pager{display:flex;gap:4px;justify-content:center;padding:8px 20px 16px}
 .pager button{border:1px solid var(--line);background:#fff;border-radius:4px;width:28px;height:28px;font-size:12px;color:var(--ink-2)}
 .pager button.on{background:var(--orange);border-color:var(--orange);color:#fff}
@@ -954,6 +955,7 @@ body{font-size:14px;line-height:1.43}
 .cc-name label{font-size:13px}.cc-name input{height:52px;font-size:18px;padding:0 14px}
 .cc-l{font-size:16px;line-height:24px;font-weight:500;color:var(--green-ink);margin-bottom:10px}.cc-l small{font-size:12.5px;font-weight:400;color:var(--ink-3)}
 .cc-sec>small{display:block;margin-top:8px;color:var(--ink-3);font-size:12px}
+.cc-types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .cc-obj{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 .cc-reach{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .cc-trig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -1733,7 +1735,7 @@ A program is the business initiative campaigns and journeys belong to.
 ## Building a campaign
 
 **Campaign** in the menu opens the **Campaign List**: a search box, **Type**
-chips (All · Offer · Information), **Status** chips (All · Active · Draft · Pending
+chips (All · Offer · Information · Loyalty · Universal), **Status** chips (All · Active · Draft · Pending
 approval · Expired) and **Advanced filters** for category, campaign brand (when
 the admin has turned it on), datamart, delivery status, created by and the
 start and end dates. Each row shows how ready the campaign is to submit as a
@@ -1754,11 +1756,15 @@ opens Operation analysis filtered to it. **+ New campaign** starts a new one.
    campaign type and category for you: Informational is an Information campaign
    (no Offer step), the other four are Offer campaigns filed under their category.
    You are not asked for type, category or sub-category again.
-3. **How will it reach people?** — optional, and nothing is chosen for you.
+3. **Campaign type** — optional. **Offer**, **Information**, **Loyalty** or
+   **Universal**. Picking a goal selects the type for you; click another card
+   if it should be different. Left empty, the campaign starts as an Offer
+   campaign. Only an Information campaign has no Offer step.
+4. **How will it reach people?** — optional, and nothing is chosen for you.
    **We send it** (push: SMS, e-mail, push, telemarketing), **The customer sees
    it when they come** (pull: in-app, self-care, chatbot), both, or neither.
    You pick the exact channels in the Info step.
-4. **Start building** — creates the draft and opens the editor on **Info**,
+5. **Start building** — creates the draft and opens the editor on **Info**,
    with the steps across the top.
 
 Below that, **Start from a template** opens a copy of one of your three most
@@ -1814,10 +1820,12 @@ An **Information** campaign has nothing to offer, so the Offer step leaves the
 path: the stepper shows seven steps and runs from Targeting straight to Channel
 & content, and *Ready to submit* counts five.
 
-**The header** shows the status, the campaign type (**Offer** or
-**Information**) and the goal — **Goal: Retention**, for example. Click the goal
-chip to change it; a campaign opened with *Skip* reads **Set goal** until you
-pick one. Changing the goal changes the type and category with it.
+**The header** shows the status, the campaign type (**Offer**, **Information**,
+**Loyalty** or **Universal**) and the goal — **Goal: Retention**, for example.
+Click the type chip to choose another type. Click the goal chip to change the
+goal; a campaign opened with *Skip* reads **Set goal** until you pick one.
+Changing the goal sets the type and category it suggests; the type can then be
+changed again.
 
 Each step opens with a heading that says what it is for — *Tell us about your
 campaign*, *Who will you reach?*, *What will you offer?*, *How will you reach
@@ -2470,7 +2478,10 @@ const CAMPAIGNS = [
   {id:'372',name:'High-Value Gamers Content Plus Value Pack',type:'Offer',status:'Active',category:'Upsell',sub:'Content',label:'ETIYA',program:'',createdBy:DEMO_USERS.analyst2,updatedBy:DEMO_USERS.analyst2,created:'2026-08-06',updated:'2026-08-06',start:'2026-08-10T00:00',end:'2026-10-31T23:59',datamart:'Main DataMart',cg:'No Control Group',presend:'7 days',priority:5,cbd:true,alarms:false,objective:'',desc:'',strategy:'Manual',lists:[{id:'ML-2402',mode:'Include'}],offers:['OFR-1043'],channels:['email'],contents:['EML-212'],sortCol:'',sortDir:''},
   {id:'365',name:'ecm_auto_Campaign20260807478',type:'Information',status:'Expired',category:'Test',sub:'Automation',label:'ETIYA',program:'',createdBy:DEMO_USERS.growth,updatedBy:'',created:'2026-08-07',updated:'2026-08-07',start:'2026-08-07T00:00',end:'2026-08-07T23:59',datamart:'Main DataMart',cg:'No Control Group',presend:'1 day',priority:1,cbd:true,alarms:false,objective:'',desc:'',strategy:'Manual',lists:[],offers:[],channels:['sms'],contents:['SMS-310'],sortCol:'',sortDir:''},
 ];
-const CAMP_TYPES=['Offer','Information'];
+const CAMP_TYPES=['Offer','Information','Loyalty','Universal'];
+/* What each campaign type is (decision C25). Only Information has no Offer step. */
+const CAMP_TYPE_INFO={Offer:'Carries an offer or a promo code',Information:'Tells customers something — no Offer step',Loyalty:'Rewards existing customers — points, tiers, gifts',Universal:'A general campaign that fits none of the others'};
+const campOffers=c=>c.type!=='Information';
 const CAMP_CATS={Retention:['Package renewal','Top-up','Assisted','Streaming'],Upsell:['Data add-on','5G','Content'],Onboarding:['Welcome','App adoption'],'Win-back':['Discount'],Experience:['NPS'],Test:['Automation']};
 const CAMP_LABELS=['KYIVSTAR-DEMO','ETIYA','B2B','PARTNER'];
 /* meeting 3: optional Info fields are configuration (per customer / version); single-brand customers never see the brand field */
@@ -3553,12 +3564,12 @@ function campBlank(){ const nid=String(Math.max(...CAMPAIGNS.map(c=>parseInt(c.i
 function campCopy(id){ const src=CAMPAIGNS.find(x=>x.id===id); campOpen(null); Object.assign(campDraft,JSON.parse(JSON.stringify({type:src.type,goal:campGoal(src),label:src.label,category:src.category,sub:src.sub,cg:src.cg,presend:src.presend,program:src.program,objective:src.objective,desc:src.desc,lists:src.lists,strategy:src.strategy,offers:src.offers,channels:src.channels,contents:src.contents,plans:src.plans.map(p=>Object.assign({},p,{status:'Draft'})),eventDriven:src.eventDriven,promo:src.promo,rules:src.rules,sched:src.sched,rulesMode:src.rulesMode,override:src.override,priority:src.priority})),{name:src.name+' (copy)'}); renderCampaigns(); toast('Campaign copied',`Settings of ${src.id} copied into a new draft — rename and adjust.`); }
 /* New campaign starts on a centred creation screen (decision C9): name, objective, push or pull, one CTA.
    The stepper appears only once the draft exists. campOpen(null) still goes straight to the form. */
-let ccObj='', ccReach=[];
+let ccObj='', ccReach=[], ccType='';
 /* The goal is asked once, on the creation screen, and carries the campaign type, category and
    sub-category with it — the Info step shows the goal, not the three fields (decision C13). */
 const CAMP_GOAL={'Acquisition':{type:'Offer',category:'Onboarding',sub:'Welcome'},'Upsell / Cross-sell':{type:'Offer',category:'Upsell',sub:'Data add-on'},
   'Retention':{type:'Offer',category:'Retention',sub:'Package renewal'},'Winback':{type:'Offer',category:'Win-back',sub:'Discount'},'Informational':{type:'Information'}};
-function campGoal(c){ if(c.goal!==undefined) return c.goal; if(c.type!=='Offer') return 'Informational';
+function campGoal(c){ if(c.goal!==undefined) return c.goal; if(c.type==='Information') return 'Informational';
   return {Onboarding:'Acquisition',Upsell:'Upsell / Cross-sell',Retention:'Retention','Win-back':'Winback'}[c.category]||''; }
 function campSetGoal(c,g){ c.goal=g; Object.assign(c,CAMP_GOAL[g]||{}); }
 const CC_OBJ=[
@@ -3570,7 +3581,7 @@ const CC_OBJ=[
 const CC_REACH=[
   ['push','We send it','SMS, e-mail, push or a call — it goes out on a schedule.','<path d="M4 12l16-8-6 16-3-7z"/>','sms'],
   ['pull','The customer sees it when they come','In the app, on self-care or in the chatbot — nothing is sent.','<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 17h2"/>','inapp']];
-function campCreate(){ campVisited=new Set(); campLeft=new Set(); campLastStep=null; campSubmitTried=false; campMode='create'; campSel=null; campStep=0; campDraft=campBlank(); campSavedAt=''; ccObj=''; ccReach=[]; renderCampaigns(); }
+function campCreate(){ campVisited=new Set(); campLeft=new Set(); campLastStep=null; campSubmitTried=false; campMode='create'; campSel=null; campStep=0; campDraft=campBlank(); campSavedAt=''; ccObj=''; ccReach=[]; ccType=''; renderCampaigns(); }
 function renderCampCreate(card){ const c=campDraft; const ic=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
   const recent=[...CAMPAIGNS].sort((a,b)=>(b.updated||'').localeCompare(a.updated||'')).slice(0,3);
   card.innerHTML=`<div class="cc-top"><button class="btn sm outline" id="camp-back">‹ Campaign list</button></div>
@@ -3578,6 +3589,8 @@ function renderCampCreate(card){ const c=campDraft; const ic=d=>`<svg viewBox="0
     <div class="cc-hd"><h2>Create your campaign</h2><p>Give it a name to start — the goal and how it reaches people can be chosen now or later.</p></div>
     <div class="fld cc-name"><label for="cc-name" class="req">Campaign name</label><input id="cc-name" data-k="name" maxlength="100" value="${esc(c.name)}" placeholder="e.g. Package renewal — SMS offer" autocomplete="off"></div>
     <div class="cc-sec"><div class="cc-l">What is it for? <small>— optional</small></div><div class="cc-obj">${CC_OBJ.map(([k,d,svg])=>`<button type="button" class="cc-card ${ccObj===k?'on':''}" data-obj="${k}" aria-pressed="${ccObj===k}">${ic(svg)}<b>${k}</b><span>${d}</span></button>`).join('')}</div></div>
+    <div class="cc-sec"><div class="cc-l">Campaign type <small>— optional</small></div><div class="cc-types">${CAMP_TYPES.map(t=>`<button type="button" class="cc-card ${ccType===t?'on':''}" data-cctype="${t}" aria-pressed="${ccType===t}"><b>${t}</b><span>${CAMP_TYPE_INFO[t]}</span></button>`).join('')}</div>
+      <small>A goal picks the type for you — change it here if it should be another. Left empty, the campaign starts as an Offer campaign.</small></div>
     <div class="cc-sec"><div class="cc-l">How will it reach people? <small>— optional, pick one or both</small></div><div class="cc-reach">${CC_REACH.map(([k,t,d,svg])=>`<button type="button" class="cc-card ${ccReach.includes(k)?'on':''}" data-reach="${k}" aria-pressed="${ccReach.includes(k)}">${ic(svg)}<b>${t}</b><span>${d}</span></button>`).join('')}</div>
       <small>A campaign can send and be shown at the same time. You pick the exact channels in the next step.</small></div>
     <div class="cc-go"><button class="btn primary" id="cc-start">Start building</button><button class="cc-skip" id="cc-skip">Skip — go straight to the form</button></div>
@@ -3587,13 +3600,14 @@ function renderCampCreate(card){ const c=campDraft; const ic=d=>`<svg viewBox="0
   const nm=card.querySelector('#cc-name'); nm.oninput=()=>{ c.name=nm.value; }; nm.onkeydown=e=>{ if(e.key==='Enter') card.querySelector('#cc-start').click(); };
   if(document.activeElement===document.body||!card.contains(document.activeElement)) setTimeout(()=>{ if(campMode==='create'&&document.body.contains(nm)&&!document.querySelector('.tour-card')) nm.focus(); },0);
   const rer=()=>{ renderCampCreate(card); const i=card.querySelector('#cc-name'); if(i) i.blur(); };
-  card.querySelectorAll('[data-obj]').forEach(b=>b.onclick=()=>{ ccObj=ccObj===b.dataset.obj?'':b.dataset.obj; rer(); });
+  card.querySelectorAll('[data-obj]').forEach(b=>b.onclick=()=>{ ccObj=ccObj===b.dataset.obj?'':b.dataset.obj; if(ccObj) ccType=CAMP_GOAL[ccObj].type; rer(); });
+  card.querySelectorAll('[data-cctype]').forEach(b=>b.onclick=()=>{ ccType=ccType===b.dataset.cctype?'':b.dataset.cctype; rer(); });
   card.querySelectorAll('[data-reach]').forEach(b=>b.onclick=()=>{ const k=b.dataset.reach; ccReach=ccReach.includes(k)?ccReach.filter(x=>x!==k):[...ccReach,k]; rer(); });
   card.querySelector('#camp-back').onclick=()=>{ campMode='list'; renderCampaigns(); };
   card.querySelector('#cc-skip').onclick=()=>campOpen(null);
   card.querySelectorAll('[data-cctpl]').forEach(b=>b.onclick=()=>campCopy(b.dataset.cctpl));
   card.querySelector('#cc-start').onclick=()=>{ if(!c.name.trim()){ toast('Name is required','Give the campaign a name your team will recognise.','bad'); nm.focus(); return; }
-    if(ccObj) campSetGoal(c,ccObj); c.channels=CC_REACH.filter(x=>ccReach.includes(x[0])).map(x=>x[4]); syncPlans(c);
+    if(ccObj) campSetGoal(c,ccObj); if(ccType) c.type=ccType; c.channels=CC_REACH.filter(x=>ccReach.includes(x[0])).map(x=>x[4]); syncPlans(c);
     campMode='detail'; campStep=0; renderCampaigns(); };
 }
 function campOpen(id){ campVisited=new Set(); campLeft=new Set(); campLastStep=null; campSubmitTried=false; campMode='detail'; campSel=id; campStep=0; campDraft=id?JSON.parse(JSON.stringify(CAMPAIGNS.find(c=>c.id===id))):campBlank(); campSavedAt=''; renderCampaigns(); }
@@ -3602,7 +3616,7 @@ let campSavedAt='', tgQ='', tgGrp='';
 const CAMP_STEPS=['Info','Targeting','Offer','Channel & content','Communication rules','Schedule','Approval','Summary'];
 /* one marketing-toned heading per step (decision C10); the stepper labels above stay short and unchanged */
 const CAMP_STEP_H=['Tell us about your campaign','Who will you reach?','What will you offer?','How will you reach them?','Set the ground rules','When will it go out?','Send it for approval','Ready to launch'];
-const campStepsFor=c=>CAMP_STEPS.map((s,i)=>({i,s,skip:i===2&&c.type!=='Offer'}));
+const campStepsFor=c=>CAMP_STEPS.map((s,i)=>({i,s,skip:i===2&&!campOffers(c)}));
 /* Readiness = "ready to submit" (decision C17): six items the maker completes, five for an
    Information campaign. Approval is the approver's action, so it is a state (campApproval), not an item.
    Each item carries what is missing, in plain words, with the step and field it lives in. */
@@ -3612,14 +3626,14 @@ function campReady(c){
   const a=campAudience(c); const chs=c.channels||[]; const s=c.sched||{};
   const info=[]; if(!(c.name||'').trim()) info.push({t:'Give the campaign a name',step:0,sel:'[data-k="name"]'}); if(!c.start) info.push({t:'Set the start date',step:0,sel:'[data-k="start"]'}); if(!c.end) info.push({t:'Set the end date',step:0,sel:'[data-k="end"]'}); if(!chs.length) info.push({t:'Pick at least one channel',step:0,sel:'.chgrp'});
   const tg=[]; if(!(c.lists||[]).some(l=>l.mode==='Include')) tg.push({t:'Include at least one segment',step:1,sel:'.tg .box + .box'}); else if(a.count!==null&&a.count<1) tg.push({t:'The target has no customers left after exclusions',step:1,sel:'.tg .box + .box'});
-  const of=[]; if(c.type==='Offer'&&c.strategy!=='NBO'&&!(c.offers||[]).length) of.push({t:'Add an offer, or choose Next Best Offer',step:2,sel:'.tcards'});
+  const of=[]; if(campOffers(c)&&c.strategy!=='NBO'&&!(c.offers||[]).length) of.push({t:'Add an offer, or choose Next Best Offer',step:2,sel:'.tcards'});
   const ct=[]; if(!chs.length) ct.push({t:'Pick a channel in Info, then write its content',step:3}); else chs.forEach(ch=>{ const i=(c.plans||[]).findIndex(p=>p.ch===ch); ct.push(...(i<0?planMissing(planBlank(c,ch),-1).map(m=>({t:m.t,step:3})):planMissing(c.plans[i],i))); });
   const ru=[]; if(!c.rulesMode) ru.push({t:'Choose how the rules apply',step:4,sel:'#camp-rmode'});
   const sc=[]; if(!s.trigger) sc.push({t:'Choose Run now or Schedule',step:5,sel:'#camp-strig'}); else if(s.trigger==='Schedule'){ if(s.type==='Once'&&!s.date) sc.push({t:'Schedule: pick the date',step:5,sel:'[data-sk="date"]'}); if(!s.time) sc.push({t:'Schedule: set the time',step:5,sel:'[data-sk="time"]'}); if(s.type==='Weekly'&&!(s.days||[]).length) sc.push({t:'Schedule: pick at least one day',step:5,sel:'[data-day]'}); }
   const items=[
     {k:'info',step:0,l:'Name, period and channels',miss:info},
     {k:'target',step:1,l:'Target audience',miss:tg},
-    {k:'offer',step:2,l:c.type==='Offer'?'Offer'+(c.promo&&c.promo.code?' · promo code':''):'Offer (Information campaign — skipped)',miss:of,na:c.type!=='Offer'},
+    {k:'offer',step:2,l:campOffers(c)?'Offer'+(c.promo&&c.promo.code?' · promo code':''):'Offer (Information campaign — skipped)',miss:of,na:!campOffers(c)},
     {k:'content',step:3,l:'Content for every channel',miss:ct},
     {k:'rules',step:4,l:c.rulesMode==='standard'?'Rules chosen · standard':c.rulesMode==='custom'?'Rules chosen · customised':'Rules chosen',miss:ru},
     {k:'sched',step:5,l:s.trigger?'Schedule chosen · '+planSchedText(c):'Schedule chosen',miss:sc}
@@ -3655,7 +3669,7 @@ function campMarkMissing(card){ card.querySelectorAll('.miss').forEach(el=>{ el.
   if(!(campLeft.has(campStep)||campSubmitTried)) return; const r=campReady(campDraft);
   r.missing.filter(m=>m.step===campStep&&m.sel).forEach(m=>{ const el=card.querySelector(m.sel); if(!el) return; const f=el.closest('.fld')||el; f.classList.add('miss'); if(f.classList.contains('fld')) f.setAttribute('data-miss',m.t); }); }
 /* Go to the step (and field) a missing item lives in. */
-function campGoMissing(card,step,sel){ const c=campDraft; campStep=(step===2&&c.type!=='Offer')?3:step; renderCampDetail(card);
+function campGoMissing(card,step,sel){ const c=campDraft; campStep=(step===2&&!campOffers(c))?3:step; renderCampDetail(card);
   if(sel){ const el=card.querySelector(sel); if(el){ el.scrollIntoView({block:'center'}); const f=el.matches('input,textarea,select')?el:el.querySelector('input,textarea,select,button'); if(f) f.focus({preventScroll:true}); const box=el.closest('.fld')||el; box.classList.remove('flash'); void box.offsetWidth; box.classList.add('flash'); } } }
 function campMissingList(r){ return `<ul>${r.missing.map(m=>`<li><a data-goto="${m.step}" data-sel="${esc(m.sel||'')}">${esc(m.t)}</a> <small>· ${CAMP_STEPS[m.step]}</small></li>`).join('')}</ul>`; }
 function campBindGoto(root,card,after){ root.querySelectorAll('[data-goto]').forEach(a=>a.onclick=()=>{ if(after) after(); campGoMissing(card,+a.dataset.goto,a.dataset.sel); }); }
@@ -3668,9 +3682,16 @@ function campMissModal(card){ const r=campReady(campDraft); let m=document.getEl
    opens this popover (decision C15). Skip-created campaigns read "Set goal". */
 function campGoalPop(card,chip){ const c=campDraft; let pop=document.getElementById('camp-goalpop'); if(pop){ pop.remove(); chip.setAttribute('aria-expanded','false'); return; }
   const g=campGoal(c); pop=document.createElement('div'); pop.className='goalpop'; pop.id='camp-goalpop'; pop.setAttribute('role','menu');
-  pop.innerHTML=`<div class="gh">What is this campaign for? It sets the campaign type and category.</div>`+CC_OBJ.map(([k,d])=>`<button type="button" role="menuitemradio" aria-checked="${g===k}" class="${g===k?'on':''}" data-goal="${k}">${k}<small>${d}${k==='Informational'?' — Information campaign, no Offer step':''}</small></button>`).join('');
+  pop.innerHTML=`<div class="gh">What is this campaign for? It suggests the campaign type and category.</div>`+CC_OBJ.map(([k,d])=>`<button type="button" role="menuitemradio" aria-checked="${g===k}" class="${g===k?'on':''}" data-goal="${k}">${k}<small>${d}${k==='Informational'?' — Information campaign, no Offer step':''}</small></button>`).join('');
   document.body.appendChild(pop); const r=chip.getBoundingClientRect(); pop.style.top=(r.bottom+6)+'px'; pop.style.left=Math.max(8,Math.min(r.left,innerWidth-pop.offsetWidth-8))+'px'; chip.setAttribute('aria-expanded','true');
-  pop.querySelectorAll('[data-goal]').forEach(b=>b.onclick=()=>{ campSetGoal(c,b.dataset.goal); pop.remove(); if(c.type!=='Offer'&&campStep===2) campStep=3; renderCampDetail(card); toast('Goal set',`${b.dataset.goal} — ${c.type} campaign${c.type==='Offer'?' · '+c.category:''}.`); });
+  pop.querySelectorAll('[data-goal]').forEach(b=>b.onclick=()=>{ campSetGoal(c,b.dataset.goal); pop.remove(); if(!campOffers(c)&&campStep===2) campStep=3; renderCampDetail(card); toast('Goal set',`${b.dataset.goal} — ${c.type} campaign${campOffers(c)?' · '+c.category:''}.`); });
+  const close=e=>{ if(e.type==='keydown'&&e.key!=='Escape') return; if(e.type==='mousedown'&&(pop.contains(e.target)||chip.contains(e.target))) return; pop.remove(); chip.setAttribute('aria-expanded','false'); document.removeEventListener('mousedown',close,true); document.removeEventListener('keydown',close,true); };
+  setTimeout(()=>{ document.addEventListener('mousedown',close,true); document.addEventListener('keydown',close,true); },0); }
+function campTypePop(card,chip){ const c=campDraft; let pop=document.getElementById('camp-typepop'); if(pop){ pop.remove(); chip.setAttribute('aria-expanded','false'); return; }
+  pop=document.createElement('div'); pop.className='goalpop'; pop.id='camp-typepop'; pop.setAttribute('role','menu');
+  pop.innerHTML=`<div class="gh">Campaign type. The goal suggests one; you can choose another.</div>`+CAMP_TYPES.map(t=>`<button type="button" role="menuitemradio" aria-checked="${c.type===t}" class="${c.type===t?'on':''}" data-ctype="${t}">${t}<small>${CAMP_TYPE_INFO[t]}</small></button>`).join('');
+  document.body.appendChild(pop); const r=chip.getBoundingClientRect(); pop.style.top=(r.bottom+6)+'px'; pop.style.left=Math.max(8,Math.min(r.left,innerWidth-pop.offsetWidth-8))+'px'; chip.setAttribute('aria-expanded','true');
+  pop.querySelectorAll('[data-ctype]').forEach(b=>b.onclick=()=>{ c.type=b.dataset.ctype; pop.remove(); if(!campOffers(c)&&campStep===2) campStep=3; renderCampDetail(card); toast('Campaign type set',`${c.type} — ${CAMP_TYPE_INFO[c.type]}.`); });
   const close=e=>{ if(e.type==='keydown'&&e.key!=='Escape') return; if(e.type==='mousedown'&&(pop.contains(e.target)||chip.contains(e.target))) return; pop.remove(); chip.setAttribute('aria-expanded','false'); document.removeEventListener('mousedown',close,true); document.removeEventListener('keydown',close,true); };
   setTimeout(()=>{ document.addEventListener('mousedown',close,true); document.addEventListener('keydown',close,true); },0); }
 function readyHtml(c,compact){ const r=campReady(c); const pct=Math.round(100*r.done/r.total);
@@ -3716,7 +3737,7 @@ const tsCascade=cust=>cust.pref[0]||'sms';
 function tsFromCampaign(c,cust){ const out={msgs:[],offers:[],other:[]};
   (c.plans||[]).forEach(p=>{ const k=tsSurfOf(p.ch); if(!k){ out.other.push(chName(p.ch)); return; }
     out.msgs.push({surf:k,ch:p.ch,label:chName(p.ch),item:planFilled(p)&&p.content?planItem(p,cust,'A'):null}); });
-  if(c.type==='Offer') out.offers=c.strategy==='NBO'?[{o:tsNbo(cust),why:'Picked for you by Next Best Offer'}]:(c.offers||[]).map(id=>({o:OFFERS.find(x=>x.id===id),why:esc(c.name)})).filter(x=>x.o);
+  if(campOffers(c)) out.offers=c.strategy==='NBO'?[{o:tsNbo(cust),why:'Picked for you by Next Best Offer'}]:(c.offers||[]).map(id=>({o:OFFERS.find(x=>x.id===id),why:esc(c.name)})).filter(x=>x.o);
   return out; }
 function tsFromJourney(j,cust){ const out={msgs:[],offers:[],other:[]};
   j.nodes.forEach(n=>{
@@ -3757,7 +3778,7 @@ function tsRender(){ const st=tsState; if(!st) return; const cust=CUSTOMERS.find
   { const pulls=by('web').filter(m=>m.item), wp=pulls.filter(m=>m.ch==='webpush'), cards=pulls.filter(m=>m.ch!=='webpush'), offers=data.offers;
     const any=offers.length||pulls.length;
     const R=t=>resolveParams(t,cust,true);
-    surf.web={state:any?'ok':'none',why:any?`Visible when ${esc(cust.name)} signs in`:(isCamp?(src.type==='Offer'?'No offer picked yet — choose one in the Offer step':'An Information campaign shows nothing on the website'):'No offer or website step in this journey'),
+    surf.web={state:any?'ok':'none',why:any?`Visible when ${esc(cust.name)} signs in`:(isCamp?(campOffers(src)?'No offer picked yet — choose one in the Offer step':'An Information campaign shows nothing on the website'):'No offer or website step in this journey'),
       html:any?`${wp.map(m=>`<div class="ts-wpush"><div class="app">www.example.com · now</div><b>${R(m.item.title)}</b>${R(m.item.variants.en||'')}</div>`).join('')}
         <div class="ts-site"><div class="ts-nav"><span class="lg"><i></i>Demo Telco</span><span>My plan</span><span>Offers</span></div>
         <div class="ts-hi">Hi ${esc(cust.name)}<small>${esc(r.PLAN||'')} plan</small></div>
@@ -3977,7 +3998,7 @@ function renderCampList(card){
   card.querySelectorAll('.pager button').forEach(b=>b.onclick=()=>{ campPage=+b.dataset.p; renderCampList(card); });
 }
 function renderCampDetail(card){
-  const c=campDraft; const gp=document.getElementById('camp-goalpop'); if(gp) gp.remove(); const steps=campStepsFor(c); if(c.type!=='Offer'&&campStep===2) campStep=3; campVisited.add(campStep);
+  const c=campDraft; ['camp-goalpop','camp-typepop'].forEach(id=>{ const gp=document.getElementById(id); if(gp) gp.remove(); }); const steps=campStepsFor(c); if(!campOffers(c)&&campStep===2) campStep=3; campVisited.add(campStep);
   c.approvals=c.approvals||[]; if(campLastStep!==null&&campLastStep!==campStep) campLeft.add(campLastStep); campLastStep=campStep;
   const a=campAudience(c);
   const sel=(k,label,opts,req)=>`<div class="fld"><label class="${req?'req':''}">${label}${TIPS[k]?tip(TIPS[k]):''}</label><select data-k="${k}">${opts.map(o=>`<option ${String(c[k])===String(o)?'selected':''}>${esc(o)}</option>`).join('')}</select></div>`;
@@ -4050,12 +4071,12 @@ function renderCampDetail(card){
   else { const u=campUsedBy(c.id); const rs=campReady(c); body=`<div class="b4sub${rs.missing.length?'':' ok'}" id="camp-b4sub">${rs.missing.length?`<h3>Before you can submit <span class="pill warn">${rs.missing.length} to do</span></h3>${campMissingList(rs)}`:`<h3><span class="pill ok">✓</span> Ready to submit</h3><small>Every part a marketer completes is done. Approval: ${rs.approval.toLowerCase()}.</small>`}</div>
     <div class="form2" style="padding-top:14px">
       <dl class="kv"><dt>Campaign</dt><dd><b>${c.id}</b> · ${esc(c.name)||'<i>unnamed</i>'}</dd><dt>Type</dt><dd><span class="typechip ${c.type}">${c.type}</span> ${CAMP_CFG.multiBrand?`<span class="lbl-chip">${c.label}</span>`:''}</dd><dt>Goal</dt><dd>${esc(campGoal(c)||c.category)}</dd><dt>Period</dt><dd>${c.start.replace('T',' ')} → ${c.end.replace('T',' ')}</dd><dt>Control group</dt><dd>${c.cg}</dd><dt>Pre-sent</dt><dd>${RULE_DEFAULTS.presend} <span style="color:var(--ink-3)">(Parameters)</span></dd><dt>Priority</dt><dd>${c.priority} / 20</dd></dl>
-      <dl class="kv"><dt>Target</dt><dd><b>${a.count}</b> customers · ${c.lists.map(l=>`${l.id} (${l.mode})`).join(', ')||'no segment'}</dd><dt>Offer</dt><dd>${c.type!=='Offer'?'—':c.strategy==='NBO'?'Next Best Offer (Digital Twin)':(c.offers.join(', ')||'no offer')}${c.promo.code?' · promo '+esc(c.promo.code):''}</dd><dt>Content</dt><dd>${c.plans.map(p=>`<div>${chName(p.ch)} · ${planFilled(p)?esc((p.slots.subject||p.slots.title||p.slots.body||'').slice(0,60))+(tplHidden(p.ch)?'':' <span style="color:var(--ink-3)">· '+esc((tplOf(p.content)||{}).name||'')+'</span>'):'<i>no content</i>'}${planModeText(p)!=='Single'?' · '+planModeText(p):''}</div>`).join('')||'—'}</dd><dt>Rules</dt><dd>${rulesText(c)}</dd><dt>Schedule</dt><dd>${esc(planSchedText(c))}${(c.sched||{}).sto?' · STO':''} · next ${planNext(c)}</dd><dt>Journeys</dt><dd>${u.join(', ')||'not referenced'}</dd></dl>
+      <dl class="kv"><dt>Target</dt><dd><b>${a.count}</b> customers · ${c.lists.map(l=>`${l.id} (${l.mode})`).join(', ')||'no segment'}</dd><dt>Offer</dt><dd>${!campOffers(c)?'—':c.strategy==='NBO'?'Next Best Offer (Digital Twin)':(c.offers.join(', ')||'no offer')}${c.promo.code?' · promo '+esc(c.promo.code):''}</dd><dt>Content</dt><dd>${c.plans.map(p=>`<div>${chName(p.ch)} · ${planFilled(p)?esc((p.slots.subject||p.slots.title||p.slots.body||'').slice(0,60))+(tplHidden(p.ch)?'':' <span style="color:var(--ink-3)">· '+esc((tplOf(p.content)||{}).name||'')+'</span>'):'<i>no content</i>'}${planModeText(p)!=='Single'?' · '+planModeText(p):''}</div>`).join('')||'—'}</dd><dt>Rules</dt><dd>${rulesText(c)}</dd><dt>Schedule</dt><dd>${esc(planSchedText(c))}${(c.sched||{}).sto?' · STO':''} · next ${planNext(c)}</dd><dt>Journeys</dt><dd>${u.join(', ')||'not referenced'}</dd></dl>
       <div class="note span2">Read-only overview of the whole campaign. Submitting and approving happen in the <b>Approval</b> step. No messages are sent from this environment.</div></div>`; }
   const rd=campReady(c);
   const finalBtn=ROLE==='approver'?(c.status==='Pending approval'?'Approve & activate':c.status==='Active'?'Save & re-activate':'Activate'):ROLE==='marketer'?(c.status==='Pending approval'?'Waiting for approval':c.status==='Active'?'Submit change for approval':'Submit for approval'):(c.status==='Active'?'Save & re-activate':'Activate'); const finalDis=ROLE==='cmo'||(ROLE==='marketer'&&c.status==='Pending approval');
   const cur=steps.find(x=>x.i===campStep); const visible=steps.filter(x=>!x.skip); const pos=visible.findIndex(x=>x.i===campStep);
-  card.innerHTML=`<div class="card-h"><button class="btn sm outline" id="camp-back">‹ Campaign list</button><h2 style="font-size:16px">${campSel?`Campaign ${c.id}`:'New campaign'}</h2>${statusPill(c.status)}<span class="typechip ${c.type}">${c.type}</span><button type="button" class="goalchip${campGoal(c)?'':' unset'}" id="camp-goalchip" aria-haspopup="true" aria-expanded="false" title="${campGoal(c)?'The goal chosen when the campaign was created — click to change it':'No goal yet — click to choose what the campaign is for'}">${campGoal(c)?'Goal: '+esc(campGoal(c)):'Set goal'} ▾</button>${campSavedAt?`<span class="savebar">✓ Saved ${campSavedAt}</span>`:''}<div class="grow"></div><span style="color:var(--ink-3);font-size:11.5px">Created by ${esc(c.createdBy)} · ${c.created}</span><button class="btn sm outline" id="camp-testsend" title="Send this campaign to a test recipient and see it on the phone, in the mailbox and on the website">Send test</button>${campSel?`<button class="btn sm outline" id="camp-results" title="Operation analysis for this campaign: deliveries, eliminations, promotions, survey responses">Results</button>`:''}</div>
+  card.innerHTML=`<div class="card-h"><button class="btn sm outline" id="camp-back">‹ Campaign list</button><h2 style="font-size:16px">${campSel?`Campaign ${c.id}`:'New campaign'}</h2>${statusPill(c.status)}<button type="button" class="typechip ${c.type}" id="camp-typechip" aria-haspopup="true" aria-expanded="false" title="Campaign type — click to change it">${c.type}</button><button type="button" class="goalchip${campGoal(c)?'':' unset'}" id="camp-goalchip" aria-haspopup="true" aria-expanded="false" title="${campGoal(c)?'The goal chosen when the campaign was created — click to change it':'No goal yet — click to choose what the campaign is for'}">${campGoal(c)?'Goal: '+esc(campGoal(c)):'Set goal'} ▾</button>${campSavedAt?`<span class="savebar">✓ Saved ${campSavedAt}</span>`:''}<div class="grow"></div><span style="color:var(--ink-3);font-size:11.5px">Created by ${esc(c.createdBy)} · ${c.created}</span><button class="btn sm outline" id="camp-testsend" title="Send this campaign to a test recipient and see it on the phone, in the mailbox and on the website">Send test</button>${campSel?`<button class="btn sm outline" id="camp-results" title="Operation analysis for this campaign: deliveries, eliminations, promotions, survey responses">Results</button>`:''}</div>
     <div class="stepper">${campStepperHtml(c)}</div>
     <div style="flex:1;overflow:auto;padding-right:20px"><div style="min-width:0"><h1 class="step-h">${CAMP_STEP_H[campStep]}</h1>${body}</div></div>
     <div class="toolrow" style="border-top:1px solid var(--line-2);justify-content:flex-end;padding:12px 20px"><button class="btn dark" id="camp-prev" ${pos===0?'disabled':''}>Back</button><button class="btn grey" id="camp-save">Save</button><button class="btn outline" id="camp-saveclose">Save &amp; close</button>${campStep===6?`<button class="btn primary" id="camp-activate" ${finalDis?'disabled':''}>${finalBtn}</button>`:''}${pos<visible.length-1?`<button class="btn ${campStep===6?'outline':'primary'}" id="camp-next">${campStep===6?'Summary ›':'Next'}</button>`:''}</div>`;
@@ -4065,7 +4086,8 @@ function renderCampDetail(card){
   if(g('camp-testsend')) g('camp-testsend').onclick=()=>tsOpen('campaign',c);
   campStepperBind(card); campMarkMissing(card); campBindGoto(card,card);
   g('camp-goalchip').onclick=e=>campGoalPop(card,e.currentTarget);
-  if(!card._stepSync){ card._stepSync=true; const sync=e=>{ if(e.target.closest('.stepper,#camp-goalchip,[data-goto]')) return; setTimeout(()=>campStepSync(card),0); }; ['input','change','click'].forEach(t=>card.addEventListener(t,sync)); }
+  g('camp-typechip').onclick=e=>campTypePop(card,e.currentTarget);
+  if(!card._stepSync){ card._stepSync=true; const sync=e=>{ if(e.target.closest('.stepper,#camp-goalchip,#camp-typechip,[data-goto]')) return; setTimeout(()=>campStepSync(card),0); }; ['input','change','click'].forEach(t=>card.addEventListener(t,sync)); }
   if(g('camp-prev')) g('camp-prev').onclick=()=>{ campStep=visible[pos-1].i; renderCampDetail(card); };
   if(g('camp-next')) g('camp-next').onclick=()=>{ if(campStep===0&&!c.name.trim()){ toast('Name is required','Give the campaign a name before continuing.','bad'); return; } campStep=visible[pos+1].i; renderCampDetail(card); };
   const commit=(status)=>{ c.updated=TODAY; c.updatedBy=DEMO_USERS.me; if(status) c.status=status; syncPlans(c); c.plans.forEach(p=>{ p.slots=p.slots||slotsBlank(p.ch); p.text=p.slots.body||''; }); c.plans.forEach(p=>p.status=c.status==='Active'?(c.sched.trigger==='Run now'?'Running':'Scheduled'):c.status==='Pending approval'?'Waiting for approval':'Draft'); const i=CAMPAIGNS.findIndex(x=>x.id===c.id); if(i>=0) CAMPAIGNS[i]=JSON.parse(JSON.stringify(c)); else CAMPAIGNS.unshift(JSON.parse(JSON.stringify(c))); campSel=c.id; campSavedAt=new Date().toTimeString().slice(0,5); };
@@ -5794,7 +5816,7 @@ const TOURS={
     advance:{until:()=>campMode==='detail'},
     sample:()=>{ ccObj=ccObj||'Retention'; const b=document.getElementById('cc-start'); if(b) b.click(); }},
    {id:'type', view:'campaigns', before:()=>tourCampStep(0), target:'#camp-goalchip', placement:'bottom',
-    title:'The goal you picked', body:'The goal from the first screen sits in the header, and it decides the rest: <b>Informational</b> is an <b>Information</b> campaign that only tells people something, so it skips the Offer step; every other goal is an <b>Offer</b> campaign filed under its category. Ours is Retention — click the chip to change it.',
+    title:'The goal you picked', body:'The goal from the first screen sits in the header, and it suggests the rest: <b>Informational</b> is an <b>Information</b> campaign that only tells people something, so it skips the Offer step; every other goal is an <b>Offer</b> campaign filed under its category. Ours is Retention — click the chip to change it. The type chip beside it opens the four campaign types if it should be another.',
     advance:'next'},
    {id:'channels', view:'campaigns', before:()=>tourCampStep(0), target:'#camp-card .chgrp', placement:'top',
     title:'Pick the channels', body:'<b>Push</b> means we send it: SMS, e-mail, push, telemarketing. <b>Pull</b> means it waits to be shown when the customer comes to the app or the portal. A campaign can use both. Pick <b>SMS</b>.',
@@ -5815,7 +5837,7 @@ const TOURS={
     title:'Who is actually left', body:'The count is the audience after includes, excludes and the global exclusion lists. <b>Exclude</b> always wins over Include, so order does not matter — a customer in both is out.',
     advance:'next'},
    {id:'offer', view:'campaigns', before:()=>tourCampStep(2), target:'#camp-card .tcards', placement:'top',
-    skipIf:()=>campDraft&&campDraft.type!=='Offer',
+    skipIf:()=>campDraft&&!campOffers(campDraft),
     title:'What are we giving?', body:'<b>Manual</b> means you name the offers yourself. <b>Next Best Offer</b> hands the choice to the model, per customer. Pick an offer and add it.',
     advance:{until:()=>campDraft&&(campDraft.strategy==='NBO'||(campDraft.offers||[]).length>0)},
     sample:()=>{ const o=renewalOffer(); campDraft.strategy='Manual'; if(!campDraft.offers.includes(o)) campDraft.offers.push(o); tourRerenderCamp(); }},

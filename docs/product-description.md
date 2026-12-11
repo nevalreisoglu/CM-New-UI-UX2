@@ -78,8 +78,12 @@ opens the editor on Info with the stepper. The goal is asked once and carries
 the campaign type, category and sub-category with it: Acquisition, Upsell /
 Cross-sell, Retention and Winback are Offer campaigns filed under Onboarding,
 Upsell, Retention and Win-back; Informational is an Information campaign. The
-two campaign types are **Offer** and **Information** — not "Info", which is the
-name of the first step. The editor shows the goal as a chip in its header, next
+campaign types are **Offer**, **Information** (not "Info", which is the name of
+the first step), **Loyalty** and **Universal**. The goal suggests the type; the
+creation screen also has an optional **Campaign type** row, and the type chip
+in the editor header opens the four types, so a marketer coming from the
+current ECM finds the field they know. Survey and Event are not campaign types
+here: a survey is content attached to a channel, and an event starts a journey. The editor shows the goal as a chip in its header, next
 to the status and the type (*Goal: Retention*); the chip opens the five goals
 to change it, and a campaign created with *Skip* reads *Set goal*. No step of
 the form asks for it again; Summary shows it. Push starts on SMS, pull on
