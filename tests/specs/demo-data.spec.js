@@ -16,6 +16,10 @@ test.describe('demo data', () => {
     for (const name of REMOVED) expect(SOURCE, name).not.toContain(name);
   });
 
+  test('no real operator is named anywhere in the file', () => {
+    expect(SOURCE).not.toMatch(/kyivstar/i);
+  });
+
   test('every e-mail address in the file is on example.com', () => {
     const domains = [...SOURCE.matchAll(/[A-Za-z0-9._%+-]+@([A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[a-z]{2,})/g)].map((m) => m[1]);
     expect(domains.length).toBeGreaterThan(0);

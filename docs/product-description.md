@@ -83,7 +83,13 @@ the first step), **Loyalty** and **Universal**. The goal suggests the type; the
 creation screen also has an optional **Campaign type** row, and the type chip
 in the editor header opens the four types, so a marketer coming from the
 current ECM finds the field they know. Survey and Event are not campaign types
-here: a survey is content attached to a channel, and an event starts a journey. The editor shows the goal as a chip in its header, next
+here: a survey is content attached to a channel, and an event starts a journey.
+A Universal campaign is open to every customer, so it has no Targeting step.
+The campaign list's **More** menu holds Copy, **Stop campaign** (approvers and
+admins, with a confirmation) and **Delete campaign** (drafts only); a campaign
+approved before its start date is **Waiting for start date** until that day.
+Campaigns carry up to ten **tags**, filterable in the list, and Summary has
+**Export PDF**. The editor shows the goal as a chip in its header, next
 to the status and the type (*Goal: Retention*); the chip opens the five goals
 to change it, and a campaign created with *Skip* reads *Set goal*. No step of
 the form asks for it again; Summary shows it. Push starts on SMS, pull on

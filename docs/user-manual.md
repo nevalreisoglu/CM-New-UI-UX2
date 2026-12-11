@@ -226,14 +226,23 @@ A program is the business initiative campaigns and journeys belong to.
 
 **Campaign** in the menu opens the **Campaign List**: a search box, **Type**
 chips (All · Offer · Information · Loyalty · Universal), **Status** chips (All · Active · Draft · Pending
-approval · Expired) and **Advanced filters** for category, campaign brand (when
+approval · Waiting for start date · Stopped · Expired) and **Advanced filters** for category, tag, campaign brand (when
 the admin has turned it on), datamart, delivery status, created by and the
 start and end dates. Each row shows how ready the campaign is to submit as a
 small bar (hover it for what is missing).
 
-Row actions: **Open** (or **Continue** on a draft), **Copy** — clones the
-settings into a new draft — and **Results** for a campaign that has run, which
-opens Operation analysis filtered to it. **+ New campaign** starts a new one.
+Row actions: **Open** (or **Continue** on a draft), **Results** for a campaign
+that has run, which opens Operation analysis filtered to it, and **More**:
+
+- **Copy** — clones the settings into a new draft.
+- **Stop campaign** — for an Active campaign or one waiting for its start date.
+  Approvers and admins only; it asks first. Nothing more is sent or shown, and
+  a stopped campaign does not start again — copy it to run it again.
+- **Delete campaign** — drafts only, and it asks first. A draft a journey uses
+  cannot be deleted.
+
+A campaign approved before its start date reads **Waiting for start date** until
+that day, then **Active**. **+ New campaign** starts a new one.
 
 ### Create your campaign
 
@@ -249,7 +258,8 @@ opens Operation analysis filtered to it. **+ New campaign** starts a new one.
 3. **Campaign type** — optional. **Offer**, **Information**, **Loyalty** or
    **Universal**. Picking a goal selects the type for you; click another card
    if it should be different. Left empty, the campaign starts as an Offer
-   campaign. Only an Information campaign has no Offer step.
+   campaign. An Information campaign has no Offer step; a Universal campaign
+   has no Targeting step, because it is open to every customer.
 4. **How will it reach people?** — optional, and nothing is chosen for you.
    **We send it** (push: SMS, e-mail, push, telemarketing), **The customer sees
    it when they come** (pull: in-app, self-care, chatbot), both, or neither.
@@ -308,7 +318,9 @@ clear it. Empty required fields are marked in red once you have left the step
 
 An **Information** campaign has nothing to offer, so the Offer step leaves the
 path: the stepper shows seven steps and runs from Targeting straight to Channel
-& content, and *Ready to submit* counts five.
+& content, and *Ready to submit* counts five. A **Universal** campaign is open
+to every customer, so its Targeting step leaves the path the same way; global
+exclusion lists still apply.
 
 **The header** shows the status, the campaign type (**Offer**, **Information**,
 **Loyalty** or **Universal**) and the goal — **Goal: Retention**, for example.
@@ -336,6 +348,9 @@ and program. The goal is not asked again here — it is the chip in the header.
 
 A campaign can use channels from one group or from both. Click a channel chip
 to toggle it.
+
+**Tags** — type a tag and press Enter; up to ten per campaign. × removes one.
+The campaign list filters on them (Advanced filters › Tag).
 
 *Objective*, *Description* and *Campaign Brand* appear only if an admin has
 turned them on in Parameters.
@@ -444,8 +459,9 @@ field. **Save** and **Save & close** always work.
 
 The whole campaign on one page. At the top, **Before you can submit** lists
 everything still missing — click an item to go to its step and field — or reads
-**Ready to submit** when nothing is. **Save**, **Save & close**, or go back to
-any step.
+**Ready to submit** when nothing is. **Export PDF** opens the print dialog with
+the summary alone on the page; choose *Save as PDF*. **Save**, **Save & close**,
+or go back to any step.
 
 ---
 

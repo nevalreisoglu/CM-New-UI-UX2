@@ -2,6 +2,17 @@
 
 Version numbers follow the published artifact versions.
 
+## v68 — 11 Dec 2026
+**First group of gaps against the current ECM** (decisions C26–C29).
+- **Universal** campaigns have no Targeting step: open to every customer, minus global exclusions (seven steps, five readiness items).
+- Campaign list **More** menu: Copy, **Stop campaign** (approvers and admins, with a confirmation) and **Delete campaign** (drafts only). New status **Waiting for start date** for a campaign approved before its start date; Status chips gain it and *Stopped*.
+- **Tags**: up to ten per campaign in Info, shown in Summary, filterable in the list.
+- **Export PDF** on Summary, through the print dialog.
+- Tests: four new specs in `campaign.spec.js`.
+
+## v67 — 11 Dec 2026
+**Real operator name removed from the demo data** (X5). The campaign brand label and the prospects datamart carried a real operator's name; they are now `DEMO-TELCO` and `DEMO TELCO PROSPECTS`, matching the fictional *Demo Telco* site. `demo-data.spec.js` guards it.
+
 ## v66 — 11 Dec 2026
 **Campaign type on the creation screen; Loyalty and Universal** (decision C25).
 - Campaign types are **Offer, Information, Loyalty, Universal**. *Create your campaign* has an optional **Campaign type** row; a goal selects the type and the marketer can pick another.

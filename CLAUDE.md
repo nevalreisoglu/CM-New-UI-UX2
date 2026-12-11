@@ -48,7 +48,7 @@ Olgay Bey, then the customer.
   **advisory** — it never blocks navigation between steps. The stepper's colours come from
   `campReady()` (`campStepperHtml`, refreshed in place by `campStepSync`). Campaign types are
   `Offer`, `Information` (never "Info" — that is the step), `Loyalty` and `Universal` (C25: the goal
-  pre-fills the type, `#camp-typechip` changes it, only Information skips Offer — `campOffers`); a campaign may mix push and pull
+  pre-fills the type, `#camp-typechip` changes it, only Information skips Offer — `campOffers`; Universal skips Targeting — `campSkip`, C26); a campaign may mix push and pull
   channels (C23) and on the creation screen only the name is required (C24); the goal is a header chip
   (`#camp-goalchip`), not a form field.
   Readiness is "ready to submit" (six items, five for Information); approval is a state

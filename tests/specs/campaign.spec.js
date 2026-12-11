@@ -1,5 +1,5 @@
 // @ts-check
-const { test, expect } = require('./fixtures');
+const { test, expect, setRole } = require('./fixtures');
 
 const STEPS = ['Info', 'Targeting', 'Offer', 'Channel & content', 'Communication rules', 'Schedule', 'Approval', 'Summary'];
 
@@ -106,7 +106,7 @@ test.describe('campaign creation screen', () => {
     await app.locator('#cc-start').click();
     await expect(app.locator('#camp-typechip')).toHaveText('Loyalty');
     await expect(app.locator('#camp-goalchip')).toHaveText(/Goal: Retention/);
-    // Loyalty and Universal keep the Offer step; only Information leaves the path.
+    // Loyalty keeps every step; Information drops Offer, Universal drops Targeting.
     await expect(app.locator('#camp-card .stepper button:visible')).toHaveCount(8);
     await app.locator('#camp-typechip').click();
     await expect(app.locator('#camp-typepop [data-ctype]')).toHaveCount(4);
@@ -115,10 +115,92 @@ test.describe('campaign creation screen', () => {
     await expect(app.locator('#camp-card .stepper button:visible')).toHaveCount(7);
     await app.locator('#camp-typechip').click();
     await app.locator('#camp-typepop [data-ctype="Universal"]').click();
-    await expect(app.locator('#camp-card .stepper button:visible')).toHaveCount(8);
+    await expect(app.locator('#camp-card .stepper button:visible')).toHaveCount(7);
     // The list's Type filter offers the four types.
     await app.locator('#camp-back').click();
     for (const t of ['Offer', 'Information', 'Loyalty', 'Universal']) await expect(app.locator('#camp-card .chipbar').first()).toContainText(t);
+  });
+
+  test('a Universal campaign has no Targeting step and reaches everyone (C26)', async ({ app }) => {
+    await app.locator('.nav button[data-view="campaigns"]').click();
+    await app.locator('#camp-new').click();
+    await app.locator('#cc-name').fill('Everyone hears it');
+    await app.locator('#camp-card [data-cctype="Universal"]').click();
+    await app.locator('#cc-start').click();
+    await expect(app.locator('#camp-card .stepper button:visible')).toHaveCount(7);
+    await expect(app.locator('#camp-card .stepper button:visible', { hasText: 'Targeting' })).toHaveCount(0);
+    await expect(app.locator('#camp-card .stepper .spos')).toContainText('of 5');
+    // Next goes from Info straight to Offer.
+    await app.locator('#camp-next').click();
+    await expect(app.locator('#camp-card .stepper button.on')).toContainText('Offer');
+    const all = await app.evaluate(() => campAudience(campDraft).count);
+    expect(all).toBeGreaterThan(20);
+    // Back to Offer type: Targeting returns.
+    await app.locator('#camp-typechip').click();
+    await app.locator('#camp-typepop [data-ctype="Offer"]').click();
+    await expect(app.locator('#camp-card .stepper button:visible')).toHaveCount(8);
+  });
+
+  test('tags: up to ten on the campaign, filterable in the list (C28)', async ({ app }) => {
+    await openNewCampaign(app);
+    await app.locator('#camp-card input[data-k="name"]').fill('Tagged');
+    for (const t of ['Autumn', 'Prepaid']) { await app.locator('#camp-tag-in').fill(t); await app.locator('#camp-tag-in').press('Enter'); }
+    await app.locator('#camp-tag-in').fill('autumn'); await app.locator('#camp-tag-in').press('Enter');
+    await expect(app.locator('#camp-tags .chip')).toHaveCount(2);
+    await app.locator('#camp-tags [data-rmtag="1"]').click();
+    await expect(app.locator('#camp-tags .chip')).toHaveCount(1);
+    for (let i = 0; i < 9; i++) { await app.locator('#camp-tag-in').fill('t' + i); await app.locator('#camp-tag-in').press('Enter'); }
+    await expect(app.locator('#camp-tags .chip')).toHaveCount(10);
+    await expect(app.locator('#camp-tag-in')).toHaveCount(0);
+    await app.locator('#camp-saveclose').click();
+    await app.locator('#camp-adv').click();
+    await app.locator('#camp-card select[data-f="tag"]').selectOption('Autumn');
+    await expect(app.locator('#camp-table tbody tr.row')).toHaveCount(1);
+    await expect(app.locator('#camp-table tbody tr.row')).toContainText('Tagged');
+  });
+
+  test('stop and delete from the list; approval before the start date waits (C27)', async ({ app }) => {
+    await app.locator('.nav button[data-view="campaigns"]').click();
+    // A marketer sees Stop disabled, and can delete a draft.
+    await app.locator('#camp-table [data-cmore="3310"]').click();
+    await expect(app.locator('#camp-table [data-cstop="3310"]')).toBeDisabled();
+    await app.locator('#camp-table [data-cmore="2613"]').click();
+    await app.locator('#camp-table [data-cdel="2613"]').click();
+    await expect(app.locator('#camp-confirm')).toContainText('Delete this draft?');
+    await app.locator('#camp-confirm-no').click();
+    expect(await app.evaluate(() => CAMPAIGNS.some((c) => c.id === '2613'))).toBe(true);
+    await app.locator('#camp-table [data-cmore="2613"]').click();
+    await app.locator('#camp-table [data-cdel="2613"]').click();
+    await app.locator('#camp-confirm-yes').click();
+    expect(await app.evaluate(() => CAMPAIGNS.some((c) => c.id === '2613'))).toBe(false);
+    // An active campaign has no Delete.
+    await expect(app.locator('#camp-table [data-cdel="3310"]')).toHaveCount(0);
+
+    // The approver stops a running campaign…
+    await setRole(app, 'approver');
+    await app.locator('.nav button[data-view="campaigns"]').click();
+    await app.locator('#camp-table [data-cmore="3310"]').click();
+    await app.locator('#camp-table [data-cstop="3310"]').click();
+    await app.locator('#camp-confirm-yes').click();
+    await expect(app.locator('#camp-table tr[data-id="3310"] .pill')).toHaveText('Stopped');
+    await expect(app.locator('#camp-table [data-cstop="3310"]')).toHaveCount(0);
+    // …and approving a campaign that starts later leaves it waiting for its start date.
+    await app.locator('#camp-table [data-open="2004"]').click();
+    await app.evaluate(() => { campStep = 6; renderCampaigns(); });
+    await app.locator('#camp-activate').click();
+    expect(await app.evaluate(() => CAMPAIGNS.find((c) => c.id === '2004').status)).toBe('Waiting for start date');
+    await app.locator('#camp-back').click();
+    await app.locator('#camp-card .fchip[data-v="Waiting for start date"]').click();
+    await expect(app.locator('#camp-table tbody tr.row')).toHaveCount(1);
+    await expect(app.locator('#camp-table [data-results="2004"]')).toHaveCount(0);
+  });
+
+  test('Summary exports the campaign as a PDF through the print dialog', async ({ app }) => {
+    await app.locator('.nav button[data-view="campaigns"]').click();
+    await app.locator('#camp-table [data-open="3310"]').click();
+    await app.evaluate(() => { window.__printed = 0; window.print = () => { window.__printed += document.body.classList.contains('print-camp') ? 1 : 0; }; campStep = 7; renderCampaigns(); });
+    await app.locator('#camp-pdf').click();
+    expect(await app.evaluate(() => window.__printed)).toBe(1);
   });
 
   test('a template opens a copy of a recent campaign', async ({ app }) => {
