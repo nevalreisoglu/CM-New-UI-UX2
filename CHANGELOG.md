@@ -2,6 +2,16 @@
 
 Version numbers follow the published artifact versions.
 
+## v71 — 11 Dec 2026
+**Survey module replaced by the survey team's prototype** (decision SV7).
+- **Surveys** is now the full module: cards / table list, Templates, create from scratch or from a template, an editor with pages, content and question blocks (single, multiple, dropdown, short and long answer, rating, NPS, matrix), display logic, Style, Settings, respondent Preview, Results and CSV Export.
+- Embedded in a shadow root on `#srv-card` (`window.SRVX`); no browser storage, no font download, sample data without real names. Buttons and accent follow the Etya palette.
+- Attach survey in campaigns and journeys and Operation analysis › Surveys keep working through `SURVEYS`, which the module rebuilds on save. The old six-type builder is removed.
+- Tests: `tests/srv.js` rewritten for the module; the brand audit walks shadow roots and adds eight survey states; `demo-data.spec.js` guards the removed names.
+
+## v70 — 11 Dec 2026
+**Telemarketing is a pull channel** (decision C33). It moves from the Push group to the Pull group in Info; the schedule note, the Priority hint, the creation-screen cards, the tour text and Parameters follow.
+
 ## v69 — 11 Dec 2026
 **Second group of gaps against the current ECM: WhatsApp, Order, Benefit** (decisions C30–C32).
 - **WhatsApp** is a campaign channel (push): own template, content card with a button slot, preview, Parameters row, and it shows on *Messages* in Send test.

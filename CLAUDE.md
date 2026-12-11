@@ -64,8 +64,11 @@ Olgay Bey, then the customer.
 - **Operation analysis** (`renderOpsan`) is the row-level view: one scope bar, four tabs, one
   grid (`OPS_COLS`, `opsGridHtml`). Its rows come from `opsData()`, a seeded 90-day history.
   Elimination reasons are `ELIM_REASONS`, shared with the dashboard funnel.
-- **Surveys** (`SURVEYS`) are content: attached per channel as `plan.survey` or on a journey
-  Delivery step (`cfg.survey`); results are the Surveys tab of Operation analysis.
+- **Surveys** are content: attached per channel as `plan.survey` or on a journey
+  Delivery step (`cfg.survey`). The Surveys page is a self-contained module in a shadow root on
+  `#srv-card` (`window.SRVX`, template `#srvx-tpl`, second `<script>`; decision SV7) — tests reach
+  it with `#srv-card …` selectors. It rebuilds the app's `SURVEYS` on save (`sync`); results are in
+  the module and in the Surveys tab of Operation analysis.
 - **Journey Builder** opens on a list (`jMode`: `list` · `create` · `canvas`, `renderJourneysView()`);
   `jOpen(id)` is the only way onto the canvas.
 - **Programs** are business initiatives with a goal, a contact cap, member campaigns and
