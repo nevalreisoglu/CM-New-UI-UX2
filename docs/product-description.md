@@ -158,7 +158,7 @@ Step by step:
    Each offer shows its **benefit** — the discount, bonus or gift defined on
    the offer; there is no separate benefit catalogue. An optional promo code, for
    manually chosen offers only: a switch, then Personal (a pool of unique
-   codes), Generic (one code, with a usage limit) or Hybrid, picked from
+   codes), Generic (one code, with a usage limit and the quantity this campaign may use) or Hybrid, picked from
    defined codes rather than typed.
    Skipped for Information campaigns.
 4. **Channel & content** — one content block per channel, written into the
@@ -214,7 +214,9 @@ The segment editor is two columns:
 
 - **Left — definition.** Name, description, group, source (datamart query,
   uploaded file, or SQL), and the query builder: column · operator · value,
-  combined with AND or OR.
+  in groups that each have AND / OR and NOT and can be nested, with drag to
+  reorder and duplicate per filter. Segment groups are created here too — a
+  **Groups** tab on the list and **+ New** beside the field.
 - **Right — audience.** Live insight that updates as filters change: headline
   counts, distribution charts, reachability by channel. Result rows are pulled
   on demand with **Search**, not on every keystroke.

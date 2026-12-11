@@ -319,3 +319,20 @@ Source: owner note on 11 Dec 2026, with the current product's Send step — "in 
 |---|---|---|---|
 | C36 | **The Schedule step has a send calendar beside the form** (`#camp-cal`, `campCalHtml`, `schedDates`). Month or week, ‹ Today ›, a channel filter; this campaign's sends are turquoise, other campaigns' (Active, Waiting for start date, Pending approval) grey, today outlined. It is drawn from the schedules themselves, so it changes as the form changes; *Run now* shows once on today. With *Schedule › Once* a click on a day sets the date. Pull channels have no send and are not on it. The explicit Run now / Schedule choice (C18) and the form are unchanged — the calendar is context, not a second way to schedule recurrence. Demo campaigns get varied schedules (daily, twice a week, every two weeks) so the month is readable. | The current product has it and marketers use it to avoid piling sends on one day; the redesign's Schedule step asked for a date with no view of what else goes out. | Settled |
 
+## Quantity on generic promo codes (11 Dec 2026, v75)
+
+Source: owner request on 11 Dec 2026 — "add Quantity too".
+
+| # | Decision | Why | Status |
+|---|---|---|---|
+| C37 | **A generic promo code has a Quantity on the campaign** (`c.promo.qty`, `#promo-qty`): how many times this campaign may use the code. Optional; empty means up to the code's usage limit. The usage-limit line also shows the uses left; a quantity above them is flagged under the field and is a readiness item of the Offer step (advisory, C4). Summary shows it. Personal and Hybrid have no quantity — their pool gives one code per customer. Closes C35's open point. | The development team's screen has the field. Its meaning is taken as the campaign's share of the code — the usage limit stays on the code itself (Manage codes) — and is to be confirmed with the team. | Settled — meaning to be confirmed with the development team |
+
+## Segment groups in Segments, richer query builder (11 Dec 2026, v76)
+
+Source: owner request on 11 Dec 2026, with the development team's *Create Marketing List Group* and *Marketing List* screens — "we moved the segment group under Parameters; what if we create it on the segmentation side again? And let's enrich the query builder like this".
+
+| # | Decision | Why | Status |
+|---|---|---|---|
+| S5 | **The query builder has groups.** A filter list item is a condition or a group; every group (the root included) has **NOT** and **AND / OR**, and groups nest two levels below the root (`isGrp`, `evalGroup`, `m.not`). Each filter has a drag handle (arrow keys work on it too), **Duplicate** and **Remove**; **+ Add group** sits beside **+ Add filter**. A line of plain words beside the switch says what the group does (*match all / any / none of these*). An empty group is ignored. The audience insight, the count and the query text follow as before (S2); the assistant still writes a flat AND list (S3). | The development team's builder has NOT, AND / OR and nesting, and "prepaid AND (Kyiv OR Odesa)" could not be said with one AND/OR for the whole list. | Settled |
+| S6 | **Segment groups are created where segments are built.** The Segments list has two tabs, **Segments** and **Groups**; Groups lists every group with its segment count and has **+ New group** (a dialog: name, required; description, optional), **Edit** and **Delete** (only when empty). **+ New** beside the *Segment Group* field in the editor creates one without leaving the segment. Marketers and admins can do it. **Parameters › Segment Groups stays** and shows the same list with the same dialog. Amends C7 for segment groups. | The marketer discovers the need for a group while saving a segment and should not need an admin and another page for it. The development team's product has it on the segmentation side. Description is optional here, unlike the team's screen, because the product asks only for what is needed (C24). | Settled — whether Parameters keeps its copy is open |
+

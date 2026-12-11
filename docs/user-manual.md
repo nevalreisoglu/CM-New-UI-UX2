@@ -385,7 +385,9 @@ because the offer differs per customer). Choose how it is shared:
   pool**; the line under it shows how many codes are ready against the
   customers in the target, and warns when there are too few.
 - **Generic** — one code for the whole audience. Pick it from the list; its
-  usage limit shows underneath. **Manage codes** opens a dialog to add a code,
+  usage limit shows underneath. **Quantity** is how many times this campaign
+  may use the code; leave it empty to use the code up to its limit. A quantity
+  above the uses left on the code is flagged. **Manage codes** opens a dialog to add a code,
   change its usage limit (empty = no limit) or delete one no campaign uses.
 - **Hybrid** — one campaign code with a pool of personal codes behind it.
 
@@ -503,12 +505,24 @@ or go back to any step.
 **Segments** in the menu → the list → **+ New segment**, or click a row.
 **‹ Segments** goes back.
 
+The list has a second tab, **Groups**: every segment group with how many
+segments it holds. **+ New group** asks for a name and a description; **Edit**
+renames it; **Delete** works once the group is empty.
+
 The editor is a workbench:
 
 **Left — definition.** Name, description, group, and the source: a datamart
-query, an uploaded file, or SQL. In the query builder each filter is
-*column · operator · value*; **+ Add filter** for more, combine them with
-**AND** or **OR**, **Clear filters** to start again. The column picker is
+query, an uploaded file, or SQL. **+ New** beside *Segment Group* creates a
+group without leaving the segment. In the query builder each filter is
+*column · operator · value*; **+ Add filter** for more, and the **AND / OR**
+switch at the top says how they combine — the words beside it spell it out
+(*match all of these*, *match any of these*). **NOT** keeps the customers who
+do not match. **+ Add group** puts a set of filters with its own AND / OR and
+NOT inside the list, for audiences such as *prepaid AND (Kyiv OR Odesa)*;
+groups can hold groups, two levels deep. Drag a filter by its **≡** handle to
+reorder it or move it into a group (or focus the handle and use the arrow
+keys), **⧉** duplicates it, **Remove** deletes it. **Clear filters** starts
+again. The column picker is
 grouped by attribute group and shows each column's label; a column the admin
 marked as a category offers a value list.
 
@@ -525,8 +539,7 @@ rows need it, because pulling rows on every keystroke would be slow.
 
 **Use as an exclusion list** turns the segment into an exclusion list and asks
 for the channels it applies to. **Save**, **Save & new** (save and start
-another), **Save & close** or **Cancel**. Segment **groups** are set up in
-Parameters.
+another), **Save & close** or **Cancel**.
 
 ---
 
@@ -868,8 +881,8 @@ branching rule skipped.
   and where each template is used. Wording is *not* here; it is written inside
   each delivery.
 - **Parameters** — one page, top to bottom:
-  - **Segment Groups** — the groups segments are filed under; **+ New group**,
-    rename, and delete when a group is empty.
+  - **Segment Groups** — the same list as **Segments › Groups**; **+ New group**,
+    edit, and delete when a group is empty.
   - **Campaign form** — turn Objective, Description and Campaign Brand
     (multi-brand) on or off for this customer. Hidden fields keep their default
     value. Campaign Status and Budget are gone for good.
