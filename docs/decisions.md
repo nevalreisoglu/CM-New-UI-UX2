@@ -303,3 +303,11 @@ Source: owner review of the Offer step on 11 Dec 2026 — "with NBO the promo co
 |---|---|---|---|
 | C34 | **The Promo code block shows only with Manual offer setup.** With Next Best Offer it is not drawn, and a code entered earlier is neither counted in readiness' label nor shown in Summary (it is kept in the data, so switching back to Manual brings it back). Demo campaign 3310, which prints a promo code, is a Manual campaign with its one offer. | NBO picks a different offer per customer, so one campaign-level code to claim "the offer" has nothing fixed to refer to. | Settled |
 
+## Promo code kinds (11 Dec 2026, v73)
+
+Source: owner review on 11 Dec 2026, with the development team's Promocode screens (Personal / Campaign Based › Generic · Hybrid, and the Manage Promocode dialog) — "should we do it the same way in the prototype?".
+
+| # | Decision | Why | Status |
+|---|---|---|---|
+| C35 | **The promo code follows the development team's model, on a flatter layout.** A switch turns it on (off by default; nothing is asked while off). Three kinds as one row of cards — **Personal** (a unique single-use code per customer, from a code pool), **Generic** (one code for the audience, with a usage limit on the code) and **Hybrid** (one campaign code backed by a pool) — instead of *Sharing method → Promo type* in two levels. The code is **picked from defined codes** (`PROMO_CODES`), not typed; **Manage codes** (Generic) is a dialog to add a code, change its usage limit or delete one no other campaign uses. Pools show *n codes ready* against the target's customer count; too few codes, or a switched-on promo with no code, is a readiness item of the Offer step (advisory, C4). *Valid until* stays. The team's **Quantity** field is left out until its meaning is confirmed. `c.promo = {on, kind, code, valid}`. Amends C34 (still hidden with NBO). | The team's three kinds are the real model; ours had two and a free-text code nobody validated. Three options do not need two levels of choice, and a pool with 0 codes should say so before the campaign is submitted, not sit there silently. | Settled — Quantity open |
+

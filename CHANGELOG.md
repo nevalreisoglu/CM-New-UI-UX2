@@ -2,6 +2,9 @@
 
 Version numbers follow the published artifact versions.
 
+## v73 — 11 Dec 2026
+**Promo code: Personal, Generic, Hybrid** (decision C35). The Offer step's promo code is a switch, three kinds as cards, and a code picked from defined codes: a code pool with *n codes ready* against the target (warning when too few), a generic code with its usage limit and a **Manage codes** dialog (add, change the limit, delete when unused), or a hybrid code. A switched-on promo without a usable code is listed in *Before you can submit*. New spec in `campaign.spec.js`.
+
 ## v72 — 11 Dec 2026
 **No promo code with Next Best Offer** (decision C34). The Offer step shows the Promo code block only with *Manual offer setup*; Summary follows. Demo campaign 3310 (it prints a promo code) is a Manual campaign. A new spec in `campaign.spec.js`.
 

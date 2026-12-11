@@ -375,9 +375,23 @@ in the list.
 
 Name the offers, or set the strategy to **NBO** and let Next Best Offer decide.
 The table shows each offer's **Benefit** — its discount, bonus or gift, as
-defined on the offer; you do not choose a benefit separately. With offers you picked yourself you
-can also attach a **promo code**; with Next Best Offer there is none, because
-the offer differs per customer. Skipped for Information campaigns.
+defined on the offer; you do not choose a benefit separately. Skipped for Information campaigns.
+
+**Promo code** — with offers you picked yourself, turn the switch on to give
+the customer a code to claim the offer (with Next Best Offer there is none,
+because the offer differs per customer). Choose how it is shared:
+
+- **Personal** — a unique, single-use code for each customer. Pick the **code
+  pool**; the line under it shows how many codes are ready against the
+  customers in the target, and warns when there are too few.
+- **Generic** — one code for the whole audience. Pick it from the list; its
+  usage limit shows underneath. **Manage codes** opens a dialog to add a code,
+  change its usage limit (empty = no limit) or delete one no campaign uses.
+- **Hybrid** — one campaign code with a pool of personal codes behind it.
+
+Set **Valid until** if the code should expire, and put `{{PROMO_CODE}}` in the
+content to print it. A switched-on promo code without a code, or with too few
+codes in the pool, is listed in *Before you can submit*.
 
 #### 4 · Channel & content
 
