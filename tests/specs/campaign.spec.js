@@ -52,6 +52,44 @@ test.describe('campaign creation screen', () => {
     await expect(app.locator('#camp-card .chgrp')).toHaveClass(/pull-on/);
   });
 
+  test('goal and reach are optional, and push and pull can be picked together (C23)', async ({ app }) => {
+    await app.locator('.nav button[data-view="campaigns"]').click();
+    await app.locator('#camp-new').click();
+    // Nothing is chosen for the marketer.
+    await expect(app.locator('#camp-card .cc-card.on')).toHaveCount(0);
+    await expect(app.locator('#camp-card .cc-l').nth(0)).toContainText('optional');
+    await expect(app.locator('#camp-card .cc-l').nth(1)).toContainText('optional');
+    // Name alone is enough: no goal, no channel.
+    await app.locator('#cc-name').fill('Name only');
+    await app.locator('#cc-start').click();
+    await expect(app.locator('#camp-goalchip')).toHaveText(/Set goal/);
+    await expect(app.locator('#camp-card [data-ch].on')).toHaveCount(0);
+
+    // Both reach cards, and a click on a chosen one clears it.
+    await app.locator('#camp-back').click();
+    await app.locator('#camp-new').click();
+    await app.locator('#cc-name').fill('SMS and app card');
+    await app.locator('#camp-card [data-reach="push"]').click();
+    await app.locator('#camp-card [data-reach="pull"]').click();
+    await expect(app.locator('#camp-card [data-reach].on')).toHaveCount(2);
+    await app.locator('#camp-card [data-reach="pull"]').click();
+    await expect(app.locator('#camp-card [data-reach].on')).toHaveCount(1);
+    await app.locator('#camp-card [data-reach="pull"]').click();
+    await app.locator('#cc-start').click();
+    await expect(app.locator('#camp-card [data-ch="sms"]')).toHaveClass(/on/);
+    await expect(app.locator('#camp-card [data-ch="inapp"]')).toHaveClass(/on/);
+
+    // In Info a channel of the other group is added without a refusal.
+    await app.locator('#camp-card [data-ch="email"]').click();
+    await app.locator('#camp-card [data-ch="wsc"]').click();
+    await expect(app.locator('#camp-card [data-ch].on')).toHaveCount(4);
+    await expect(app.locator('#camp-card .chgrp')).toHaveClass(/push-on/);
+    await expect(app.locator('#camp-card .chgrp')).toHaveClass(/pull-on/);
+    // Schedule says which channels it applies to.
+    await app.evaluate(() => { campStep = 5; renderCampaigns(); });
+    await expect(app.locator('#camp-pullnote')).toContainText('In-App, WSC are not sent');
+  });
+
   test('a template opens a copy of a recent campaign', async ({ app }) => {
     await app.locator('.nav button[data-view="campaigns"]').click();
     await app.locator('#camp-new').click();

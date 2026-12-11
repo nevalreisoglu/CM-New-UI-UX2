@@ -13,7 +13,7 @@ Status: **Settled** = do not reopen without an explicit ask · **Open** = still 
 | # | Decision | Why | Status |
 |---|---|---|---|
 | C1 | **Delivery is not a separate module.** It lives inside the campaign, as the "Channel & content" step. | Users were creating a campaign and then hunting for a second object to make it actually send. One object, one flow. | Settled |
-| C2 | **Push and pull channels cannot be mixed in one campaign** (`CH_KIND`). | They have different rules, different timing and different success metrics; mixing them made the rules step incoherent. | Settled |
+| C2 | **Push and pull channels cannot be mixed in one campaign** (`CH_KIND`). | They have different rules, different timing and different success metrics; mixing them made the rules step incoherent. | Superseded by C23 |
 | C3 | The campaign editor is a **stepper with all stages visible**: Info · Targeting · Offer · Channel & content · Communication rules · Schedule · Approval · Summary. | Reviewed positively in every session — the marketer sees the whole path from the first screen. | Settled |
 | C4 | **Readiness is advisory, never blocking.** `campReady()` shows what is missing; the user can still move between steps and save a draft. | Campaign setup is not linear in real life; hard gates force fake data entry. | Settled |
 | C5 | **Approval is its own step**, with an approver list (`APPROVERS`) and a visible approval history. | Maker/checker is a compliance requirement at operators; burying it in Summary hid it. | Settled |
@@ -240,3 +240,12 @@ Source: owner request on 9 Dec 2026 — "remove wording such as *concept*, the R
 | # | Decision | Why | Status |
 |---|---|---|---|
 | X12 | **The Dashboard and Reports carry no "concept" or "demo" label.** Gone: the *Demo figures at operator scale* pill on both pages, the *concept* pill and the "Concept for the flexible dashboard…" sentence on Reports, "(concept)" after the saved-layout note, the "Concept" tooltips on the disabled buttons (they now say what the button is for), and ", demo" after *BSS feed*. The figures, `DEMO_SCALE` and the unit economics are unchanged (D13 stands, minus its pill; D7's "labelled as such" is superseded). Other screens are untouched. | Same reason as X8: the pages are shown as the product, and the labels undercut it. | Settled |
+
+## Optional goal and reach, push and pull together (11 Dec 2026, v65)
+
+Source: owner review of *Create your campaign* on 11 Dec 2026 — "What is it for and How will it reach people should be optional; and a campaign can have both push and pull channels".
+
+| # | Decision | Why | Status |
+|---|---|---|---|
+| C23 | **A campaign can use push and pull channels together.** `CH_KIND` still says which is which, but nothing refuses a channel of the other kind: both groups in Info are selectable. The schedule applies to the push channels; pull channels are shown from the campaign's start date to its end date, and the Schedule step says so when the campaign has one. Priority stays for pull and telemarketing; one rules choice covers both kinds (channel cooldown is per channel already). Results are read per channel, as the dashboard and Operation analysis already show them. Supersedes C2. | The same offer goes out by SMS and waits in the app as a card; splitting it into two campaigns meant building the audience, the offer and the approval twice. Send test already showed a push campaign's offer on the website (C21). | Settled |
+| C24 | **On the creation screen only the name is required.** *What is it for?* and *How will it reach people?* are marked optional; no reach card is preselected, a click on a chosen card clears it, and both reach cards can be chosen (push starts on SMS, pull on In-App). With no reach the campaign opens without a channel and Info asks for one. Amends C9 and C11 (push is no longer the default). | A preselected *We send it* put every untouched campaign on SMS without anyone choosing it — the same reasoning as C18: a default is not a choice. | Settled |
