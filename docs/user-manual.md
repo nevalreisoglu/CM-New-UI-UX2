@@ -240,14 +240,16 @@ opens Operation analysis filtered to it. **+ New campaign** starts a new one.
 **+ New campaign** opens a short creation screen before the editor:
 
 1. **Campaign name** — the cursor is already there. Required.
-2. **What is it for?** — pick one objective card: Acquisition, Upsell /
-   Cross-sell, Retention, Winback or Informational. The goal decides the
+2. **What is it for?** — optional. Pick one objective card: Acquisition, Upsell /
+   Cross-sell, Retention, Winback or Informational; click it again to clear it.
+   Without a goal the header reads **Set goal** until you pick one. The goal decides the
    campaign type and category for you: Informational is an Information campaign
    (no Offer step), the other four are Offer campaigns filed under their category.
    You are not asked for type, category or sub-category again.
-3. **How will it reach people?** — **We send it** (push: SMS, e-mail, push,
-   telemarketing) or **The customer sees it when they come** (pull: in-app,
-   self-care, chatbot). You pick the exact channels in the Info step.
+3. **How will it reach people?** — optional, and nothing is chosen for you.
+   **We send it** (push: SMS, e-mail, push, telemarketing), **The customer sees
+   it when they come** (pull: in-app, self-care, chatbot), both, or neither.
+   You pick the exact channels in the Info step.
 4. **Start building** — creates the draft and opens the editor on **Info**,
    with the steps across the top.
 
@@ -326,7 +328,8 @@ and program. The goal is not asked again here — it is the chip in the header.
 - **Pull — shown when the customer comes.** In-app card, self-care banner,
   chatbot. Nothing is sent; **Priority** decides which campaign wins the slot.
 
-A campaign uses one group or the other. Click a channel chip to toggle it.
+A campaign can use channels from one group or from both. Click a channel chip
+to toggle it.
 
 *Objective*, *Description* and *Campaign Brand* appear only if an admin has
 turned them on in Parameters.
@@ -415,7 +418,9 @@ lists always apply.
 - **Send time optimization** — let each customer receive it at the hour they
   usually engage.
 
-All push channels of a campaign share one schedule.
+All push channels of a campaign share one schedule. Pull channels are not
+sent: they are shown from the campaign's start date to its end date, and the
+step says so when the campaign has one.
 
 #### 7 · Approval
 

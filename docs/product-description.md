@@ -70,8 +70,10 @@ Two rules shape the whole flow:
 **A new campaign starts on a creation screen, not in the editor.** **+ New
 campaign** opens *Create your campaign*: one centred column with the name, a
 row of objective cards (Acquisition, Upsell / Cross-sell, Retention, Winback,
-Informational) and the push-or-pull choice as two cards (*We send it* / *The
-customer sees it when they come*). **Start building** creates the draft and
+Informational) and how it reaches people as two cards (*We send it* / *The
+customer sees it when they come*). Only the name is required: the goal and the
+reach are optional, nothing is preselected, and both reach cards can be chosen.
+**Start building** creates the draft and
 opens the editor on Info with the stepper. The goal is asked once and carries
 the campaign type, category and sub-category with it: Acquisition, Upsell /
 Cross-sell, Retention and Winback are Offer campaigns filed under Onboarding,
@@ -131,9 +133,9 @@ Step by step:
 1. **Info** — name, period, control group,
    program, and **channels**. Channels are grouped into **push** (SMS, MMS,
    e-mail, mobile/web push, telemarketing — we send) and **pull** (in-app card,
-   self-care banner, chatbot — shown when the customer comes). A campaign uses
-   one kind or the other, never both; a follow-up on the other kind is a second
-   campaign or a journey step. Priority applies to pull and telemarketing only,
+   self-care banner, chatbot — shown when the customer comes). A campaign can use
+   both kinds: the schedule applies to its push channels, and its pull channels
+   are shown for the whole campaign period. Priority applies to pull and telemarketing only,
    because only there do campaigns compete for a slot.
    Objective, Description and Campaign Brand are **configurable fields** — an
    admin turns them on per customer in Parameters, so single-brand operators

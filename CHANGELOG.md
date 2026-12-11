@@ -2,6 +2,12 @@
 
 Version numbers follow the published artifact versions.
 
+## v65 — 11 Dec 2026
+**Optional goal and reach; push and pull in one campaign** (decisions C23, C24).
+- *Create your campaign*: only the name is required. *What is it for?* and *How will it reach people?* are marked optional, no reach card is preselected, a second click clears a card, and both reach cards can be chosen.
+- A campaign can use push and pull channels together: both groups in Info are selectable and the *Push and pull don't mix* refusal is gone. The Schedule step says the schedule applies to the push channels and that pull channels are shown for the whole campaign period.
+- The first-campaign tour, the user manual and the product description are reworded to match. Tests: a new spec in `campaign.spec.js`; `tests/srv.js` no longer relies on push being preselected.
+
 ## v64 — 9 Dec 2026
 **Concept and demo labels removed from Dashboard and Reports** (decision X12). The *Demo figures at operator scale* pill (both pages), the *concept* pill and the "Concept for the flexible dashboard…" sentence on Reports, "(concept)" on the dashboard intro, the "Concept" tooltips on the disabled buttons and ", demo" after *BSS feed* are gone. The figures themselves are unchanged. The user manual is reworded to match; `dashboard.spec.js` now asserts the pill is absent.
 

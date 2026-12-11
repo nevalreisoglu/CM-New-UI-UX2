@@ -764,7 +764,6 @@ pre.code{margin:0;background:var(--brand-navy);color:#E6E6F0;border-radius:6px;p
 .chgrp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .chgrp>div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff}
 .chgrp .gh{font-size:11px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px;display:flex;align-items:center;gap:4px}
-.chgrp.push-on .pull,.chgrp.pull-on .push{opacity:.5}
 /* approval step */
 .apr{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:12px 20px 0}
 .apr .tl{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:8px}
@@ -1749,14 +1748,16 @@ opens Operation analysis filtered to it. **+ New campaign** starts a new one.
 **+ New campaign** opens a short creation screen before the editor:
 
 1. **Campaign name** — the cursor is already there. Required.
-2. **What is it for?** — pick one objective card: Acquisition, Upsell /
-   Cross-sell, Retention, Winback or Informational. The goal decides the
+2. **What is it for?** — optional. Pick one objective card: Acquisition, Upsell /
+   Cross-sell, Retention, Winback or Informational; click it again to clear it.
+   Without a goal the header reads **Set goal** until you pick one. The goal decides the
    campaign type and category for you: Informational is an Information campaign
    (no Offer step), the other four are Offer campaigns filed under their category.
    You are not asked for type, category or sub-category again.
-3. **How will it reach people?** — **We send it** (push: SMS, e-mail, push,
-   telemarketing) or **The customer sees it when they come** (pull: in-app,
-   self-care, chatbot). You pick the exact channels in the Info step.
+3. **How will it reach people?** — optional, and nothing is chosen for you.
+   **We send it** (push: SMS, e-mail, push, telemarketing), **The customer sees
+   it when they come** (pull: in-app, self-care, chatbot), both, or neither.
+   You pick the exact channels in the Info step.
 4. **Start building** — creates the draft and opens the editor on **Info**,
    with the steps across the top.
 
@@ -1835,7 +1836,8 @@ and program. The goal is not asked again here — it is the chip in the header.
 - **Pull — shown when the customer comes.** In-app card, self-care banner,
   chatbot. Nothing is sent; **Priority** decides which campaign wins the slot.
 
-A campaign uses one group or the other. Click a channel chip to toggle it.
+A campaign can use channels from one group or from both. Click a channel chip
+to toggle it.
 
 *Objective*, *Description* and *Campaign Brand* appear only if an admin has
 turned them on in Parameters.
@@ -1924,7 +1926,9 @@ lists always apply.
 - **Send time optimization** — let each customer receive it at the hour they
   usually engage.
 
-All push channels of a campaign share one schedule.
+All push channels of a campaign share one schedule. Pull channels are not
+sent: they are shown from the campaign's start date to its end date, and the
+step says so when the campaign has one.
 
 #### 7 · Approval
 
@@ -2476,7 +2480,7 @@ const statusPill=st=>`<span class="pill ${CAMP_STATUS_CLS[st]||''}">${st}</span>
 const APPROVERS=[DEMO_USERS.approver,DEMO_USERS.approver2,'Marketing lead (any)'];
 /* tooltip helper — every field that needs explaining gets one (meeting 3) */
 const tip=t=>`<span class="tip" data-tip="${esc(t)}">i</span>`;
-const TIPS={goal:'What the campaign is for — chosen when it was created. It sets the campaign type and files it under a category: Informational is an Information campaign with no Offer step, the others are Offer campaigns.',converted:'Customers who took the action the campaign asked for — renewing a package, accepting an offer, buying an upsell. The action is defined per campaign and counted within 7 days of delivery.',name:'Shown in lists, reports and the approver\'s queue. Keep it searchable: what, for whom, when.',id:'Given by the system when the campaign is first saved. Used in reports and the Event DataMart.',type:'Offer = the customer gets an offer or promo code (Offer step). Info = a message only; the Offer step is skipped.',label:'Which brand sends the campaign. Only shown for multi-brand customers (Parameters › Campaign form).',category:'Reporting dimension. Categories are managed in Parameters.',sub:'Second reporting level under the category.',channels:'Pick the channels this campaign sends on. One content per channel is created in Channel & content; the same schedule applies to all of them.',start:'From this moment the campaign may run. Nothing is sent before it.',end:'After this moment no send happens, even if a schedule is still open.',cg:'A random share of the target is held back and gets nothing, so the effect can be measured. Method and size come from Parameters.',presend:'Days between two sends of this same campaign to one customer.',program:'Optional grouping of campaigns that belong to one business programme.',cbd:'Customer based delivery: one customer gets one send per run, even if several rows match.',alarms:'Get an alarm when a run fails or delivers below the expected volume.',priority:'When several pull campaigns compete for the same slot (app card, WSC banner, chatbot) the higher priority wins. Not used for push sends.',objective:'What the campaign should achieve, in one or two sentences. Shown to the approver.',desc:'Long description for colleagues. Hidden by default (Parameters › Campaign form).',target:'Segments are applied top to bottom: includes add customers, excludes remove them. Global exclusion lists are always applied last.',sortCol:'When a channel has a daily capacity, customers are sent in this order.',template:'The design: layout, brand blocks, fixed elements. Made by the admin under Templates. You write the text into its slots below; the design stays untouched.',variants:'A/B: two texts, a share of the target gets B, the rest gets the winner. Dynamic: the template\'s language / segment variants are picked per customer from a DataMart column.',abSplit:'Share of the target that receives variant B during the test.',dyn:'DataMart column whose value picks the variant at send time.',text:'The message itself. Placeholders like {{FIRST_NAME}} resolve per customer at send time.',override:'Sends to everyone in the target and ignores cooldown, overlap and pre-sent rules. Only for regulatory or service messages.',trigger:'Run now = once, right after approval. Schedule = at the chosen times until the end date.',sto:'Send time optimisation: the AI picks each customer\'s best hour on the day; the time here is the earliest slot.',approver:'Who is asked to approve. The approver sees the summary and this note.',approvalNote:'Tell the approver what to look at: the audience size, the offer, anything unusual.',promo:'Optional code the customer quotes to claim the offer. Use {{PROMO_CODE}} in the content.'};
+const TIPS={goal:'What the campaign is for — chosen when it was created. It sets the campaign type and files it under a category: Informational is an Information campaign with no Offer step, the others are Offer campaigns.',converted:'Customers who took the action the campaign asked for — renewing a package, accepting an offer, buying an upsell. The action is defined per campaign and counted within 7 days of delivery.',name:'Shown in lists, reports and the approver\'s queue. Keep it searchable: what, for whom, when.',id:'Given by the system when the campaign is first saved. Used in reports and the Event DataMart.',type:'Offer = the customer gets an offer or promo code (Offer step). Info = a message only; the Offer step is skipped.',label:'Which brand sends the campaign. Only shown for multi-brand customers (Parameters › Campaign form).',category:'Reporting dimension. Categories are managed in Parameters.',sub:'Second reporting level under the category.',channels:'Pick the channels this campaign sends on. One content per channel is created in Channel & content; push channels share one schedule, pull channels are shown for the whole campaign period.',start:'From this moment the campaign may run. Nothing is sent before it.',end:'After this moment no send happens, even if a schedule is still open.',cg:'A random share of the target is held back and gets nothing, so the effect can be measured. Method and size come from Parameters.',presend:'Days between two sends of this same campaign to one customer.',program:'Optional grouping of campaigns that belong to one business programme.',cbd:'Customer based delivery: one customer gets one send per run, even if several rows match.',alarms:'Get an alarm when a run fails or delivers below the expected volume.',priority:'When several pull campaigns compete for the same slot (app card, WSC banner, chatbot) the higher priority wins. Not used for push sends.',objective:'What the campaign should achieve, in one or two sentences. Shown to the approver.',desc:'Long description for colleagues. Hidden by default (Parameters › Campaign form).',target:'Segments are applied top to bottom: includes add customers, excludes remove them. Global exclusion lists are always applied last.',sortCol:'When a channel has a daily capacity, customers are sent in this order.',template:'The design: layout, brand blocks, fixed elements. Made by the admin under Templates. You write the text into its slots below; the design stays untouched.',variants:'A/B: two texts, a share of the target gets B, the rest gets the winner. Dynamic: the template\'s language / segment variants are picked per customer from a DataMart column.',abSplit:'Share of the target that receives variant B during the test.',dyn:'DataMart column whose value picks the variant at send time.',text:'The message itself. Placeholders like {{FIRST_NAME}} resolve per customer at send time.',override:'Sends to everyone in the target and ignores cooldown, overlap and pre-sent rules. Only for regulatory or service messages.',trigger:'Run now = once, right after approval. Schedule = at the chosen times until the end date.',sto:'Send time optimisation: the AI picks each customer\'s best hour on the day; the time here is the earliest slot.',approver:'Who is asked to approve. The approver sees the summary and this note.',approvalNote:'Tell the approver what to look at: the audience size, the offer, anything unusual.',promo:'Optional code the customer quotes to claim the offer. Use {{PROMO_CODE}} in the content.'};
 /* ---------- PROGRAM = a business initiative: goal, period, owner, its campaigns and journeys, roll-up results. Not a folder of campaign IDs. ---------- */
 const PROGRAMS=[
   {id:'PRG-1',name:'Package renewal',desc:'Keep prepaid customers on a package: reminders before expiry, a renewal offer, a last-day nudge and the app follow-up.',owner:'Felix (CVM)',category:'Retention',start:'2026-09-01',end:'2026-12-31',goal:{metric:'Conversions',target:120},journeys:['JRN-07'],cap:{n:2,per:'week'},report:true,created:'2026-08-20',by:DEMO_USERS.me},
@@ -3549,7 +3553,7 @@ function campBlank(){ const nid=String(Math.max(...CAMPAIGNS.map(c=>parseInt(c.i
 function campCopy(id){ const src=CAMPAIGNS.find(x=>x.id===id); campOpen(null); Object.assign(campDraft,JSON.parse(JSON.stringify({type:src.type,goal:campGoal(src),label:src.label,category:src.category,sub:src.sub,cg:src.cg,presend:src.presend,program:src.program,objective:src.objective,desc:src.desc,lists:src.lists,strategy:src.strategy,offers:src.offers,channels:src.channels,contents:src.contents,plans:src.plans.map(p=>Object.assign({},p,{status:'Draft'})),eventDriven:src.eventDriven,promo:src.promo,rules:src.rules,sched:src.sched,rulesMode:src.rulesMode,override:src.override,priority:src.priority})),{name:src.name+' (copy)'}); renderCampaigns(); toast('Campaign copied',`Settings of ${src.id} copied into a new draft — rename and adjust.`); }
 /* New campaign starts on a centred creation screen (decision C9): name, objective, push or pull, one CTA.
    The stepper appears only once the draft exists. campOpen(null) still goes straight to the form. */
-let ccObj='', ccReach='push';
+let ccObj='', ccReach=[];
 /* The goal is asked once, on the creation screen, and carries the campaign type, category and
    sub-category with it — the Info step shows the goal, not the three fields (decision C13). */
 const CAMP_GOAL={'Acquisition':{type:'Offer',category:'Onboarding',sub:'Welcome'},'Upsell / Cross-sell':{type:'Offer',category:'Upsell',sub:'Data add-on'},
@@ -3566,16 +3570,16 @@ const CC_OBJ=[
 const CC_REACH=[
   ['push','We send it','SMS, e-mail, push or a call — it goes out on a schedule.','<path d="M4 12l16-8-6 16-3-7z"/>','sms'],
   ['pull','The customer sees it when they come','In the app, on self-care or in the chatbot — nothing is sent.','<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 17h2"/>','inapp']];
-function campCreate(){ campVisited=new Set(); campLeft=new Set(); campLastStep=null; campSubmitTried=false; campMode='create'; campSel=null; campStep=0; campDraft=campBlank(); campSavedAt=''; ccObj=''; ccReach='push'; renderCampaigns(); }
+function campCreate(){ campVisited=new Set(); campLeft=new Set(); campLastStep=null; campSubmitTried=false; campMode='create'; campSel=null; campStep=0; campDraft=campBlank(); campSavedAt=''; ccObj=''; ccReach=[]; renderCampaigns(); }
 function renderCampCreate(card){ const c=campDraft; const ic=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
   const recent=[...CAMPAIGNS].sort((a,b)=>(b.updated||'').localeCompare(a.updated||'')).slice(0,3);
   card.innerHTML=`<div class="cc-top"><button class="btn sm outline" id="camp-back">‹ Campaign list</button></div>
   <div class="cc">
-    <div class="cc-hd"><h2>Create your campaign</h2><p>Give it a name and a goal, choose how it reaches people — the details come next.</p></div>
+    <div class="cc-hd"><h2>Create your campaign</h2><p>Give it a name to start — the goal and how it reaches people can be chosen now or later.</p></div>
     <div class="fld cc-name"><label for="cc-name" class="req">Campaign name</label><input id="cc-name" data-k="name" maxlength="100" value="${esc(c.name)}" placeholder="e.g. Package renewal — SMS offer" autocomplete="off"></div>
-    <div class="cc-sec"><div class="cc-l">What is it for?</div><div class="cc-obj">${CC_OBJ.map(([k,d,svg])=>`<button type="button" class="cc-card ${ccObj===k?'on':''}" data-obj="${k}" aria-pressed="${ccObj===k}">${ic(svg)}<b>${k}</b><span>${d}</span></button>`).join('')}</div></div>
-    <div class="cc-sec"><div class="cc-l">How will it reach people?</div><div class="cc-reach">${CC_REACH.map(([k,t,d,svg])=>`<button type="button" class="cc-card ${ccReach===k?'on':''}" data-reach="${k}" aria-pressed="${ccReach===k}">${ic(svg)}<b>${t}</b><span>${d}</span></button>`).join('')}</div>
-      <small>A campaign is either push or pull. You pick the exact channels in the next step.</small></div>
+    <div class="cc-sec"><div class="cc-l">What is it for? <small>— optional</small></div><div class="cc-obj">${CC_OBJ.map(([k,d,svg])=>`<button type="button" class="cc-card ${ccObj===k?'on':''}" data-obj="${k}" aria-pressed="${ccObj===k}">${ic(svg)}<b>${k}</b><span>${d}</span></button>`).join('')}</div></div>
+    <div class="cc-sec"><div class="cc-l">How will it reach people? <small>— optional, pick one or both</small></div><div class="cc-reach">${CC_REACH.map(([k,t,d,svg])=>`<button type="button" class="cc-card ${ccReach.includes(k)?'on':''}" data-reach="${k}" aria-pressed="${ccReach.includes(k)}">${ic(svg)}<b>${t}</b><span>${d}</span></button>`).join('')}</div>
+      <small>A campaign can send and be shown at the same time. You pick the exact channels in the next step.</small></div>
     <div class="cc-go"><button class="btn primary" id="cc-start">Start building</button><button class="cc-skip" id="cc-skip">Skip — go straight to the form</button></div>
     <div class="cc-tpl"><div class="cc-l">Start from a template <small>— a copy of a recent campaign</small></div>
       <div class="cc-tpls">${recent.map(x=>`<button type="button" class="cc-t" data-cctpl="${x.id}"><b>${esc(x.name)}</b><span>${x.id} · ${esc(x.category)} · ${(x.channels||[]).map(chName).join(', ')||'no channel'}</span><em>Use a copy ›</em></button>`).join('')}</div></div>
@@ -3584,12 +3588,12 @@ function renderCampCreate(card){ const c=campDraft; const ic=d=>`<svg viewBox="0
   if(document.activeElement===document.body||!card.contains(document.activeElement)) setTimeout(()=>{ if(campMode==='create'&&document.body.contains(nm)&&!document.querySelector('.tour-card')) nm.focus(); },0);
   const rer=()=>{ renderCampCreate(card); const i=card.querySelector('#cc-name'); if(i) i.blur(); };
   card.querySelectorAll('[data-obj]').forEach(b=>b.onclick=()=>{ ccObj=ccObj===b.dataset.obj?'':b.dataset.obj; rer(); });
-  card.querySelectorAll('[data-reach]').forEach(b=>b.onclick=()=>{ ccReach=b.dataset.reach; rer(); });
+  card.querySelectorAll('[data-reach]').forEach(b=>b.onclick=()=>{ const k=b.dataset.reach; ccReach=ccReach.includes(k)?ccReach.filter(x=>x!==k):[...ccReach,k]; rer(); });
   card.querySelector('#camp-back').onclick=()=>{ campMode='list'; renderCampaigns(); };
   card.querySelector('#cc-skip').onclick=()=>campOpen(null);
   card.querySelectorAll('[data-cctpl]').forEach(b=>b.onclick=()=>campCopy(b.dataset.cctpl));
   card.querySelector('#cc-start').onclick=()=>{ if(!c.name.trim()){ toast('Name is required','Give the campaign a name your team will recognise.','bad'); nm.focus(); return; }
-    if(ccObj) campSetGoal(c,ccObj); c.channels=[CC_REACH.find(x=>x[0]===ccReach)[4]]; syncPlans(c);
+    if(ccObj) campSetGoal(c,ccObj); c.channels=CC_REACH.filter(x=>ccReach.includes(x[0])).map(x=>x[4]); syncPlans(c);
     campMode='detail'; campStep=0; renderCampaigns(); };
 }
 function campOpen(id){ campVisited=new Set(); campLeft=new Set(); campLastStep=null; campSubmitTried=false; campMode='detail'; campSel=id; campStep=0; campDraft=id?JSON.parse(JSON.stringify(CAMPAIGNS.find(c=>c.id===id))):campBlank(); campSavedAt=''; renderCampaigns(); }
@@ -3681,10 +3685,10 @@ function renderCampaigns(){
 }
 /* ---------- delivery = channel + content + rules + schedule, kept per channel behind the scenes; the user just fills campaign steps ---------- */
 const PLAN_CHANNELS=[['sms','SMS'],['isms','Interactive SMS'],['mms','MMS'],['email','Email'],['push','Mobile Push'],['webpush','Web Push'],['tm','Telemarketing'],['inapp','In-App'],['wsc','WSC'],['chatbot','Chatbot']];
-/* push = we send to the customer; pull = the customer sees it when they come. One campaign uses one kind (meeting 3). */
+/* push = we send to the customer; pull = the customer sees it when they come. One campaign can use both (decision C23). */
 const CH_KIND={sms:'push',isms:'push',mms:'push',email:'push',push:'push',webpush:'push',tm:'push',inapp:'pull',wsc:'pull',chatbot:'pull'};
 const chName=k=>(PLAN_CHANNELS.find(x=>x[0]===k)||[k,k])[1];
-const campKind=c=>{ const chs=c.channels||[]; return chs.some(ch=>CH_KIND[ch]==='pull')?'pull':chs.length?'push':''; };
+const campHas=(c,kind)=>(c.channels||[]).some(ch=>CH_KIND[ch]===kind);
 const prioRelevant=c=>(c.channels||[]).some(ch=>CH_KIND[ch]==='pull'||ch==='tm');
 const planModeText=p=>[p.ab?'A/B':'',p.dynOn?'Dynamic · '+p.dyn:''].filter(Boolean).join(' · ')||'Single';
 /* render the picked template with this campaign's edited text — the marketer sees what the customer sees */
@@ -3893,6 +3897,8 @@ function campRulesHtml(c){ c.rules=c.rules||defaultRules(c); const m=c.rulesMode
     :`<div class="empty" style="padding:18px 20px">Choose one to continue. The standard rules are what most campaigns use.</div>`}`;
 }
 function campSchedHtml(c){ const s=c.sched=c.sched||defaultSched();
+  const nm=k=>(c.channels||[]).filter(ch=>CH_KIND[ch]===k).map(chName), pushN=nm('push'), pullN=nm('pull');
+  const chNote=(pushN.length?`The same schedule applies to every push channel of the campaign (${esc(pushN.join(', '))}). `:pullN.length?'':'No channel picked yet — the schedule applies to the push channels. ')+(pullN.length?`<span id="camp-pullnote">${esc(pullN.join(', '))} ${pullN.length>1?'are':'is'} not sent: ${pullN.length>1?'they are':'it is'} shown when the customer comes, from the campaign's start date to its end date.</span> `:'');
   return `<div class="h4" style="padding-top:12px"><span class="req">When should it go out?</span> ${tip(TIPS.trigger)} <span style="font-weight:400;color:var(--ink-2)">— required; nothing is chosen for you, so nothing goes out by accident</span></div>
     <div class="tcards" id="camp-strig" role="radiogroup" aria-label="When should it go out?">
       <button type="button" role="radio" aria-checked="${s.trigger==='Run now'}" class="tcard ${s.trigger==='Run now'?'on':''}" data-strig="Run now"><span class="ico">▶</span><span><b>Run now</b><small>Once, right after approval.</small></span>${s.trigger==='Run now'?'<span class="chk">✔</span>':''}</button>
@@ -3905,7 +3911,7 @@ function campSchedHtml(c){ const s=c.sched=c.sched||defaultSched();
       ${s.type==='Weekly'?`<div class="fld span2"><label>Days <span style="color:var(--ink-3)">— up to the send count; cycles back to the first day</span></label><div class="chsel">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<button type="button" class="${s.days.includes(d)?'on':''}" data-day="${d}">${d}</button>`).join('')}</div></div>`:''}
       <div class="fld span2"><label class="ck"><input type="checkbox" data-sk="sto" ${s.sto?'checked':''}> Send time optimization ${tip(TIPS.sto)} <span style="color:var(--ink-3)">— AI picks each customer's best hour within the day; the time above is the earliest slot</span></label></div>`
     :`<div class="note span2">Runs once, right after approval. The target is evaluated at that moment.</div>`}
-    <div class="note span2">The same schedule applies to every channel of the campaign (${(c.channels||[]).map(ch=>PLAN_CHANNELS.find(x=>x[0]===ch)[1]).join(', ')||'none yet'}). Journeys decide their own timing per step.</div>
+    <div class="note span2">${chNote}Journeys decide their own timing per step.</div>
   </div>`;
 }
 function bindDelivery(card,c,step){
@@ -3977,14 +3983,14 @@ function renderCampDetail(card){
   const sel=(k,label,opts,req)=>`<div class="fld"><label class="${req?'req':''}">${label}${TIPS[k]?tip(TIPS[k]):''}</label><select data-k="${k}">${opts.map(o=>`<option ${String(c[k])===String(o)?'selected':''}>${esc(o)}</option>`).join('')}</select></div>`;
   const inp=(k,label,req,type,ro)=>`<div class="fld"><label class="${req?'req':''}">${label}${TIPS[k]?tip(TIPS[k]):''}</label><input data-k="${k}" type="${type||'text'}" value="${esc(c[k]||'')}" ${ro?'readonly':''}></div>`;
   let body='';
-  if(campStep===0){ const kind=campKind(c); const chBtn=([k,n])=>`<button type="button" class="${(c.channels||[]).includes(k)?'on':''}" data-ch="${k}">${n}</button>`;
+  if(campStep===0){ const chBtn=([k,n])=>`<button type="button" class="${(c.channels||[]).includes(k)?'on':''}" data-ch="${k}">${n}</button>`;
     body=`<div class="form2">
       <div class="fld"><label class="req">Name ${tip(TIPS.name)}</label><input data-k="name" maxlength="100" value="${esc(c.name)}" placeholder="Campaign name"><div class="cnt">${c.name.length}/100</div></div>
       ${inp('id','Campaign ID',false,'text',true)}
       ${CAMP_CFG.multiBrand?sel('label','Campaign Brand',CAMP_LABELS,true):''}
       <div class="fld span2"><label class="req">Channels ${tip(TIPS.channels)}</label>
-        <div class="chgrp ${kind?kind+'-on':''}"><div class="push"><div class="gh">Push — we send to the customer ${tip('Outbound sends: SMS, MMS, e-mail, mobile / web push, telemarketing. One schedule for all of them.')}</div><div class="chsel">${PLAN_CHANNELS.filter(([k])=>CH_KIND[k]==='push').map(chBtn).join('')}</div></div><div class="pull"><div class="gh">Pull — shown when the customer comes ${tip('In-app card, web self-care banner, chatbot answer. Nothing is sent; the campaign is offered when the customer opens the channel. Priority decides which campaign wins the slot.')}</div><div class="chsel">${PLAN_CHANNELS.filter(([k])=>CH_KIND[k]==='pull').map(chBtn).join('')}</div></div></div>
-        <small style="color:var(--ink-3)">A campaign uses either push or pull channels, not both${kind?` — this one is <b>${kind}</b>`:''}. A follow-up on the other kind is a second campaign or a journey step.</small></div>
+        <div class="chgrp ${campHas(c,'push')?'push-on':''} ${campHas(c,'pull')?'pull-on':''}"><div class="push"><div class="gh">Push — we send to the customer ${tip('Outbound sends: SMS, MMS, e-mail, mobile / web push, telemarketing. One schedule for all of them.')}</div><div class="chsel">${PLAN_CHANNELS.filter(([k])=>CH_KIND[k]==='push').map(chBtn).join('')}</div></div><div class="pull"><div class="gh">Pull — shown when the customer comes ${tip('In-app card, web self-care banner, chatbot answer. Nothing is sent; the campaign is offered when the customer opens the channel. Priority decides which campaign wins the slot.')}</div><div class="chsel">${PLAN_CHANNELS.filter(([k])=>CH_KIND[k]==='pull').map(chBtn).join('')}</div></div></div>
+        <small style="color:var(--ink-3)">Pick from one group or both. Push channels go out on the schedule; pull channels are shown for the whole campaign period.</small></div>
       <div style="display:flex;flex-direction:column;gap:12px">${inp('start','Start Date',true,'datetime-local')}${inp('end','End Date',true,'datetime-local')}</div>
       <div style="display:flex;flex-direction:column;gap:12px">${sel('cg','Control Group Selection',CAMP_CGS,true)}</div>
       <div style="display:flex;flex-direction:column;gap:12px">${sel('program','Program',CAMP_PROGRAMS)}${CAMP_CFG.objective?`<div class="fld"><label>Objective ${tip(TIPS.objective)}</label><textarea data-k="objective" maxlength="225" style="font-family:var(--sans);font-size:12.5px;min-height:48px">${esc(c.objective)}</textarea><div class="cnt">${c.objective.length}/225</div></div>`:''}</div>
@@ -4074,7 +4080,7 @@ function renderCampDetail(card){
   card.querySelectorAll('[data-k]').forEach(el=>{ const h=()=>{ const k=el.dataset.k; if(el.type==='checkbox') c[k]=el.checked; else if(el.type==='range'){ c[k]=+el.value; g('prio-out').textContent=el.value; return; } else c[k]=el.value; if(k==='category'){ c.sub=(CAMP_CATS[c.category]||[''])[0]; renderCampDetail(card); } if((k==='type'||k==='cg')&&campStep===0) renderCampDetail(card); }; el.oninput=h; el.onchange=h; });
   card.querySelectorAll('[data-pr]').forEach(el=>{ el.oninput=el.onchange=()=>{ c.promo[el.dataset.pr]=el.value; }; });
   card.querySelectorAll('.cnt').forEach(cn=>{ const inp=cn.parentElement.querySelector('[maxlength]'); if(inp) inp.addEventListener('input',()=>cn.textContent=`${inp.value.length}/${inp.maxLength}`); });
-  if(campStep===0) card.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{ const ch=b.dataset.ch; c.channels=c.channels||[]; const i=c.channels.indexOf(ch); if(i>=0) c.channels.splice(i,1); else { const kind=campKind(c); if(kind&&CH_KIND[ch]!==kind){ toast('Push and pull don\'t mix',`${chName(ch)} is a ${CH_KIND[ch]} channel; this campaign already uses ${kind} channels (${c.channels.map(chName).join(', ')}). Remove them first, or make a second campaign / a journey.`,'warn'); return; } c.channels.push(ch); } syncPlans(c); renderCampDetail(card); });
+  if(campStep===0) card.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{ const ch=b.dataset.ch; c.channels=c.channels||[]; const i=c.channels.indexOf(ch); if(i>=0) c.channels.splice(i,1); else c.channels.push(ch); syncPlans(c); renderCampDetail(card); });
   if(campStep===1){
     g('tg-q').oninput=e=>{ tgQ=e.target.value; const v=tgQ; renderCampDetail(card); const i=g('tg-q'); i.focus(); i.setSelectionRange(v.length,v.length); };
     g('tg-grp').onchange=e=>{ tgGrp=e.target.value; renderCampDetail(card); };
@@ -5784,14 +5790,14 @@ const TOURS={
     advance:{until:()=>campDraft&&campDraft.name.trim().length>=3},
     sample:()=>{ campDraft.name='Package renewal — SMS offer (my first)'; tourRerenderCamp(); }},
    {id:'start', view:'campaigns', before:()=>{ if(campMode!=='create'&&campMode!=='detail') campCreate(); }, target:'#cc-start, #camp-card .stepper', placement:'top',
-    title:'Pick a goal, then start building', body:'The goal and <b>push or pull</b> set sensible defaults — a <b>Retention</b> goal files it under Retention, <b>We send it</b> starts it on SMS. Everything stays editable. <b>Start building</b> opens the editor with its steps.',
+    title:'Pick a goal, then start building', body:'Only the name is required. A goal files the campaign — <b>Retention</b> under Retention — and <b>We send it</b> or <b>The customer sees it</b> starts it on a first channel; pick one, both or neither. Everything stays editable. <b>Start building</b> opens the editor with its steps.',
     advance:{until:()=>campMode==='detail'},
     sample:()=>{ ccObj=ccObj||'Retention'; const b=document.getElementById('cc-start'); if(b) b.click(); }},
    {id:'type', view:'campaigns', before:()=>tourCampStep(0), target:'#camp-goalchip', placement:'bottom',
     title:'The goal you picked', body:'The goal from the first screen sits in the header, and it decides the rest: <b>Informational</b> is an <b>Information</b> campaign that only tells people something, so it skips the Offer step; every other goal is an <b>Offer</b> campaign filed under its category. Ours is Retention — click the chip to change it.',
     advance:'next'},
    {id:'channels', view:'campaigns', before:()=>tourCampStep(0), target:'#camp-card .chgrp', placement:'top',
-    title:'Pick the channels', body:'<b>Push</b> means we send it: SMS, e-mail, push, telemarketing. <b>Pull</b> means it waits to be shown when the customer comes to the app or the portal. A campaign uses one kind or the other, never both. Pick <b>SMS</b>.',
+    title:'Pick the channels', body:'<b>Push</b> means we send it: SMS, e-mail, push, telemarketing. <b>Pull</b> means it waits to be shown when the customer comes to the app or the portal. A campaign can use both. Pick <b>SMS</b>.',
     advance:{until:()=>campDraft&&(campDraft.channels||[]).length>0},
     sample:()=>{ campDraft.channels=['sms']; syncPlans(campDraft); tourRerenderCamp(); }},
    {id:'ready', view:'campaigns', before:()=>tourCampStep(0), target:'#camp-card .stepper', placement:'bottom',

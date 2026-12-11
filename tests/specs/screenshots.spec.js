@@ -20,6 +20,7 @@ const SHOTS = [
     await app.locator('#camp-new').click();
     await app.locator('#cc-name').fill('Package renewal — SMS offer');
     await app.locator('#camp-card [data-obj="Retention"]').click();
+    await app.locator('#camp-card [data-reach="push"]').click();
     await app.locator('#cc-start').click();
   }],
   ['journey-list', 'admin', async (app) => app.locator('.nav button[data-view="journeys"]').click()],
