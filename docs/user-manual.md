@@ -225,7 +225,7 @@ A program is the business initiative campaigns and journeys belong to.
 ## Building a campaign
 
 **Campaign** in the menu opens the **Campaign List**: a search box, **Type**
-chips (All · Offer · Information), **Status** chips (All · Active · Draft · Pending
+chips (All · Offer · Information · Loyalty · Universal), **Status** chips (All · Active · Draft · Pending
 approval · Expired) and **Advanced filters** for category, campaign brand (when
 the admin has turned it on), datamart, delivery status, created by and the
 start and end dates. Each row shows how ready the campaign is to submit as a
@@ -246,11 +246,15 @@ opens Operation analysis filtered to it. **+ New campaign** starts a new one.
    campaign type and category for you: Informational is an Information campaign
    (no Offer step), the other four are Offer campaigns filed under their category.
    You are not asked for type, category or sub-category again.
-3. **How will it reach people?** — optional, and nothing is chosen for you.
+3. **Campaign type** — optional. **Offer**, **Information**, **Loyalty** or
+   **Universal**. Picking a goal selects the type for you; click another card
+   if it should be different. Left empty, the campaign starts as an Offer
+   campaign. Only an Information campaign has no Offer step.
+4. **How will it reach people?** — optional, and nothing is chosen for you.
    **We send it** (push: SMS, e-mail, push, telemarketing), **The customer sees
    it when they come** (pull: in-app, self-care, chatbot), both, or neither.
    You pick the exact channels in the Info step.
-4. **Start building** — creates the draft and opens the editor on **Info**,
+5. **Start building** — creates the draft and opens the editor on **Info**,
    with the steps across the top.
 
 Below that, **Start from a template** opens a copy of one of your three most
@@ -306,10 +310,12 @@ An **Information** campaign has nothing to offer, so the Offer step leaves the
 path: the stepper shows seven steps and runs from Targeting straight to Channel
 & content, and *Ready to submit* counts five.
 
-**The header** shows the status, the campaign type (**Offer** or
-**Information**) and the goal — **Goal: Retention**, for example. Click the goal
-chip to change it; a campaign opened with *Skip* reads **Set goal** until you
-pick one. Changing the goal changes the type and category with it.
+**The header** shows the status, the campaign type (**Offer**, **Information**,
+**Loyalty** or **Universal**) and the goal — **Goal: Retention**, for example.
+Click the type chip to choose another type. Click the goal chip to change the
+goal; a campaign opened with *Skip* reads **Set goal** until you pick one.
+Changing the goal sets the type and category it suggests; the type can then be
+changed again.
 
 Each step opens with a heading that says what it is for — *Tell us about your
 campaign*, *Who will you reach?*, *What will you offer?*, *How will you reach

@@ -90,6 +90,37 @@ test.describe('campaign creation screen', () => {
     await expect(app.locator('#camp-pullnote')).toContainText('In-App, WSC are not sent');
   });
 
+  test('the campaign type can be chosen on the creation screen and changed in the header (C25)', async ({ app }) => {
+    await app.locator('.nav button[data-view="campaigns"]').click();
+    await app.locator('#camp-new').click();
+    await expect(app.locator('#camp-card [data-cctype]')).toHaveText([/^Offer/, /^Information/, /^Loyalty/, /^Universal/]);
+    await expect(app.locator('#camp-card [data-cctype].on')).toHaveCount(0);
+    // A goal suggests the type…
+    await app.locator('#camp-card [data-obj="Informational"]').click();
+    await expect(app.locator('#camp-card [data-cctype].on')).toHaveText(/^Information/);
+    await app.locator('#camp-card [data-obj="Retention"]').click();
+    await expect(app.locator('#camp-card [data-cctype].on')).toHaveText(/^Offer/);
+    // …and the marketer can choose another.
+    await app.locator('#camp-card [data-cctype="Loyalty"]').click();
+    await app.locator('#cc-name').fill('Points for renewals');
+    await app.locator('#cc-start').click();
+    await expect(app.locator('#camp-typechip')).toHaveText('Loyalty');
+    await expect(app.locator('#camp-goalchip')).toHaveText(/Goal: Retention/);
+    // Loyalty and Universal keep the Offer step; only Information leaves the path.
+    await expect(app.locator('#camp-card .stepper button:visible')).toHaveCount(8);
+    await app.locator('#camp-typechip').click();
+    await expect(app.locator('#camp-typepop [data-ctype]')).toHaveCount(4);
+    await app.locator('#camp-typepop [data-ctype="Information"]').click();
+    await expect(app.locator('#camp-typechip')).toHaveText('Information');
+    await expect(app.locator('#camp-card .stepper button:visible')).toHaveCount(7);
+    await app.locator('#camp-typechip').click();
+    await app.locator('#camp-typepop [data-ctype="Universal"]').click();
+    await expect(app.locator('#camp-card .stepper button:visible')).toHaveCount(8);
+    // The list's Type filter offers the four types.
+    await app.locator('#camp-back').click();
+    for (const t of ['Offer', 'Information', 'Loyalty', 'Universal']) await expect(app.locator('#camp-card .chipbar').first()).toContainText(t);
+  });
+
   test('a template opens a copy of a recent campaign', async ({ app }) => {
     await app.locator('.nav button[data-view="campaigns"]').click();
     await app.locator('#camp-new').click();
