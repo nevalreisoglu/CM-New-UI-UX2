@@ -3,7 +3,7 @@
 Version numbers follow the published artifact versions.
 
 ## Docs — 11 Dec 2026
-**Developer hand-off document** (`docs/developer-handoff.md`, Turkish). Roles, the object model, the campaign, journey and segment flows with their rules and status diagrams, what is stand-in in the prototype, open points, and a code map. No change to `index.html`.
+**Presenter's guide for the development team** (`docs/developer-handoff.md`, Turkish, plain language). What to say screen by screen: why the redesign, roles, campaign, journey, segments, program, results screens, surveys, administration, what is stand-in in the prototype, and the questions for the team. No change to `index.html`.
 
 ## v76 — 11 Dec 2026
 **Segment groups in Segments; a richer query builder** (decisions S5, S6).

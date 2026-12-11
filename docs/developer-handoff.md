@@ -1,566 +1,415 @@
-# ECM yeni arayüz — geliştirici anlatım dokümanı
+# ECM yeni arayüz — geliştirme ekibine anlatım rehberi
 
-Bu doküman, `index.html` prototipini geliştirme ekibine anlatmak için yazıldı.
-Ekranların ne yaptığını, akışların hangi sırayla ve hangi kurallarla
-ilerlediğini ve prototipte neyin gerçek, neyin temsili olduğunu anlatır.
+Bu rehber, prototipi geliştirme ekibine anlatırken izlenecek sırayı ve her
+ekranda söylenecekleri içerir. Ekran ve buton adları ekranda göründüğü gibi
+İngilizce bırakıldı; gerisi sade Türkçedir.
 
-Ekran, alan ve buton adları arayüzde göründüğü gibi İngilizce bırakıldı.
-Parantez içindeki kodlar (C17, J1, S5 …) `docs/decisions.md` dosyasındaki karar
-numaralarıdır; her kuralın gerekçesi orada yazılıdır.
-
-İlgili dosyalar:
-
-- `docs/decisions.md` — bütün ürün kararları ve nedenleri
-- `docs/user-manual.md` — ekran ekran kullanım kılavuzu
-- `docs/product-description.md` — modül modül ürün tanımı
-- `CHANGELOG.md` — sürüm geçmişi
+Önerilen süre: 45–60 dakika. Sıra: neden değiştirdik → kim kullanıyor →
+kampanya → journey → segment → program → sonuç ekranları → anket → yönetim →
+prototipte gerçek olmayanlar → ekipten beklediğimiz cevaplar.
 
 ---
 
-## 1. Prototip nedir, nasıl okunmalı
+## 1. Açılış: neyi, neden değiştirdik
 
-- Tek dosyadır: `index.html` (HTML + CSS + sade JavaScript). Kurulum, sunucu
-  ve giriş yoktur; tarayıcıda açılır.
-- **Ürün kodu değildir, referanstır.** Ekran yerleşimi, akış sırası, alan
-  kuralları ve metinler bağlayıcıdır. Kodun iç yapısı (tek dosya, global
-  değişkenler, `render…()` fonksiyonları) ürün mimarisi için örnek değildir.
-- **Hiçbir şey kaydedilmez, hiçbir şey gönderilmez.** Sayfa yenilenince örnek
-  veriye döner. Tarayıcı deposu kullanılmaz.
-- Örnek veri küçüktür: 30 müşteri, 18 kampanya, 3 journey. Dashboard ve
-  Reports toplamları tek bir çarpanla operatör ölçeğine büyütülür
-  (`DEMO_SCALE`, D13); satır seviyesindeki ekranlar küçük veriyle çalışır.
-- Prototipin "bugünü" sabittir: 14 Eylül 2026 (`TODAY`).
+Söylenecek ana fikir: **veri modeline dokunmadık; kimin neyi, hangi sırayla
+gördüğünü yeniden düzenledik.**
 
-Neyin temsili olduğu Bölüm 12'de tek listede toplanmıştır.
+Eski ekranların sorunları:
 
----
+- Kampanya tek ve uzun bir formdu; kullanılmayan alanlar da oradaydı.
+- Neyin eksik olduğunu kimse söylemiyordu; yarım kampanyayı onaylayan fark
+  ediyordu.
+- Herkes her şeyi görüyordu; yönetici de admin ile aynı ekrana düşüyordu.
+- Kampanyayı kurduktan sonra gönderim için ayrı bir "delivery" nesnesi
+  aranıyordu.
+- Tasarım ile metin aynı nesneydi; bir kelime değişince yeni şablon gerekiyordu.
 
-## 2. Roller ve yetkiler
+Prototip hakkında baştan söylenecekler:
 
-Rol, üst çubuktaki **Role view** seçicisinden değiştirilir (üründe oturum
-açan kullanıcıdan gelir). Menü ve butonlar `data-roles` niteliğine göre
-gösterilir (`applyRole()`).
-
-| Ekran | Marketer | Approver | Admin | CMO |
-| --- | :-: | :-: | :-: | :-: |
-| Dashboard, Getting started, Program, Reports, Journey Monitor | ✓ | ✓ | ✓ | ✓ |
-| Campaign, Journey Builder, Operation analysis | ✓ | ✓ | ✓ | – |
-| Segments, Surveys | ✓ | – | ✓ | – |
-| Decision API, Datamart, Templates, Parameters, Release & licences | – | – | ✓ | – |
-
-Kurallar:
-
-- **Maker / checker ayrımı gerçektir.** Kampanyayı kuran marketer onu
-  etkinleştiremez; yalnızca onaya gönderir. Onaylayan approver'dır (C5).
-- Admin bir kampanyayı onaya göndermeden doğrudan **Activate** edebilir.
-- **Stop campaign** ve journey **Pause / Resume** yalnızca approver ve admin
-  içindir; marketer butonu nedeniyle birlikte pasif görür (C27, J1).
-- Rol değişince açık sayfa o role kapalıysa, görebildiği ilk sayfaya geçilir.
-- *Offers* ve *Policies* sayfaları her rolden gizlidir ama dosyada durur
-  (`HIDDEN_VIEWS`, X6).
+- Tek bir dosyadır, tarayıcıda açılır. **Ürün kodu değil, tasarım
+  referansıdır**: ekran düzeni, akış sırası, kurallar ve metinler bağlayıcı;
+  kodun yazılış şekli değil.
+- Hiçbir şey kaydedilmez ve gönderilmez; sayfa yenilenince örnek veriye döner.
 
 ---
 
-## 3. Nesne modeli
+## 2. Kim kullanıyor
 
-```mermaid
-flowchart LR
-  P[Program] -->|üyeleri| C[Campaign]
-  P -->|üyeleri| J[Journey]
-  C -->|hedef kitle| S[Segment]
-  J -->|giriş kitlesi| S
-  S -->|ait olduğu| G[Segment Group]
-  S -->|sorgular| D[Datamart]
-  C -->|sunar| O[Offer / NBO]
-  J -->|Offer ve NBO adımları| O
-  C -->|kanal başına| CT[Content]
-  J -->|Delivery adımı başına| CT
-  CT -->|tasarımı| T[Template]
-  CT -.->|eklenebilir| SV[Survey]
-```
+Sağ üstteki **Role view** seçicisini değiştirerek gösterin; menü role göre
+kısalır.
 
-- **Program**: hedefi, dönemi, sahibi ve temas sınırı (contact cap) olan iş
-  girişimi. Kampanya ve journey'ler üyesidir; sonuçlar programa toplanır (P1).
-- **Campaign**: tek teklif veya mesaj, tek kitle, tek dönem.
+| Rol | Ne yapar | Ne görür |
+| --- | --- | --- |
+| Marketer | Kampanya, journey, segment, anket kurar | Kurma ve izleme ekranları |
+| Approver | Marketer'ın gönderdiğini inceler, onaylar | Aynı ekranlar; segment ve anket yazamaz |
+| Admin | Sistemi ayarlar | Her şey, artı yönetim ekranları |
+| CMO | Sonucu izler | Yalnızca Dashboard, Program, Reports, Journey Monitor |
+
+Vurgulanacak kural: **kuran kişi etkinleştiremez.** Marketer onaya gönderir,
+approver onaylar. Kampanyayı durdurmak ve journey'yi duraklatmak da yalnızca
+approver ve admin'e açıktır.
+
+---
+
+## 3. Temel kavramlar (bir dakikada)
+
+- **Program**: bir iş hedefi. Kampanyalar ve journey'ler onun üyesidir.
+- **Campaign**: tek teklif ya da mesaj, tek kitle, tek dönem.
 - **Journey**: müşterinin zaman içinde adım adım ilerlediği akış.
-- **Segment**: kayıtlı kitle tanımı. Bir segment grubuna aittir. Hedef kitle
-  ya da kanal bazlı hariç tutma listesi (exclusion) olabilir (S1, S4).
-- **Template ile content ayrıdır** (T1): template tasarımdır (kanal başına
-  slot yapısı, admin'e aittir); content o slotlara yazılan metindir ve
-  kampanyanın ya da journey adımının içinde yazılır.
-- **Survey içeriktir**, kampanya tipi değildir (SV2).
-- **Delivery ayrı bir modül değildir**; kampanyanın *Channel & content*
-  adımıdır (C1).
+- **Segment**: kayıtlı kitle tanımı; bir segment grubuna aittir.
+- **Template ve content ayrıdır**: template tasarımdır ve admin'e aittir;
+  content o tasarıma yazılan metindir ve kampanyanın içinde yazılır.
+- **Delivery ayrı bir modül değildir**; kampanyanın bir adımıdır.
+- **Survey bir kampanya tipi değildir**; mesaja eklenen bir içeriktir.
 
 ---
 
-## 4. Kampanya akışı
+## 4. Kampanya
+
+En uzun bölüm budur; baştan sona yeni bir kampanya kurarak anlatın.
 
 ### 4.1 Liste
 
-**Campaign** menüsü Campaign List'i açar: arama, Type ve Status filtreleri,
-Advanced filters (kategori, tag, brand, datamart, teslimat durumu, oluşturan,
-tarihler). Her satırda "gönderime hazır olma" çubuğu vardır.
+**Campaign** menüsü listeyi açar. Gösterilecekler: arama, tip ve durum
+filtreleri, her satırdaki "ne kadar hazır" çubuğu.
 
-Satır aksiyonları: **Open / Continue**, **Results** (çalışmış kampanyada;
-Operation analysis'i o kampanyaya filtreli açar, O8) ve **More**: Copy,
-Stop campaign, Delete campaign (yalnızca Draft; bir journey kullanıyorsa
-silinemez) (C27).
+Satırdaki işlemler: **Open**, **Results** (çalışmış kampanyanın sonuçlarına
+gider) ve **More** altında Copy, Stop campaign, Delete campaign.
 
-### 4.2 Oluşturma ekranı — *Create your campaign*
+- Yalnızca taslak (Draft) silinebilir.
+- Durdurulan kampanya yeniden başlatılmaz; kopyalanarak tekrar çalıştırılır.
 
-**+ New campaign** editörü değil, ortalanmış kısa bir oluşturma ekranını açar
-(C9).
+### 4.2 Oluşturma ekranı
 
-| Alan | Zorunlu | Kural |
-| --- | :-: | --- |
-| Campaign name | ✓ | Tek zorunlu alan (C24) |
-| What is it for? (goal) | – | Acquisition, Upsell / Cross-sell, Retention, Winback, Informational. Seçilen goal tipi, kategoriyi ve alt kategoriyi doldurur (`CAMP_GOAL`, C13) |
-| Campaign type | – | Offer, Information, Loyalty, Universal. Goal tipi önerir, kullanıcı değiştirebilir. İkisi de boşsa Offer (C25) |
-| How will it reach people? | – | *We send it* (push) ve/veya *The customer sees it when they come* (pull). Hiçbiri ön seçili değildir (C24) |
+**+ New campaign** uzun bir form değil, kısa bir ekran açar.
 
-**Start building** bir Draft oluşturur ve editörü Info adımında açar.
-Alternatifler: *Start from a template* (son üç kampanyadan kopya) ve *Skip —
-go straight to the form* (boş editör).
+- **Yalnızca ad zorunludur.**
+- *What is it for?* (amaç) isteğe bağlıdır. Seçilen amaç, kampanya tipini ve
+  kategorisini kendisi doldurur; kullanıcıya bunlar tekrar sorulmaz.
+- *Campaign type* isteğe bağlıdır: Offer, Information, Loyalty, Universal.
+  Amaç bir tip önerir, kullanıcı değiştirebilir.
+- *How will it reach people?* isteğe bağlıdır ve hiçbir şey önceden seçili
+  gelmez.
+
+Neden böyle: önceden seçili gelen bir değer, kimsenin seçmediği bir karardır.
+Bu ilke ileride iki yerde daha karşımıza çıkacak.
+
+**Start building** taslağı oluşturur ve editörü açar.
 
 ### 4.3 Sekiz adım
 
 `Info · Targeting · Offer · Channel & content · Communication rules ·
-Schedule · Approval · Summary` (`CAMP_STEPS`)
+Schedule · Approval · Summary`
 
-Temel kurallar:
+Önce iki genel kuralı söyleyin:
 
-- **Sıra zorunlu değildir.** Her adıma tıklanarak geçilir; Save ve Save &
-  close hiçbir zaman engellenmez (C4).
-- **Uygulanmayan adım yoldan çıkar** (`campSkip`):
-  - *Information* kampanyasında **Offer** adımı yoktur (`campOffers`).
-  - *Universal* kampanyasında **Targeting** adımı yoktur; kampanya
-    datamart'taki herkese açıktır, global exclusion listeleri yine uygulanır
-    (`campTargets`, C26).
-- Başlıkta durum, **tip çipi** (`#camp-typechip`, tıklanınca dört tip) ve
-  **goal çipi** (`#camp-goalchip`, tıklanınca beş goal) bulunur. Goal formda
-  ayrıca sorulmaz (C15).
+1. **Sıra zorunlu değildir.** Her adıma tıklanarak geçilir ve kaydetmek hiçbir
+   zaman engellenmez. Çünkü kampanyanın parçalarını farklı kişiler farklı
+   günlerde tamamlar.
+2. **Geçerli olmayan adım yoldan kalkar.** Information kampanyasında teklif
+   olmadığı için Offer adımı görünmez. Universal kampanya herkese açık olduğu
+   için Targeting adımı görünmez.
 
-| # | Adım | Ne yapılır | Önemli kurallar |
-| --- | --- | --- | --- |
-| 1 | Info | Ad, başlangıç–bitiş, control group, program, kanallar, tag'ler | Kanallar üç grupta: Push, Pull, Action. Objective, Description ve Campaign Brand admin Parameters'ta açarsa görünür (C6). En fazla 10 tag (C28) |
-| 2 | Targeting | Segmentleri Include / Exclude et | Başlık yalnızca kullanıcının eklediği segmentleri sayar; global exclusion listeleri ayrı satırdır (C20). Exclusion kanal bazlıdır (S4) |
-| 3 | Offer | Manual offer setup ya da Next Best Offer | Benefit sütunu teklifin kendi indirimidir, ayrıca seçilmez (C32). Promo code yalnızca Manual'da görünür (C34) |
-| 4 | Channel & content | Her kanal için bir kart: template seç, slotları doldur, canlı önizleme | A/B test ve Dynamic by column bağımsız anahtarlardır (T2). Attach survey (telemarketing hariç). Order kartında içerik yoktur |
-| 5 | Communication rules | *Apply the standard rules* ya da *Customise for this campaign* | İkisi de ön seçili değildir; seçim yapılmadan adım tamamlanmaz (`rulesMode`, C18) |
-| 6 | Schedule | *Run now* ya da *Schedule* (Once, Daily, Weekly, Every 2 weeks, Monthly) | İkisi de ön seçili değildir (`sched.trigger`, C18). Yanında gönderim takvimi vardır (C36) |
-| 7 | Approval | Approver seç, onaya gönder; approver karar verir | Onay geçmişi görünür (C5) |
-| 8 | Summary | Bütün kampanya tek sayfada | En üstte *Before you can submit*; Export PDF tarayıcının yazdırma penceresidir (C29) |
+Sonra adımları sırayla gezin:
 
-### 4.4 Kanal türleri
-
-`CH_KIND` üç tür tanımlar:
-
-| Tür | Kanallar | Davranış |
+| Adım | Ne yapılır | Dikkat çekilecek nokta |
 | --- | --- | --- |
-| **push** — biz göndeririz | SMS, Interactive SMS, MMS, Email, WhatsApp, Mobile Push, Web Push | Schedule bu kanallara uygulanır; hepsi tek takvimi paylaşır |
-| **pull** — müşteri geldiğinde gösterilir | Telemarketing, In-App, WSC (web self care), Chatbot | Gönderim yoktur; kampanyanın başlangıç–bitiş tarihleri arasında gösterilir. **Priority** hangi kampanyanın yeri kazanacağını belirler (C33) |
-| **action** — müşteri adına yapılır | Order | Mesaj yoktur. Kart bir **ürün** (zorunlu) ve **indirim** (yok / yüzde / sabit tutar) ister; sipariş kampanyanın takviminde verilir (C31) |
+| Info | Ad, tarih aralığı, kontrol grubu, program, kanallar, etiketler | Kanallar üç grupta (aşağıda). Bazı alanlar admin açarsa görünür |
+| Targeting | Segment ekle (Include) ya da çıkar (Exclude) | Sağda kalan müşteri sayısı canlı güncellenir |
+| Offer | Teklifi elle seç ya da Next Best Offer'a bırak | Promo code yalnızca elle seçimde vardır |
+| Channel & content | Her kanal için bir kart: şablon seç, metni yaz | Yazarken yanda canlı önizleme |
+| Communication rules | Standart kuralları uygula ya da bu kampanya için özelleştir | Hiçbiri önceden seçili değil; kullanıcı seçmek zorunda |
+| Schedule | Hemen gönder ya da zamanla | Hiçbiri önceden seçili değil. Yanda gönderim takvimi var |
+| Approval | Onaylayanı seç, onaya gönder | Kimin ne zaman ne yaptığı altında listelenir |
+| Summary | Kampanyanın tamamı tek sayfada | En üstte eksikler listesi |
 
-Bir kampanya push, pull ve action kanallarını birlikte kullanabilir (C23).
+### 4.4 Kanalların üç türü
+
+Bu ayrım geliştirme için önemlidir, çünkü her türün davranışı farklıdır.
+
+| Tür | Kanallar | Nasıl çalışır |
+| --- | --- | --- |
+| **Push** — biz göndeririz | SMS, MMS, e-posta, WhatsApp, mobil ve web push | Zamanlama (Schedule) bunlara uygulanır |
+| **Pull** — müşteri geldiğinde gösterilir | Telemarketing, uygulama içi kart, self-care banner, chatbot | Gönderim yoktur; kampanya süresince gösterilir. Aynı yere birden çok kampanya adaysa **Priority** belirler |
+| **Action** — müşteri adına yapılır | Order | Mesaj yoktur. Bir ürün ve bir indirim seçilir; sipariş kampanyanın zamanında verilir |
+
+Bir kampanya üç türü birlikte kullanabilir.
 
 ### 4.5 Promo code
 
-Yalnızca *Manual offer setup* ile görünür; NBO'da müşteri başına teklif
-değiştiği için yoktur (C34). Bir anahtarla açılır, varsayılan kapalıdır (C35).
+Offer adımında, yalnızca teklif elle seçildiyse görünür. (Next Best Offer'da
+her müşteriye farklı teklif gittiği için tek bir kod anlamlı olmaz.)
 
-| Tür | Anlamı | Ek kural |
-| --- | --- | --- |
-| Personal | Her müşteriye tek kullanımlık ayrı kod, bir kod havuzundan | Havuzdaki hazır kod sayısı hedef kitleyle karşılaştırılır; yetersizse uyarı |
-| Generic | Bütün kitle için tek kod | Kodun kullanım limiti vardır. **Manage codes** ile kod eklenir, limit değişir, kullanılmayan kod silinir. **Quantity**: kampanyanın koddan kullanacağı adet (C37) |
-| Hybrid | Tek kampanya kodu, arkasında kişisel kod havuzu | Havuz kontrolü Personal ile aynı |
+Üç tür vardır:
 
-Kod elle yazılmaz, tanımlı kodlardan seçilir (`PROMO_CODES`). *Valid until*
-isteğe bağlıdır. İçerikte `{{PROMO_CODE}}` ile basılır.
+- **Personal**: her müşteriye ayrı, tek kullanımlık kod; bir kod havuzundan
+  gelir. Havuzdaki kod sayısı kitleden azsa ekran uyarır.
+- **Generic**: bütün kitleye tek kod. Kodun bir kullanım limiti vardır.
+  **Quantity** alanı bu kampanyanın koddan kaç adet kullanacağını söyler.
+- **Hybrid**: tek kampanya kodu, arkasında kişisel kod havuzu.
 
-> **Teyit gerekiyor:** Quantity'nin anlamı ekibin ekranından çıkarılamadı;
-> "kampanyanın koddan kullanacağı adet" olarak varsayıldı.
+Kod elle yazılmaz; tanımlı kodlardan seçilir.
 
-### 4.6 Gönderime hazır olma — *Ready to submit*
+### 4.6 "Ne eksik?" — Ready to submit
 
-`campReady()` kampanyayı kuranın tamamladığı kalemleri sayar. Tavsiye
-niteliğindedir; adımlar arası geçişi ve kaydetmeyi engellemez (C4, C17).
+Eski üründe olmayan en önemli yenilik budur.
 
-| Kalem | Tamam sayılma koşulu |
-| --- | --- |
-| Info | Ad, başlangıç, bitiş ve en az bir kanal |
-| Targeting | En az bir Include segment ve exclusion sonrası müşteri kalmış olması (Universal'da sayılmaz) |
-| Offer | Bir offer eklenmiş ya da NBO seçilmiş; promo code açıksa geçerli bir kod (Information'da sayılmaz) |
-| Channel & content | Her kanalın zorunlu slotları dolu, A/B açıksa B varyantı da (`SLOT_REQ`: her kanalda body; e-postada subject; push ve pull kartlarında title). Order'da ürün ve indirim değeri |
-| Communication rules | Standard ya da Customise seçilmiş |
-| Schedule | Run now, ya da Schedule ile tarih/saat (Weekly'de en az bir gün) |
+Ekran, kampanyayı kuranın tamamlaması gereken altı şeyi sayar:
 
-- Sayı tipe göre değişir: Offer kampanyasında 6, Information ve Universal'da 5.
-- **Onay bir kalem değildir, bir durumdur** (`campApproval`): Not submitted ·
-  Pending approval · Approved · Rejected (C17).
-- Eksikler üç yerde görünür: stepper renkleri, adımın tooltip'i ve Summary'nin
-  başındaki *Before you can submit* listesi. Ayrı bir readiness paneli yoktur
-  (C19).
-- Stepper renkleri tıklamayı değil hazır olmayı izler: yeşil ✓ = kalem tamam,
-  turuncu = bulunulan adım, kehribar = ziyaret edilmiş ama eksik, gri =
-  başlanmamış (C16).
-- Boş zorunlu alanlar ilk açılışta değil, adımdan çıkıldıktan ya da gönderim
-  denendikten sonra işaretlenir.
-- Eksik varken **Submit for approval** göndermez; aynı listeyi pencere olarak
-  açar ve her kalem ilgili adıma ve alana götürür.
+1. Ad, tarih aralığı ve en az bir kanal
+2. İçinde müşteri kalan bir hedef kitle
+3. Bir teklif (ya da Next Best Offer)
+4. Her kanalın zorunlu metinleri
+5. İletişim kuralları için yapılmış bir seçim
+6. Zamanlama için yapılmış bir seçim
 
-### 4.7 Kampanya durumları
+Söylenecekler:
 
-```mermaid
-stateDiagram-v2
-  [*] --> Draft
-  Draft --> PendingApproval: Marketer — Submit for approval
-  PendingApproval --> Draft: Approver — Reject
-  PendingApproval --> WaitingForStartDate: Approver — Approve (başlangıç ileride)
-  PendingApproval --> Active: Approver — Approve & activate
-  Draft --> Active: Admin — Activate
-  WaitingForStartDate --> Active: başlangıç tarihi gelince
-  Active --> Stopped: Approver / Admin — Stop campaign
-  WaitingForStartDate --> Stopped: Approver / Admin — Stop campaign
-  Active --> Expired: bitiş tarihi geçince
-  Stopped --> [*]
-  Expired --> [*]
+- Bu sayım **tavsiyedir, engel değildir**. Kullanıcı eksikle de adım
+  değiştirebilir ve kaydedebilir.
+- Adım kalkınca sayı da düşer: Information ve Universal kampanyada altı değil
+  beş kalem vardır.
+- **Onay bu listede yoktur**, çünkü onu marketer tamamlayamaz. Onay bir
+  durumdur: gönderilmedi, bekliyor, onaylandı, reddedildi.
+- Eksikler üç yerde görünür: üstteki adım çubuğunun renklerinde, adımın
+  üzerine gelince çıkan açıklamada ve Summary'nin başındaki listede.
+- Adım çubuğunun renkleri: yeşil = tamam, turuncu = şu an buradasın, sarı =
+  bakıldı ama eksik, gri = başlanmadı.
+- Eksik varken **Submit for approval** göndermez; eksik listesini açar ve her
+  satır ilgili alana götürür.
+
+### 4.7 Kampanyanın durumları
+
+Tahtaya çizilebilecek hali:
+
+```
+Draft ──onaya gönder──▶ Pending approval ──onayla──▶ Active
+  ▲                          │                         │
+  └────────reddet────────────┘                         ├─ durdur ──▶ Stopped
+                                                       └─ bitiş tarihi ──▶ Expired
 ```
 
-- Marketer göndermeden önce Approval adımında bir approver seçmelidir.
-- Reject kampanyayı approver'ın notuyla Draft'a döndürür.
-- **Stopped kesindir**: kampanya yeniden başlatılmaz, kopyalanarak tekrar
-  çalıştırılır (C27).
+Ek kurallar:
+
 - Başlangıç tarihi ileride olan onaylı kampanya **Waiting for start date**
-  durumundadır ve çalışana kadar Results bağlantısı yoktur (`campLive`).
-- Canlı bir kampanyada marketer'ın butonu *Submit change for approval*,
-  approver ve admin'in butonu *Save & re-activate* olur.
+  durumunda bekler, o gün Active olur.
+- Reddedilen kampanya, approver'ın notuyla Draft'a döner.
+- Admin, onaya göndermeden doğrudan etkinleştirebilir.
+- Stopped ve Expired son durumlardır.
 
 ### 4.8 Send test
 
-Başlıktaki ve her kanal kartındaki **Send test**, kampanyayı tek bir test
-alıcısının gördüğü haliyle dört yüzeyde gösterir: Messages, Mobile push & app,
-Email, Website (C21). Test alıcısı datamart'tan seçilen örnek müşteridir;
-kişiselleştirme onun profilinden çözülür (C22). Offer kampanyasının teklifi,
-kampanya SMS ile gitse bile Website yüzeyinde *Offers for you* altında görünür.
-Kampanyalar gerçek gönderim yapmaz.
+Editörün başlığındaki **Send test**, kampanyanın tek bir test alıcısına nasıl
+göründüğünü dört yüzeyde yan yana gösterir: telefon mesajları, bildirim ve
+uygulama, e-posta kutusu, web sitesi. Alıcıyı değiştirince isim, paket ve dil
+de değişir; kişiselleştirmeyi göstermenin en kolay yolu budur.
 
 ---
 
-## 5. Journey akışı
+## 5. Journey
+
+Söylenecek ana fikir: **kampanya ile journey eşit düzeyde iki nesnedir ve aynı
+şekilde başlar.**
 
 ### 5.1 Liste ve oluşturma
 
-**Journey Builder** menüsü her zaman Journey List'i açar; kampanya listesiyle
-aynı bileşenler kullanılır (J1). Ekran üç moddadır (`jMode`): `list`,
-`create`, `canvas`. Canvas'a yalnızca `jOpen(id)` ile girilir.
+- **Journey Builder** menüsü, kampanyadaki gibi bir liste açar: arama, durum
+  filtreleri, satırda doğrulama çubuğu.
+- **+ New journey**, kampanyadakiyle aynı kısa oluşturma ekranını açar: ad ve
+  journey'yi neyin başlattığı. Üç seçenek vardır:
+  - bir olay olduğunda (örneğin bakiye azaldı),
+  - müşteri bir segmente girdiğinde,
+  - bir takvime göre.
+- **Start building** taslağı oluşturur ve giriş adımı yerleştirilmiş tuvali
+  açar.
 
-**+ New journey**, kampanyadakiyle aynı ortalanmış oluşturma ekranını açar
-(J2): ad (zorunlu), açıklama ve **başlatan şey** — üç karttan biri:
+### 5.2 Tuval
 
-| Kart | Ek alan |
-| --- | --- |
-| When something happens | olay (event) |
-| When someone enters a segment | segment |
-| On a schedule | segment ve çalışma zamanı |
+Soldaki paletten adım sürüklenir, adımlar çizgiyle bağlanır, adıma tıklanınca
+sağda ayarları açılır.
 
-**Start building**, giriş adımı yerleştirilmiş bir Draft oluşturur ve
-canvas'ı açar.
+Adım tipleri: giriş, gönderim (delivery), zamanlayıcı, olay bekleme, koşul,
+teklif, Next Best Offer, paralel, dış servis çağrısı, çıkış.
 
-### 5.2 Canvas
+Vurgulanacaklar:
 
-Adım tipleri: **entry, delivery, timer, wait (for event), condition, offer,
-NBO, parallel, external call, exit**. Adımlar paletten sürüklenir ya da
-tıklanır; bir adımın çıkış noktasından diğerine çizgi çekilerek bağlanır.
-Adıma tıklanınca sağ panelde ayarları açılır.
+- Gönderim adımının kanalı ve metni **adımın içinde** yazılır.
+- Olay bekleme adımından iki yol çıkar: olay geldi / süre doldu.
+- Yeniden giriş ve hedef ayarları giriş adımındadır.
 
-- **Delivery adımı journey'e aittir**: kanalı, template'i, içeriği ve anketi
-  adımın içinde tanımlanır.
-- **Wait for event** iki dalla çıkar: olay geldi / zaman aşımı.
-- Giriş, yeniden giriş ve hedef ayarları **entry adımındadır**.
+### 5.3 Müşteri ne zaman içeri alınmaz
 
-### 5.3 Giriş kuralları
+- Müşteri journey'de hâlâ aktifse.
+- Son girişinden bu yana tanımlı bekleme süresi dolmamışsa.
 
-Bir olay geldiğinde müşteri şu durumlarda journey'e alınmaz ve olay
-"rejected" olarak kaydedilir:
-
-- Müşteri journey'de hâlâ aktifse (`maxConcurrent`).
-- Son girişinden bu yana `reentryDays` dolmamışsa.
-
-Segment ya da takvim girişli journey'lerde, etkinleştirme anında segmentteki
-müşteriler (global exclusion'lar hariç) içeri alınır ve anlık adımlar hemen
-çalışır. **Draft durumundaki journey olayları yok sayar.**
+Bu durumlarda olay "reddedildi" olarak kaydedilir ve Journey Monitor'de
+görünür. Taslak durumundaki journey olayları hiç dikkate almaz.
 
 ### 5.4 Doğrulama ve etkinleştirme
 
-**Validate** beş kontrol yapar (`jValidate`); liste satırındaki çubuk aynı
-kontrolleri gösterir:
+**Validate** beş şeyi kontrol eder:
 
-1. Giriş adımının bir kitlesi ya da olayı var.
-2. Her yol bir exit ile bitiyor.
-3. Her adıma girişten ulaşılabiliyor.
-4. Her delivery adımının içeriği var.
-5. Bağlı teklifler aktif.
+1. Girişin bir kitlesi ya da olayı var mı
+2. Her yol bir çıkışla bitiyor mu
+3. Her adıma girişten ulaşılabiliyor mu
+4. Her gönderim adımının metni var mı
+5. Bağlı teklifler aktif mi
 
-**Activate** yalnızca bir şeyi engeller: çıkışı olmayan (bağlanmamış) adım.
-Journey'lerde onay adımı yoktur (X7).
+Journey'lerde **onay adımı yoktur**; Activate doğrudan etkinleştirir.
 
-```mermaid
-stateDiagram-v2
-  [*] --> Draft
-  Draft --> Active: Activate
-  Active --> Paused: Approver / Admin — Pause
-  Paused --> Active: Approver / Admin — Resume
-  Active --> Active: yeniden Activate (sürüm +1)
-  Active --> Ended
-```
+Durumlar: `Draft → Active ⇄ Paused → Ended`. Aktif bir journey değiştirilip
+yeniden etkinleştirilince sürüm numarası artar.
 
-Aktif bir journey yeniden etkinleştirilince sürüm numarası bir artar.
+### 5.5 Journey Monitor
 
-### 5.5 Journey Monitor ve test araçları
+Müşteri bazında durumu gösterir: kimler içeride, kim hangi adımda, kaç gönderim
+yapıldı, kaç kişi hedefe ulaştı, hangi olaylar reddedildi.
 
-Journey Monitor müşteri bazında durumu gösterir: katılımcılar, aktif olanlar,
-teslimatlar, hedefe ulaşanlar, reddedilen olaylar, adım bazında huni ve
-belirli bir andaki katılımcı listesi.
-
-Builder ve Monitor'deki araç satırı (Send event, Advance 1 day / 5 days,
-Reset) yalnızca prototipte müşterilerin ilerleyişini göstermek içindir.
-Üründe saat gerçek zamandır, olaylar sistemlerden gelir.
-
-### 5.6 Send test ve canlı gönderim
-
-- Journey'nin **Send test**'i bütün delivery adımlarını canvas sırasıyla
-  gönderir ve Offer / NBO adımlarının verdiği teklifleri gösterir (J3).
-- *Preferred cascade* adımı alıcının ulaşılabilir ilk kanalına düşer;
-  uygulaması olmayan alıcıya push "not delivered" olarak, nedeniyle gösterilir.
-- **Canlı gönderim** prototipin bir parçası değil, yanındaki küçük gönderici
-  uygulamasıdır (`api/send.js`, `sender/`). Sayfa o siteden açıldığında
-  Activate, journey'nin kullandığı her kanal için bir gerçek mesaj gönderir.
-  Alıcılar ve servis anahtarları yalnızca sitenin ortam değişkenlerindedir
-  (X9, X10, X11; kurulum `sender/README.md`).
+Uyarı: Builder ve Monitor'deki *Send event* ve *Advance 1 day* düğmeleri
+yalnızca gösterim içindir. Üründe saat gerçektir ve olaylar sistemlerden gelir.
 
 ---
 
-## 6. Segment akışı
+## 6. Segment
 
 ### 6.1 Liste ve gruplar
 
-**Segments** listesinde iki sekme vardır (S6):
+Segments ekranında iki sekme vardır: **Segments** ve **Groups**. Grup, segmentin
+kurulduğu yerde oluşturulur; bunun için admin'e ya da başka bir sayfaya
+gitmek gerekmez. Yalnızca boş grup silinebilir.
 
-- **Segments** — arama, satırda Edit · Run · Copy · Delete. Bir kampanyanın
-  ya da journey'nin kullandığı segment silinemez.
-- **Groups** — bütün gruplar ve içerdikleri segment sayısı. **+ New group**
-  ad (zorunlu) ve açıklama ister; **Edit** yeniden adlandırır (gruptaki
-  segmentler yeni ada taşınır); **Delete** yalnızca grup boşsa çalışır.
+### 6.2 Editör
 
-Editörde *Segment Group* alanının yanındaki **+ New** aynı pencereyi açar.
-Parameters › Segment Groups aynı listeyi gösterir.
+İki kolon: solda tanım, sağda kitle. Sağ taraf filtre değiştikçe canlı
+güncellenir: müşteri sayısı, dağılım grafikleri, kanal bazında ulaşılabilirlik.
 
-### 6.2 Editör (workbench)
+Kitle üç yoldan tanımlanır: filtrelerle, dosya yükleyerek ya da SQL ile.
 
-İki kolon (S2): solda tanım (ad, açıklama, grup, DataMart, exclusion), sağda
-kitle — sorgu, canlı sayı ve grafikler (`renderSegInsight()`).
+### 6.3 Filtre kurucu
 
-Kaynak üç yoldan biridir: **Query builder**, **File upload**, **SQL**.
+Geliştirme ekibinin ekranındaki yapıyla aynıdır:
 
-Kaydetme kuralları: ad zorunludur; Query builder'da en az bir filtre gerekir
-(boş sorgu bütün datamart'ı seçerdi).
+- Her satır bir koşuldur: *kolon · operatör · değer*.
+- Koşullar **AND / OR** ile birleşir; **NOT** uymayanları seçer.
+- **+ Add group** ile iç içe grup açılır. Örnek: *ön ödemeli VE (Kyiv VEYA
+  Odesa)*. Gruplar iki seviye iç içe girebilir.
+- Satır sürüklenerek taşınır, kopyalanır, silinir.
+- Admin'in "kategori" olarak işaretlediği kolonda değer elle yazılmaz,
+  listeden seçilir.
 
-### 6.3 Query builder modeli
+**✦ Assistant**: kitle bir cümleyle anlatılır, ekran bunu filtrelere çevirir.
+Kullanıcı her filtreyi görür ve düzeltir; kara kutu değildir.
 
-Filtre listesinin her öğesi ya bir **koşul** ya da bir **grup**tur (S5):
+### 6.4 Hariç tutma listeleri
 
-```
-koşul : { col, op, val }
-grup  : { items: [ … ], logic: 'AND' | 'OR', not: true | false }
-kök   : segment.filters + segment.logic + segment.not
-```
-
-- Her grupta (kök dahil) **NOT** ve **AND / OR** vardır.
-- Gruplar kökün altında iki seviyeye kadar iç içe girer.
-- İçinde koşul olmayan grup değerlendirmede yok sayılır (`evalGroup`).
-- Her koşulda sürükleme tutamacı (ok tuşlarıyla da çalışır), kopyala ve
-  Remove bulunur.
-- Operatörler kolon tipine göre gelir: metin (equals, contains, in, is null …),
-  sayı (greater, between …), tarih (before, in last days, in next days …).
-- Admin'in **category** olarak işaretlediği kolonda değer elle yazılmaz,
-  listeden seçilir ve operatör `in` olur.
-- İkinci bir datamart yalnızca admin'in Datamart'ta tanımladığı bir
-  **relationship** üzerinden birleştirilebilir.
-
-**✦ Assistant** bir pencerede açılır (S3): cümleyle anlatılan kitleyi düz bir
-AND filtre listesine çevirir; kullanıcı her filtreyi görür ve düzenler.
-
-### 6.4 Exclusion
-
-*Use as an exclusion list* işaretlenirse segment hariç tutma listesi olur ve
-uygulanacağı kanallar seçilir (hiçbiri seçilmezse bütün kanallar). Gönderim
-anında uygulanır; SMS için hariç tutulan müşteri e-posta kampanyasından
-düşmez (S4, `exclApplies`, `excludedCids`).
+Bir segment hariç tutma listesi olarak işaretlenebilir ve hangi kanallarda
+geçerli olacağı seçilir. **Kanal bazlıdır**: SMS için hariç tutulan müşteri
+e-posta kampanyasından düşmez.
 
 ---
 
 ## 7. Program
 
-Program bir klasör değil, iş girişimidir (P1): hedef ve hedef metriği, dönem,
-sahip, temas sınırı, üyeler.
+Program bir klasör değildir; bir hedefi, dönemi, sahibi ve müşteri başına
+temas sınırı olan iş girişimidir.
 
-Sekmeler: **Overview** (hedef ilerlemesi, üyelerin toplam sonucu),
-**Timeline** (üyelerin Gantt'ı, bugün işaretli), **Members** (kampanya ve
-journey seçici), **Settings** (hedef, contact cap, özet rapor).
-
-Hedef ilerlemesi hedefin kendi metriğiyle hesaplanır: oran metrikleri oran,
-mutlak metrikler toplam olarak (P2).
+Dört sekme: **Overview** (hedefe ne kadar yaklaşıldı), **Timeline** (üyelerin
+zaman çizelgesi), **Members** (kampanya ve journey ekleme), **Settings**.
 
 ---
 
-## 8. Survey
+## 8. Sonuçlar nerede görülür
 
-- Surveys sayfası, anket ekibinin kendi prototipidir ve olduğu gibi
-  gömülüdür (SV7): `#srv-card` üzerinde bir shadow root, `window.SRVX`.
-- Editörde sayfalar, teşekkür sayfası, içerik ve soru blokları (single,
-  multiple, dropdown, short / long answer, rating, NPS, matrix), blok başına
-  display logic, Style, Settings, Preview, Results ve CSV Export vardır.
-- Anket bir kampanya kanalına ya da journey Delivery adımına **Attach
-  survey** ile eklenir (SV2):
-  - push kanallarında (SMS, e-posta, push) metne `{{SURVEY_LINK}}` konur;
-  - pull kanallarında (In-App, WSC, Chatbot) sorular kartın içinde çizilir;
-  - telemarketing'de anket yoktur.
-- Uygulamanın geri kalanı `SURVEYS` dizisini okur; modül her kayıtta bu
-  diziyi yeniden kurar (`sync`).
+Üç ekran, üç farklı soru:
 
-> **Açık konu:** modülün Results sekmesi ile Operation analysis › Surveys
-> kendi örnek yanıtlarını üretir; toplamları birbirini tutmaz.
-
----
-
-## 9. Dashboard, Reports, Operation analysis
-
-### Dashboard
-
-- Bir BI aracı değildir: paneller sabit bir şablon kümesinden gelir,
-  gizlenip geri eklenebilir; panel tasarlayıcı ya da çoklu pano yoktur (D5).
-- Ön ayar role göre değişir (`dbPreset()`, D6): Marketer → marketer,
-  Admin → Ops, Approver ve CMO → Executive.
-- **Executive şeridi** yalnızca iş sonucunu gösterir (D1): Campaigns ·
-  Converted customers · Revenue · ROI · Extra conversions from campaigns.
-  Her kutu paydasını ya da karşılaştırmasını ikinci satırda taşır; çıplak
-  yüzde gösterilmez (D14).
-- **Marketer şeridi** marketer'ın işinin durumudur (D11): Needs your action ·
-  Waiting for approval · Going out this week · Live · Top campaign. Her kutu
-  saydığı şeyi açar.
-- Delivered, Opened ve Clicked hiçbir şeritte toplam olarak yer almaz;
-  kampanya bazında **Campaign performance** tablosundadır (D2, D12).
-- Incremental ve ROI control group'a göre hesaplanır (D3).
-
-### Reports ve Operation analysis
-
-- **Reports** toplu, grafik ağırlıklı görünümdür; **Operation analysis**
-  satır seviyesindedir. İkisi de bunu sayfanın başında söyler (O11).
-- Operation analysis, mevcut üründeki beş rapor ekranının yerini alır (O1):
-  tek kapsam çubuğu (dönem, kaynak, kampanya/journey, kanal, kampanya durumu)
-  ve dört sekme — Deliveries · Eliminations · Promotions · Surveys.
-- Tek grid: kolon seçici, sıralama, yeniden boyutlandırma, Advanced filter
-  (NOT / AND / OR), kayıtlı görünümler, CSV export.
-- Teknik ID'ler varsayılan olarak gizlidir (O3). Alıcı e-posta ve telefonu
-  maskelidir; yalnızca admin açabilir (O5).
-- Eleme nedenleri tek bir sabitten okunur ve dashboard hunisiyle aynıdır
-  (`ELIM_REASONS`, O6).
-- Journey Delivery adımları da satır üretir; ilk kolon kaynağı gösterir (O12).
-
----
-
-## 10. Yönetim ekranları (admin)
-
-| Ekran | İçerik |
+| Ekran | Hangi soruya cevap verir |
 | --- | --- |
-| Templates (design) | Kanal başına tasarımlar ve slot yapıları (`SLOT_DEFS`, `TEMPLATES`). Değiştirilmeden önce nerede kullanıldığı görünür (T3) |
-| Parameters | Segment Groups · Campaign form (Objective, Description, Campaign Brand aç/kapa — C6) · Communication rule defaults (pre-sent period, tip çakışması, kanal bekleme süreleri — `RULE_DEFAULTS`, C7, C8) · Channels & senders |
-| Datamart | Veri kataloğu: liste, kolonlar (etiket, tip, rol, gizlilik, maskeleme, verilerden hesaplanan profil), ilişkiler, yükleme geçmişi, veri önizleme |
-| Decision API | Kanalların çağırdığı uç noktalar, örnek istek ve yanıtla |
-| Release & licences | Sürüm, ortam, lisans, rol ön ayarları |
+| **Dashboard** | "Genel durum ne?" — role göre değişen özet |
+| **Reports** | "Toplamda ne oldu?" — grafik ağırlıklı |
+| **Operation analysis** | "Tam olarak ne gitti, kime gitmedi, neden?" — satır satır |
 
-Datamart'ın segmentlere etkisi: kolon etiketi segment editöründe görünen
-addır; category işaretli kolon değer listesi sunar; ilişkiler segmentte ikinci
-datamart'ı birleştirmenin tek yoludur. Bir şeyin kullandığı datamart
-silinemez.
+Dashboard için söylenecekler:
 
----
+- Yönetici görünümünde yalnızca iş sonucu vardır: kampanya sayısı, dönüşen
+  müşteri, gelir, ROI, kampanyalar sayesinde kazanılan ek dönüşüm.
+- Marketer görünümünde kendi işinin durumu vardır: benden bekleyenler, onay
+  bekleyenler, bu hafta çıkacaklar.
+- Delivered / Opened / Clicked toplamları üst şeritte **yoktur**; bütün
+  kampanyalar toplanınca anlamsızdır. Kampanya bazında tabloda dururlar.
+- Bu bir BI aracı değildir: paneller sabit bir kümeden gelir, panel
+  tasarlayıcı yoktur.
 
-## 11. Onboarding
+Operation analysis için söylenecekler:
 
-- **Getting started**: role göre yapılacaklar listesi. Kalemler turu
-  izleyince değil, gerçek iş yapılınca işaretlenir (kaydedilen segment, onaya
-  gönderilen kampanya …).
-- **Guided tours**: sayfayı karartır, bir kontrolü aydınlatır. Etkileşimlidir —
-  adım, kullanıcı işi yapınca ilerler; **Do it for me** adımı örnek veriyle
-  yapar. Turlar sayfayı hiçbir zaman kilitlemez (X7).
-- URL'ye `?notour` eklemek kendiliğinden başlayan her şeyi kapatır.
-
----
-
-## 12. Prototipte temsili olanlar
-
-Geliştirmede bunların yerine gerçek servis gerekir:
-
-| Prototipte | Gerçekte |
-| --- | --- |
-| Veri JS değişkenlerinde, yenileyince sıfırlanır | Kalıcı kayıt |
-| 30 müşterilik örnek datamart | Operatör datamart'ı |
-| Dashboard ve Reports toplamları tek çarpanla büyütülür (`DEMO_SCALE`) | Gerçek toplamlar |
-| Revenue ve ROI dönüşümlerden hesaplanır (dönüşüm başına ₴ 720, mesaj başına ₴ 1,10) | BSS / faturalama beslemesi |
-| Journey saati elle ilerletilir, olaylar elle gönderilir | Gerçek zaman ve sistem olayları |
-| Send test ekranda çizer | Test gönderimi |
-| Segment asistanı kural tabanlı bir temsildir (`segFromText`) | Doğal dil servisi |
-| NBO örnek veriden bir teklif seçer | Next Best Offer / Digital Twin kararı |
-| Promo kodları ve havuz sayıları örnek veridir | Kod yönetimi ve BSS doğrulaması |
-| Datamart yükleme ekranı simülasyondur | Yükleme servisi |
-| Operation analysis satırları üretilmiş 90 günlük geçmiştir | Gerçek çalıştırma kayıtları |
-| Excel export, Open customer, Reports'taki Add panel / Ask the agent / Export pasiftir | Henüz tasarlanmadı |
-| Kayıtlı görünümler bellekte tutulur | Kullanıcı başına kayıt |
-| Rol seçici | Oturum açan kullanıcının rolü |
-
-Prototipteki bütün isimler, numaralar ve adresler uydurmadır; gerçek kişi
-adı içermez (X5).
+- Mevcut üründeki beş rapor ekranının (Delivery, Elimination, Promotion,
+  Active Promotions, Survey Result) yerini tek ekran alır.
+- Üstte tek bir filtre çubuğu, altında dört sekme vardır.
+- Teknik ID'ler varsayılan olarak gizlidir, tek tıkla açılır.
+- Alıcı e-postası ve telefonu maskelidir; yalnızca admin açabilir.
+- Kampanyadaki **Results** düğmesi bu ekranı o kampanyaya filtreli açar.
 
 ---
 
-## 13. Açık ve teyit bekleyen konular
+## 9. Anket
 
-| Konu | Durum |
-| --- | --- |
-| Generic promo code'daki **Quantity**'nin anlamı | Varsayıldı, ekiple teyit edilecek (C37) |
-| Promo code'da **Valid until** | Ekibin ekranında yok, prototipte duruyor (C35) |
-| Promo code anahtarı mı, yoksa üç kart her zaman görünür mü | Karar bekliyor |
-| **Universal** kampanyanın anlamı ve adımları | Teyit edilecek (C25) |
-| Parameters › Segment Groups kalsın mı | Karar bekliyor (S6) |
-| Survey sonuçlarının iki görünümü | Uzlaştırılacak (SV7) |
-| Offers ve Policies sayfaları | Gizli, sonraki tura bırakıldı (X6) |
-| DVH | Kapsam dışı (X4) |
+- Anket ayrı bir kampanya akışı değildir. Kampanyanın kanal kartında ya da
+  journey'nin gönderim adımında **Attach survey** ile mesaja eklenir.
+- Gönderilen kanallarda (SMS, e-posta, push) metne kişiye özel bir anket
+  bağlantısı konur.
+- Gösterilen kanallarda (uygulama, self-care, chatbot) sorular kartın içinde
+  çıkar.
+- Surveys ekranı anket ekibinin kendi tasarımıdır ve olduğu gibi yerleştirildi.
 
 ---
 
-## 14. Kod haritası
+## 10. Yönetim ekranları
 
-Prototipte bir kuralın nasıl çalıştığına bakmak için:
+Yalnızca admin görür. Kısa geçin:
 
-| Konu | Yer |
-| --- | --- |
-| Görünüm geçişi, roller | `showView`, `applyRole`, `data-view`, `data-roles` |
-| Kampanya adımları | `CAMP_STEPS`, `campStepsFor`, `campSkip`, `renderCampDetail` |
-| Hazır olma, stepper | `campReady`, `campApproval`, `campStepperHtml`, `campStepSync` |
-| Goal ve tip | `CAMP_GOAL`, `CAMP_TYPES`, `campOffers`, `campTargets` |
-| Kanallar | `PLAN_CHANNELS`, `CH_KIND`, `ordOf` (Order) |
-| Template ve içerik | `SLOT_DEFS`, `TEMPLATES`, `SLOT_REQ`, `tplFor`, `slotsFor`, `planPreviewHtml` |
-| Promo code | `PROMO_CODES`, `promoOf`, `promoMissing`, `promoBoxHtml`, `promoManage` |
-| Takvim | `schedDates`, `campCalHtml` |
-| Journey | `jMode`, `jOpen`, `jValidate`, `activateJourney`, `renderJourneysView` |
-| Segment | `evalML`, `evalGroup`, `evalFilter`, `renderSegForm`, `renderSegInsight`, `segGroupDlg` |
-| Exclusion | `exclApplies`, `excludedCids` |
-| Send test, canlı gönderim | `tsOpen`, `tsFromCampaign`, `tsFromJourney`, `liveSend`, `api/send.js` |
-| Operation analysis | `renderOpsan`, `opsData`, `OPS_COLS`, `ELIM_REASONS` |
-| Survey | `window.SRVX`, `SURVEYS` |
-| Dashboard | `dbPreset`, `scaleRows`, `DEMO_SCALE` |
+- **Templates**: kanal başına tasarımlar. Metin burada değil, kampanyadadır.
+- **Parameters**: kampanya formunda hangi alanların görüneceği, iletişim
+  kurallarının varsayılanları, kanal ve gönderici ayarları.
+- **Datamart**: hangi veri var, ne kadar güncel, kolonlar ne anlama geliyor,
+  hangi segmentler kullanıyor.
+- **Decision API**: kanalların teklif sormak için çağırdığı uç noktalar.
 
-Testler `tests/` altındadır (Playwright). Id, class ve `data-*` adları
-testlerin seçicileridir; prototipte yeniden adlandırılmamalıdır.
+---
+
+## 11. Prototipte gerçek olmayanlar
+
+Ekibin yanlış anlamaması için açıkça söyleyin:
+
+- Veri kaydedilmez; 30 müşterilik örnek veriyle çalışır.
+- Dashboard ve Reports'taki büyük rakamlar örnek verinin çarpılmış halidir.
+- Gelir ve ROI gerçek faturalama verisinden değil, basit bir hesaptan gelir.
+- Send test ekrana çizer, göndermez.
+- Segment asistanı gerçek bir dil modeli değil, basit bir örnektir.
+- Next Best Offer örnek veriden seçim yapar.
+- Promo kodları ve havuz sayıları örnektir.
+- Journey'de zaman elle ilerletilir.
+- Excel export ve Reports'taki birkaç düğme pasiftir.
+- Bütün isimler, numaralar ve adresler uydurmadır.
+
+---
+
+## 12. Ekipten beklediğimiz cevaplar
+
+Toplantının sonunda sorulacaklar:
+
+1. Generic promo code'daki **Quantity** tam olarak neyi ifade ediyor?
+   (Biz "kampanyanın koddan kullanacağı adet" olarak varsaydık.)
+2. Promo code'da **Valid until** alanı kalmalı mı? (Ekibin ekranında yok.)
+3. **Universal** kampanya tanımımız doğru mu: hedefleme yok, herkese açık?
+4. Segment grupları artık Segments ekranında oluşturuluyor. Parameters'taki
+   kopyası kalsın mı?
+5. Anket sonuçları iki yerde görünüyor (anketin kendi ekranı ve Operation
+   analysis). Hangisi esas olmalı?
+
+---
+
+## Ek: daha fazla ayrıntı için
+
+- Ekran ekran kullanım: `docs/user-manual.md`
+- Her kararın gerekçesi: `docs/decisions.md`
+- Sürüm geçmişi: `CHANGELOG.md`
