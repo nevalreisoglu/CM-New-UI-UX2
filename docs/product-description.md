@@ -156,7 +156,10 @@ Step by step:
    the marketer did not add them. Exclusions are channel-scoped.
 3. **Offer / NBO** — name offers, or hand the choice to Next Best Offer.
    Each offer shows its **benefit** — the discount, bonus or gift defined on
-   the offer; there is no separate benefit catalogue. Optional promo code.
+   the offer; there is no separate benefit catalogue. An optional promo code, for
+   manually chosen offers only: a switch, then Personal (a pool of unique
+   codes), Generic (one code, with a usage limit) or Hybrid, picked from
+   defined codes rather than typed.
    Skipped for Information campaigns.
 4. **Channel & content** — one content block per channel, written into the
    slots of a chosen template, with a live render (phone frame for SMS/push,
@@ -168,7 +171,9 @@ Step by step:
 5. **Communication rules** — an explicit choice: apply the standard rules from
    Parameters (shown read-only) or customise them for this campaign.
 6. **Schedule** — an explicit choice: Run now or Schedule, with its date and
-   time. The pre-sent period lives in Parameters now, not here.
+   time. A **send calendar** beside the form shows this campaign's sends
+   next to the other campaigns' (monthly or weekly, filterable by channel); a
+   click on a day sets the date of a one-off send. The pre-sent period lives in Parameters now, not here.
 7. **Approval** — its own step, with a timeline of who did what and the
    approval state. The approver activates; the marketer cannot.
 8. **Summary** — *Before you can submit* at the top, then everything on one page

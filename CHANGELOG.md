@@ -2,6 +2,15 @@
 
 Version numbers follow the published artifact versions.
 
+## v74 — 11 Dec 2026
+**Send calendar in the Schedule step** (decision C36). Beside the schedule form: a monthly or weekly calendar with this campaign's sends and the other campaigns' sends, ‹ Today ›, and a channel filter; a click on a day sets the date of a one-off send. Demo campaigns have varied schedules. New spec in `campaign.spec.js`.
+
+## v73 — 11 Dec 2026
+**Promo code: Personal, Generic, Hybrid** (decision C35). The Offer step's promo code is a switch, three kinds as cards, and a code picked from defined codes: a code pool with *n codes ready* against the target (warning when too few), a generic code with its usage limit and a **Manage codes** dialog (add, change the limit, delete when unused), or a hybrid code. A switched-on promo without a usable code is listed in *Before you can submit*. New spec in `campaign.spec.js`.
+
+## v72 — 11 Dec 2026
+**No promo code with Next Best Offer** (decision C34). The Offer step shows the Promo code block only with *Manual offer setup*; Summary follows. Demo campaign 3310 (it prints a promo code) is a Manual campaign. A new spec in `campaign.spec.js`.
+
 ## v71 — 11 Dec 2026
 **Survey module replaced by the survey team's prototype** (decision SV7).
 - **Surveys** is now the full module: cards / table list, Templates, create from scratch or from a template, an editor with pages, content and question blocks (single, multiple, dropdown, short and long answer, rating, NPS, matrix), display logic, Style, Settings, respondent Preview, Results and CSV Export.

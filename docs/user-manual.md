@@ -375,8 +375,23 @@ in the list.
 
 Name the offers, or set the strategy to **NBO** and let Next Best Offer decide.
 The table shows each offer's **Benefit** — its discount, bonus or gift, as
-defined on the offer; you do not choose a benefit separately. Optionally attach
-a promo code. Skipped for Information campaigns.
+defined on the offer; you do not choose a benefit separately. Skipped for Information campaigns.
+
+**Promo code** — with offers you picked yourself, turn the switch on to give
+the customer a code to claim the offer (with Next Best Offer there is none,
+because the offer differs per customer). Choose how it is shared:
+
+- **Personal** — a unique, single-use code for each customer. Pick the **code
+  pool**; the line under it shows how many codes are ready against the
+  customers in the target, and warns when there are too few.
+- **Generic** — one code for the whole audience. Pick it from the list; its
+  usage limit shows underneath. **Manage codes** opens a dialog to add a code,
+  change its usage limit (empty = no limit) or delete one no campaign uses.
+- **Hybrid** — one campaign code with a pool of personal codes behind it.
+
+Set **Valid until** if the code should expire, and put `{{PROMO_CODE}}` in the
+content to print it. A switched-on promo code without a code, or with too few
+codes in the pool, is listed in *Before you can submit*.
 
 #### 4 · Channel & content
 
@@ -449,6 +464,13 @@ lists always apply.
   date or a number of sends, the time of day and, for weekly, the days.
 - **Send time optimization** — let each customer receive it at the hour they
   usually engage.
+
+**The send calendar** beside the form shows the month: this campaign's sends
+in turquoise and the other campaigns' sends in grey, so you can see a crowded
+day before you pick it. **‹ Today ›** move through the months, **Monthly /
+Weekly** switches the view (the weekly one lists every send with its time), and
+the **Channel** chips keep only the campaigns that send on that channel. With
+*Schedule › Once*, click a day to send on that date.
 
 All push channels of a campaign share one schedule. Pull channels are not
 sent: they are shown from the campaign's start date to its end date, and the
