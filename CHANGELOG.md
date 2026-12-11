@@ -2,6 +2,9 @@
 
 Version numbers follow the published artifact versions.
 
+## v74 — 11 Dec 2026
+**Send calendar in the Schedule step** (decision C36). Beside the schedule form: a monthly or weekly calendar with this campaign's sends and the other campaigns' sends, ‹ Today ›, and a channel filter; a click on a day sets the date of a one-off send. Demo campaigns have varied schedules. New spec in `campaign.spec.js`.
+
 ## v73 — 11 Dec 2026
 **Promo code: Personal, Generic, Hybrid** (decision C35). The Offer step's promo code is a switch, three kinds as cards, and a code picked from defined codes: a code pool with *n codes ready* against the target (warning when too few), a generic code with its usage limit and a **Manage codes** dialog (add, change the limit, delete when unused), or a hybrid code. A switched-on promo without a usable code is listed in *Before you can submit*. New spec in `campaign.spec.js`.
 

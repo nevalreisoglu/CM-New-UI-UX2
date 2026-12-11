@@ -393,6 +393,29 @@ pre.code{margin:0;background:var(--brand-navy);color:#E6E6F0;border-radius:6px;p
 .fld .cnt{font-size:11px;color:var(--ink-3);text-align:right}
 .fld label.sm{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
 .tcards{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:4px 20px 12px}
+.schedsplit{display:grid;grid-template-columns:minmax(330px,5fr) 8fr;gap:0;align-items:start}
+.schedsplit>.schedform{min-width:0}
+.scal{margin:12px 20px 12px 0;border:1px solid var(--line);border-radius:8px;background:#fff;min-width:0}
+.scal-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid var(--line)}
+.scal-h h3{font-size:14px;font-weight:500;margin:0 auto 0 0;padding-left:8px;border-left:3px solid var(--orange)}
+.scal-f{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid var(--line-2);align-items:center;font-size:12px;color:var(--ink-2)}
+.scal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.scal-grid .dow{font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--ink-2);text-align:center;padding:6px 0;background:var(--surface-2);border-bottom:1px solid var(--line)}
+.scal-day{min-height:78px;border-right:1px solid var(--line-2);border-bottom:1px solid var(--line-2);padding:4px;display:flex;flex-direction:column;gap:2px;background:#fff;text-align:left;font:inherit;min-width:0}
+.scal-day:nth-child(7n){border-right:0}
+.scal-grid.week .scal-day{min-height:220px}
+.scal-day .dn{font-size:12px;font-weight:600;color:var(--ink)}
+.scal-day.out{background:var(--surface-2)} .scal-day.out .dn{color:var(--ink-3);font-weight:400}
+.scal-day.today{box-shadow:0 0 0 2px var(--cta) inset;background:var(--cta-soft)}
+.scal-day.pick{cursor:pointer} .scal-day.pick:hover{background:var(--sec-soft)}
+.scal-ev{display:flex;gap:4px;align-items:center;font-size:11px;line-height:16px;padding:0 4px;border-radius:4px;background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line);overflow:hidden;white-space:nowrap}
+.scal-ev b{font-weight:500;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+.scal-ev.own{background:var(--cta);border-color:var(--cta);color:#fff}
+.scal-more{font-size:11px;color:var(--ink-2);padding:0 4px}
+.scal-grid:not(.week) .scal-ev span{display:none}
+.scal-grid.week .scal-ev{flex-direction:column;align-items:flex-start;gap:0;white-space:normal;padding:2px 4px}
+.scal-grid.week .scal-ev b{flex:none;width:100%}
+.schedsplit .tcards{padding-right:12px} .schedsplit .tcard{flex-direction:column;gap:6px}
 .tcard{border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;cursor:pointer;background:#fff;text-align:left}
 .tcard.on{border-color:var(--sec);background:var(--sec-soft);box-shadow:0 0 0 1px var(--orange) inset}
 .tcard .ico{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);color:var(--orange);font-size:16px;flex:none}
@@ -1982,6 +2005,13 @@ lists always apply.
   date or a number of sends, the time of day and, for weekly, the days.
 - **Send time optimization** — let each customer receive it at the hour they
   usually engage.
+
+**The send calendar** beside the form shows the month: this campaign's sends
+in turquoise and the other campaigns' sends in grey, so you can see a crowded
+day before you pick it. **‹ Today ›** move through the months, **Monthly /
+Weekly** switches the view (the weekly one lists every send with its time), and
+the **Channel** chips keep only the campaigns that send on that channel. With
+*Schedule › Once*, click a day to send on that date.
 
 All push channels of a campaign share one schedule. Pull channels are not
 sent: they are shown from the campaign's start date to its end date, and the
@@ -4164,7 +4194,7 @@ function renderCampCreate(card){ const c=campDraft; const ic=d=>`<svg viewBox="0
     if(ccObj) campSetGoal(c,ccObj); if(ccType) c.type=ccType; c.channels=CC_REACH.filter(x=>ccReach.includes(x[0])).map(x=>x[4]); syncPlans(c);
     campMode='detail'; campStep=0; renderCampaigns(); };
 }
-function campOpen(id){ campVisited=new Set(); campLeft=new Set(); campLastStep=null; campSubmitTried=false; campMode='detail'; campSel=id; campStep=0; campDraft=id?JSON.parse(JSON.stringify(CAMPAIGNS.find(c=>c.id===id))):campBlank(); campSavedAt=''; renderCampaigns(); }
+function campOpen(id){ campCal.d=''; campCal.ch=''; campVisited=new Set(); campLeft=new Set(); campLastStep=null; campSubmitTried=false; campMode='detail'; campSel=id; campStep=0; campDraft=id?JSON.parse(JSON.stringify(CAMPAIGNS.find(c=>c.id===id))):campBlank(); campSavedAt=''; renderCampaigns(); }
 let campSavedAt='', tgQ='', tgGrp='';
 /* readiness layer — "where am I, what is missing". Never blocks: parts can be done in any order, by different people, on different days. */
 const CAMP_STEPS=['Info','Targeting','Offer','Channel & content','Communication rules','Schedule','Approval','Summary'];
@@ -4488,7 +4518,35 @@ function campRulesHtml(c){ c.rules=c.rules||defaultRules(c); const m=c.rulesMode
     <div class="note" style="margin-top:10px">Consent and global exclusion lists always apply. <b>Use it</b> eliminates the customer for this campaign's sends; <b>Log it</b> records the send so later campaigns respect it. Cooldown, Campaign Type limits and the pre-sent period come from Parameters › Communication rule defaults — they are not asked per campaign. ${c.cg==='No Control Group'?'Control group is off for this campaign (Info step).':''}</div></div>`
     :`<div class="empty" style="padding:18px 20px">Choose one to continue. The standard rules are what most campaigns use.</div>`}`;
 }
-function campSchedHtml(c){ const s=c.sched=c.sched||defaultSched();
+/* Send calendar (C36): the Schedule step shows this campaign's planned sends next to the other campaigns' sends. */
+const CAL_DOW=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+let campCal={d:'',view:'month',ch:''};
+const calDow=d=>CAL_DOW[(new Date(d+'T00:00:00Z').getUTCDay()+6)%7];
+function schedDates(c,from,to){ const s=c.sched; if(!s||!s.trigger) return []; const st=(c.start||'').slice(0,10), en=(c.end||'').slice(0,10)||to;
+  if(s.trigger==='Run now'){ const d=c.status==='Draft'||c.status==='Pending approval'?TODAY:st; return d>=from&&d<=to?[d]:[]; }
+  if(s.type==='Once') return s.date&&s.date>=from&&s.date<=to?[s.date]:[];
+  const out=[], max=parseInt(s.count)||1e9, base=st||from, dom=base.slice(8); let n=0;
+  for(let d=base,i=0; d<=en&&d<=to&&n<max&&i<800; d=dAdd(d,1),i++){ const hit=s.type==='Daily'?true:s.type==='Weekly'?(s.days||[]).includes(calDow(d)):s.type==='Every 2 weeks'?i%14===0:d.slice(8)===dom; if(hit){ n++; if(d>=from) out.push(d); } }
+  return out; }
+const calSends=c=>(c.channels||[]).filter(ch=>CH_KIND[ch]==='push'||ch==='order');
+function campCalHtml(c){ const cal=campCal; if(!cal.d) cal.d=TODAY; const s=c.sched, wk=cal.view==='week';
+  const mon=d=>dAdd(d,-((new Date(d+'T00:00:00Z').getUTCDay()+6)%7)); const m1=cal.d.slice(0,8)+'01';
+  const first=wk?mon(cal.d):mon(m1), cells=wk?7:(dAdd(first,35).slice(0,7)===cal.d.slice(0,7)?42:35), last=dAdd(first,cells-1);
+  const others=CAMPAIGNS.filter(x=>x.id!==c.id&&['Active','Waiting for start date','Pending approval'].includes(x.status)&&calSends(x).length);
+  const all=[...(calSends(c).length||!(c.channels||[]).length?[c]:[]),...others]; const chs=[...new Set(all.flatMap(calSends))]; if(cal.ch&&!chs.includes(cal.ch)) cal.ch='';
+  const byDay={}; all.filter(x=>!cal.ch||calSends(x).includes(cal.ch)).forEach(x=>schedDates(x,first,last).forEach(d=>(byDay[d]=byDay[d]||[]).push({c:x,own:x===c,t:x.sched.trigger==='Run now'?'':x.sched.time||''})));
+  Object.values(byDay).forEach(a=>a.sort((p,q)=>(q.own-p.own)||p.t.localeCompare(q.t)));
+  const canPick=s&&s.trigger==='Schedule'&&s.type==='Once', cap=wk?20:3;
+  const sd=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'}); const title=wk?`${sd(first)} – ${sd(last)}, ${last.slice(0,4)}`:new Date(m1+'T00:00:00Z').toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'});
+  const ownN=(byDay&&Object.values(byDay).flat().filter(e=>e.own).length)||0;
+  const day=d=>{ const ev=byDay[d]||[], out=!wk&&d.slice(0,7)!==cal.d.slice(0,7), pick=canPick&&d>=TODAY;
+    return `<${pick?'button type="button"':'div'} class="scal-day ${out?'out':''} ${d===TODAY?'today':''} ${pick?'pick':''}" data-cald="${d}" ${pick?`title="Send on ${d}"`:''}><span class="dn">${+d.slice(8)}${d===TODAY?' · today':''}</span>${ev.slice(0,cap).map(e=>`<span class="scal-ev ${e.own?'own':''}" title="${esc((e.own?'This campaign':e.c.name)+' · '+calSends(e.c).map(chName).join(', ')+(e.t?' · '+e.t:' · after approval'))}"><b>${esc(e.own?(c.name||'This campaign'):e.c.name)}</b>${e.t?`<span>${e.t}</span>`:''}</span>`).join('')}${ev.length>cap?`<span class="scal-more">+${ev.length-cap} more</span>`:''}</${pick?'button':'div'}>`; };
+  return `<div class="scal" id="camp-cal"><div class="scal-h"><h3 id="cal-title">${title}</h3><button class="btn outline sm" id="cal-prev" aria-label="Previous ${wk?'week':'month'}">‹</button><button class="btn outline sm" id="cal-today">Today</button><button class="btn outline sm" id="cal-next" aria-label="Next ${wk?'week':'month'}">›</button><div class="chsel" role="group" aria-label="Calendar view"><button type="button" class="${wk?'':'on'}" data-calview="month">Monthly</button><button type="button" class="${wk?'on':''}" data-calview="week">Weekly</button></div></div>
+    <div class="scal-f"><span class="scal-ev own" style="flex:none"><b>This campaign</b></span><span class="scal-ev" style="flex:none"><b>Other campaigns</b></span>${chs.length>1?`<span style="margin-left:auto">Channel</span><div class="chsel" role="group" aria-label="Channel"><button type="button" class="${cal.ch?'':'on'}" data-calch="">All</button>${chs.map(ch=>`<button type="button" class="${cal.ch===ch?'on':''}" data-calch="${ch}">${esc(chName(ch))}</button>`).join('')}</div>`:''}</div>
+    <div class="scal-grid ${wk?'week':''}">${CAL_DOW.map(d=>`<div class="dow">${d.toUpperCase()}</div>`).join('')}${Array.from({length:cells},(_,i)=>day(dAdd(first,i))).join('')}</div>
+    <div class="scal-f" id="cal-note" style="border-bottom:0;border-top:1px solid var(--line-2)">${!s||!s.trigger?'Choose Run now or Schedule to see this campaign on the calendar.':!calSends(c).length&&(c.channels||[]).length?'This campaign has only pull channels: nothing is sent, so it has no send on the calendar.':s.trigger==='Run now'?'This campaign runs once, right after approval — shown on today.':canPick?'Click a day to send on that date.':`${ownN} send${ownN===1?'':'s'} of this campaign in this ${wk?'week':'month'}.`}</div></div>`; }
+function campSchedHtml(c){ return `<div class="schedsplit"><div class="schedform">${campSchedFormHtml(c)}</div>${campCalHtml(c)}</div>`; }
+function campSchedFormHtml(c){ const s=c.sched=c.sched||defaultSched();
   const nm=k=>(c.channels||[]).filter(ch=>CH_KIND[ch]===k).map(chName), pushN=nm('push'), pullN=nm('pull'), hasOrd=(c.channels||[]).includes('order');
   const chNote=(pushN.length?`The same schedule applies to every push channel of the campaign (${esc(pushN.join(', '))}). `:pullN.length||hasOrd?'':'No channel picked yet — the schedule applies to the push channels. ')+(hasOrd?`<span id="camp-ordnote">The order is placed on this schedule too.</span> `:'')+(pullN.length?`<span id="camp-pullnote">${esc(pullN.join(', '))} ${pullN.length>1?'are':'is'} not sent: ${pullN.length>1?'they are':'it is'} shown when the customer comes, from the campaign's start date to its end date.</span> `:'');
   return `<div class="h4" style="padding-top:12px"><span class="req">When should it go out?</span> ${tip(TIPS.trigger)} <span style="font-weight:400;color:var(--ink-2)">— required; nothing is chosen for you, so nothing goes out by accident</span></div>
@@ -4523,13 +4581,18 @@ function bindDelivery(card,c,step){
   if(step===5){
     card.querySelectorAll('[data-strig]').forEach(b=>b.onclick=()=>{ c.sched.trigger=b.dataset.strig; rerender(); });
     card.querySelectorAll('[data-sk]').forEach(el=>{ const h=()=>{ const k=el.dataset.sk; c.sched[k]=el.type==='checkbox'?el.checked:el.value; if(k==='trigger'||k==='type') rerender(); }; el.oninput=el.onchange=h; });
+    const cal=campCal, wk=cal.view==='week', shift=n=>{ if(wk) cal.d=dAdd(cal.d,7*n); else { const t=new Date(cal.d.slice(0,8)+'01T00:00:00Z'); t.setUTCMonth(t.getUTCMonth()+n); cal.d=t.toISOString().slice(0,10); } rerender(); };
+    const cg=id=>card.querySelector('#'+id); if(cg('cal-prev')){ cg('cal-prev').onclick=()=>shift(-1); cg('cal-next').onclick=()=>shift(1); cg('cal-today').onclick=()=>{ cal.d=TODAY; rerender(); }; }
+    card.querySelectorAll('[data-calview]').forEach(b=>b.onclick=()=>{ cal.view=b.dataset.calview; rerender(); }); card.querySelectorAll('[data-calch]').forEach(b=>b.onclick=()=>{ cal.ch=b.dataset.calch; rerender(); });
+    card.querySelectorAll('button.scal-day').forEach(b=>b.onclick=()=>{ c.sched.date=b.dataset.cald; rerender(); });
+    card.querySelectorAll('[data-sk="date"],[data-sk="time"],[data-sk="count"]').forEach(el=>el.addEventListener('change',()=>{ if(el.dataset.sk==='date'&&el.value) cal.d=el.value; rerender(); }));
     card.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{ const d=b.dataset.day; const i=c.sched.days.indexOf(d); if(i>=0) c.sched.days.splice(i,1); else c.sched.days.push(d); rerender(); }); }
 }
 /* seed: derive channels, plans, rules and schedule for the demo campaigns */
 const CAMP_TAG_SEED={'3310':['Prepaid','Top-up'],'3312':['Retention','Q4'],'2003':['5G','Q4'],'2004':['5G'],'2613':['Win-back','Q4'],'2001':['Onboarding']};
 CAMPAIGNS.forEach(c=>{ c.tags=c.tags||CAMP_TAG_SEED[c.id]||[]; if(c.type==='Event'||c.type==='Survey') c.type='Information'; c.eventDriven=false; if(!c.plans){ c.plans=[]; (c.channels||[]).forEach(ch=>{ const cid=(c.contents||[]).find(id=>{ const it=CONTENT_ITEMS.find(x=>x.id===id); return it&&(it.ch===ch||(ch==='sms'&&it.ch==='isms')); })||''; const it=CONTENT_ITEMS.find(x=>x.id===cid); const sl=slotsBlank(ch); if(it){ if(ch==='email'){ Object.assign(sl,{subject:(it.subject||{}).A||'',preheader:it.preheader||'',headline:it.hero||'',lead:it.lead||'',body:it.body||'',cta:it.cta||''}); } else { sl.body=Object.values(it.variants||{})[0]||''; if('title' in sl) sl.title=it.title||''; if('cta' in sl) sl.cta=it.cta||''; } } const slB=Object.assign({},sl,it&&it.subject&&it.subject.B?{subject:it.subject.B}:{}); c.plans.push({id:`DP-${c.id}-${ch.toUpperCase()}`,ch,content:tplDefault(ch),slots:sl,slotsB:slB,bodyAlt:it&&it.variants&&it.variants.uk||'',text:sl.body,ab:!!(it&&it.subject&&it.subject.B),dynOn:!!(it&&it.dyn),contentB:tplDefault(ch),abSplit:20,dyn:it?it.dyn||'LANGUAGE':'LANGUAGE',tests:[DEMO_USERS.me.split(' ')[0]+' (test MSISDN)'],status:c.status==='Active'?'Running':c.status==='Expired'?'Completed':'Draft'}); }); }
   c.rules=c.rules||defaultRules(c); const chosen=c.status!=='Draft'||(c.approvals||[]).length>0; /* submitted at least once: its rules and schedule were chosen then */
-  c.sched=c.sched||Object.assign(defaultSched(),{trigger:chosen?'Schedule':'',type:c.eventDriven?'Once':'Daily',date:c.start.slice(0,10),sto:(c.channels||[]).includes('push')}); c.rulesMode=c.rulesMode||(chosen?'standard':''); c.promo=c.promo||{code:'',kind:'Single code',valid:''}; c.approver=c.approver||''; c.approvalNote=c.approvalNote||''; c.approvals=c.approvals||(c.status==='Active'||c.status==='Expired'?[{at:c.created+' 09:40',who:c.createdBy,act:'Submitted',note:'Ready for review.'},{at:c.created+' 11:05',who:DEMO_USERS.approver,act:'Approved',note:'OK — audience and offer checked.'}]:[]); });
+  c.sched=c.sched||Object.assign(defaultSched(),{trigger:chosen?'Schedule':'',date:c.start.slice(0,10),sto:(c.channels||[]).includes('push')},chosen?[{type:'Daily',time:'10:00'},{type:'Weekly',days:['Mon','Thu'],time:'09:00'},{type:'Weekly',days:['Tue','Fri'],time:'12:30'},{type:'Every 2 weeks',time:'17:00'},{type:'Weekly',days:['Wed','Sat'],time:'11:00'}][(parseInt(c.id)||0)%5]:{type:'Daily'}); c.rulesMode=c.rulesMode||(chosen?'standard':''); c.promo=c.promo||{code:'',kind:'Single code',valid:''}; c.approver=c.approver||''; c.approvalNote=c.approvalNote||''; c.approvals=c.approvals||(c.status==='Active'||c.status==='Expired'?[{at:c.created+' 09:40',who:c.createdBy,act:'Submitted',note:'Ready for review.'},{at:c.created+' 11:05',who:DEMO_USERS.approver,act:'Approved',note:'OK — audience and offer checked.'}]:[]); });
 function renderCampList(card){
   const f=campFilter; const q=f.q.toLowerCase();
   const rows=CAMPAIGNS.filter(c=>(f.type==='All'||c.type===f.type)&&(f.status==='All'||c.status===f.status)&&(!f.category||c.category===f.category)&&(!f.label||c.label===f.label)&&(!f.datamart||c.datamart===f.datamart)&&(!f.tag||(c.tags||[]).includes(f.tag))&&(!f.createdBy||c.createdBy.toLowerCase().includes(f.createdBy.toLowerCase()))&&(!q||c.name.toLowerCase().includes(q)||c.id.includes(q)));

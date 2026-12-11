@@ -202,6 +202,38 @@ test.describe('campaign creation screen', () => {
     await expect(app.locator('#camp-card dl.kv').last()).toContainText('20% off');
   });
 
+  test('the Schedule step has a send calendar (C36)', async ({ app }) => {
+    await openNewCampaign(app);
+    await app.evaluate(() => { campDraft.name = 'Calendar test'; campDraft.channels = ['sms']; campStep = 5; renderCampaigns(); });
+    // other campaigns' sends are there before anything is chosen; this campaign is not
+    await expect(app.locator('#cal-title')).toHaveText('September 2026');
+    await expect(app.locator('#camp-cal .scal-day.today')).toHaveAttribute('data-cald', '2026-09-14');
+    expect(await app.locator('#camp-cal .scal-grid .scal-ev:not(.own)').count()).toBeGreaterThan(10);
+    await expect(app.locator('#camp-cal .scal-grid .scal-ev.own')).toHaveCount(0);
+    await expect(app.locator('#cal-note')).toContainText('Choose Run now or Schedule');
+    // Run now: once, on today
+    await app.locator('#camp-card [data-strig="Run now"]').click();
+    await expect(app.locator('#camp-cal .scal-day.today .scal-ev.own')).toHaveCount(1);
+    // Schedule · Once: a click on a day sets the date
+    await app.locator('#camp-card [data-strig="Schedule"]').click();
+    await app.locator('#camp-card [data-sk="type"]').selectOption('Once');
+    await app.locator('#camp-cal button.scal-day[data-cald="2026-09-23"]').click();
+    await expect(app.locator('#camp-card [data-sk="date"]')).toHaveValue('2026-09-23');
+    await expect(app.locator('#camp-cal [data-cald="2026-09-23"] .scal-ev.own')).toHaveCount(1);
+    await expect(app.locator('#camp-cal .scal-grid .scal-ev.own')).toHaveCount(1);
+    // weekly view, next week, back to today
+    await app.locator('#camp-cal [data-calview="week"]').click();
+    await expect(app.locator('#camp-cal .scal-day')).toHaveCount(7);
+    await app.locator('#cal-next').click();
+    await expect(app.locator('#cal-title')).toHaveText('Sep 21 – Sep 27, 2026');
+    await app.locator('#cal-today').click();
+    await expect(app.locator('#camp-cal .scal-day.today')).toHaveCount(1);
+    // channel filter keeps only campaigns that send on that channel
+    await app.locator('#camp-cal [data-calview="month"]').click();
+    await app.locator('#camp-cal [data-calch="email"]').click();
+    await expect(app.locator('#camp-cal .scal-grid .scal-ev.own')).toHaveCount(0);
+  });
+
   test('the promo code is offered with manual offers only (C34)', async ({ app }) => {
     await openNewCampaign(app);
     await app.evaluate(() => { campStep = 2; renderCampaigns(); });

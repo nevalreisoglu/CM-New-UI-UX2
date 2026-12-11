@@ -171,7 +171,9 @@ Step by step:
 5. **Communication rules** — an explicit choice: apply the standard rules from
    Parameters (shown read-only) or customise them for this campaign.
 6. **Schedule** — an explicit choice: Run now or Schedule, with its date and
-   time. The pre-sent period lives in Parameters now, not here.
+   time. A **send calendar** beside the form shows this campaign's sends
+   next to the other campaigns' (monthly or weekly, filterable by channel); a
+   click on a day sets the date of a one-off send. The pre-sent period lives in Parameters now, not here.
 7. **Approval** — its own step, with a timeline of who did what and the
    approval state. The approver activates; the marketer cannot.
 8. **Summary** — *Before you can submit* at the top, then everything on one page

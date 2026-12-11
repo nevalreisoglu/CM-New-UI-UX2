@@ -465,6 +465,13 @@ lists always apply.
 - **Send time optimization** — let each customer receive it at the hour they
   usually engage.
 
+**The send calendar** beside the form shows the month: this campaign's sends
+in turquoise and the other campaigns' sends in grey, so you can see a crowded
+day before you pick it. **‹ Today ›** move through the months, **Monthly /
+Weekly** switches the view (the weekly one lists every send with its time), and
+the **Channel** chips keep only the campaigns that send on that channel. With
+*Schedule › Once*, click a day to send on that date.
+
 All push channels of a campaign share one schedule. Pull channels are not
 sent: they are shown from the campaign's start date to its end date, and the
 step says so when the campaign has one.
