@@ -2,6 +2,9 @@
 
 Version numbers follow the published artifact versions.
 
+## v70 — 11 Dec 2026
+**Telemarketing is a pull channel** (decision C33). It moves from the Push group to the Pull group in Info; the schedule note, the Priority hint, the creation-screen cards, the tour text and Parameters follow.
+
 ## v69 — 11 Dec 2026
 **Second group of gaps against the current ECM: WhatsApp, Order, Benefit** (decisions C30–C32).
 - **WhatsApp** is a campaign channel (push): own template, content card with a button slot, preview, Parameters row, and it shows on *Messages* in Send test.

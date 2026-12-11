@@ -142,10 +142,10 @@ Step by step:
 
 1. **Info** — name, period, control group,
    program, and **channels**. Channels are grouped into **push** (SMS, MMS,
-   e-mail, WhatsApp, mobile/web push, telemarketing — we send) and **pull** (in-app card,
+   e-mail, WhatsApp, mobile/web push — we send) and **pull** (telemarketing, in-app card,
    self-care banner, chatbot — shown when the customer comes). A campaign can use
    both kinds: the schedule applies to its push channels, and its pull channels
-   are shown for the whole campaign period. Priority applies to pull and telemarketing only,
+   are shown for the whole campaign period. Priority applies to pull channels only,
    because only there do campaigns compete for a slot.
    Objective, Description and Campaign Brand are **configurable fields** — an
    admin turns them on per customer in Parameters, so single-brand operators

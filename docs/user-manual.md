@@ -261,8 +261,8 @@ that day, then **Active**. **+ New campaign** starts a new one.
    campaign. An Information campaign has no Offer step; a Universal campaign
    has no Targeting step, because it is open to every customer.
 4. **How will it reach people?** — optional, and nothing is chosen for you.
-   **We send it** (push: SMS, e-mail, push, telemarketing), **The customer sees
-   it when they come** (pull: in-app, self-care, chatbot), both, or neither.
+   **We send it** (push: SMS, e-mail, WhatsApp, push), **The customer sees
+   it when they come** (pull: telemarketing, in-app, self-care, chatbot), both, or neither.
    You pick the exact channels in the Info step.
 5. **Start building** — creates the draft and opens the editor on **Info**,
    with the steps across the top.
@@ -342,9 +342,9 @@ and program. The goal is not asked again here — it is the chip in the header.
 **Channels** are in three groups:
 
 - **Push — we send to the customer.** SMS, MMS, e-mail, WhatsApp, mobile/web
-  push, telemarketing. One schedule for all of them.
-- **Pull — shown when the customer comes.** In-app card, self-care banner,
-  chatbot. Nothing is sent; **Priority** decides which campaign wins the slot.
+  push. One schedule for all of them.
+- **Pull — shown when the customer comes.** Telemarketing (the agent's
+  script), in-app card, self-care banner, chatbot. Nothing is sent; **Priority** decides which campaign wins the slot.
 - **Action — done for the customer, no message.** **Order**: the campaign
   places an order for a product, with or without a discount. Nothing is written
   or sent.

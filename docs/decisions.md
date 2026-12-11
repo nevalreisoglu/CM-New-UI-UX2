@@ -278,3 +278,11 @@ Source: the same gap list, and the owner's answers of 11 Dec 2026 — "the benef
 | C30 | **WhatsApp is a push channel of a campaign.** It has its own template (an approved business template: message and one optional button), sender row in Parameters (business account, WhatsApp Business API), a one-day cooldown, a preview, and it lands on *Messages* in Send test. The journey Delivery step already had it. | The current ECM sends on WhatsApp and the campaign channel list lacked it. | Settled |
 | C31 | **Order is a campaign channel of a third kind, *action*: no content.** Its card in *Channel & content* asks for a **product** (a Product Catalog offering, required) and a **discount** (none, percent or fixed amount; a value is required once a kind is chosen) and shows what will happen instead of a message preview. No template, variants, survey or Send test; the order is placed on the campaign's schedule. Info shows it in its own group, *Action — done for the customer, no message*; `CH_KIND.order='action'`. Readiness counts the product and the discount value in place of content slots. | Owner, 11 Dec. An order is not a message, so forcing it into the slot model would ask for text nobody sends; and it is neither sent to the customer nor shown when they come, so it is neither push nor pull. | Settled |
 | C32 | **The benefit is the offer's discount, shown, not chosen.** The Offer step's table has a **Benefit** column (`offerBenefit`); there is no benefit catalogue and no benefit picker. | Owner, 11 Dec: benefit and offer discount are the same thing — a second picker would ask the same question twice (the reasoning of C13). | Settled |
+
+## Telemarketing is pull (11 Dec 2026, v70)
+
+Source: owner request on 11 Dec 2026, reviewing the Info step — "move telemarketing to pull".
+
+| # | Decision | Why | Status |
+|---|---|---|---|
+| C33 | **Telemarketing is a pull channel** (`CH_KIND.tm='pull'`). It sits in the Pull group in Info, the schedule does not apply to it (it is offered for the whole campaign period, like the other pull channels), and Priority applies to it as a pull channel. Its content stays the agent script; no survey can be attached. | Owner decision. The campaign reaches the customer through the agent's script when the contact happens, and it already competed for a slot by priority, like the pull channels. | Settled |
