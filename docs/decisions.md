@@ -319,3 +319,10 @@ Source: owner note on 11 Dec 2026, with the current product's Send step — "in 
 |---|---|---|---|
 | C36 | **The Schedule step has a send calendar beside the form** (`#camp-cal`, `campCalHtml`, `schedDates`). Month or week, ‹ Today ›, a channel filter; this campaign's sends are turquoise, other campaigns' (Active, Waiting for start date, Pending approval) grey, today outlined. It is drawn from the schedules themselves, so it changes as the form changes; *Run now* shows once on today. With *Schedule › Once* a click on a day sets the date. Pull channels have no send and are not on it. The explicit Run now / Schedule choice (C18) and the form are unchanged — the calendar is context, not a second way to schedule recurrence. Demo campaigns get varied schedules (daily, twice a week, every two weeks) so the month is readable. | The current product has it and marketers use it to avoid piling sends on one day; the redesign's Schedule step asked for a date with no view of what else goes out. | Settled |
 
+## Quantity on generic promo codes (11 Dec 2026, v75)
+
+Source: owner request on 11 Dec 2026 — "add Quantity too".
+
+| # | Decision | Why | Status |
+|---|---|---|---|
+| C37 | **A generic promo code has a Quantity on the campaign** (`c.promo.qty`, `#promo-qty`): how many times this campaign may use the code. Optional; empty means up to the code's usage limit. The usage-limit line also shows the uses left; a quantity above them is flagged under the field and is a readiness item of the Offer step (advisory, C4). Summary shows it. Personal and Hybrid have no quantity — their pool gives one code per customer. Closes C35's open point. | The development team's screen has the field. Its meaning is taken as the campaign's share of the code — the usage limit stays on the code itself (Manage codes) — and is to be confirmed with the team. | Settled — meaning to be confirmed with the development team |

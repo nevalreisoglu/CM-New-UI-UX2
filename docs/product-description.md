@@ -158,7 +158,7 @@ Step by step:
    Each offer shows its **benefit** — the discount, bonus or gift defined on
    the offer; there is no separate benefit catalogue. An optional promo code, for
    manually chosen offers only: a switch, then Personal (a pool of unique
-   codes), Generic (one code, with a usage limit) or Hybrid, picked from
+   codes), Generic (one code, with a usage limit and the quantity this campaign may use) or Hybrid, picked from
    defined codes rather than typed.
    Skipped for Information campaigns.
 4. **Channel & content** — one content block per channel, written into the

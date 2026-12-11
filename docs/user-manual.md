@@ -385,7 +385,9 @@ because the offer differs per customer). Choose how it is shared:
   pool**; the line under it shows how many codes are ready against the
   customers in the target, and warns when there are too few.
 - **Generic** — one code for the whole audience. Pick it from the list; its
-  usage limit shows underneath. **Manage codes** opens a dialog to add a code,
+  usage limit shows underneath. **Quantity** is how many times this campaign
+  may use the code; leave it empty to use the code up to its limit. A quantity
+  above the uses left on the code is flagged. **Manage codes** opens a dialog to add a code,
   change its usage limit (empty = no limit) or delete one no campaign uses.
 - **Hybrid** — one campaign code with a pool of personal codes behind it.
 

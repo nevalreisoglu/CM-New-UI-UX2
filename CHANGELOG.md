@@ -2,6 +2,9 @@
 
 Version numbers follow the published artifact versions.
 
+## v75 — 11 Dec 2026
+**Quantity on generic promo codes** (decision C37). With a Generic code the Offer step has an optional **Quantity** — how many times this campaign may use the code. The usage-limit line shows the uses left; a quantity above them is flagged and listed in *Before you can submit*. Summary shows the quantity.
+
 ## v74 — 11 Dec 2026
 **Send calendar in the Schedule step** (decision C36). Beside the schedule form: a monthly or weekly calendar with this campaign's sends and the other campaigns' sends, ‹ Today ›, and a channel filter; a click on a day sets the date of a one-off send. Demo campaigns have varied schedules. New spec in `campaign.spec.js`.
 

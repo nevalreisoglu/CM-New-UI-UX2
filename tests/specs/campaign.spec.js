@@ -276,6 +276,18 @@ test.describe('campaign creation screen', () => {
     await expect(app.locator('#promo-dlg')).toHaveCount(0);
     await expect(app.locator('#promo-code')).toHaveValue('DEMO99');
     await expect(app.locator('#promo-limit')).toContainText('Usage limit: 300');
+    // quantity: how many uses this campaign may take; above what is left on the code is a readiness item
+    await app.locator('#promo-qty').fill('200');
+    await app.locator('#promo-qty').dispatchEvent('change');
+    await expect(app.locator('#promo-qtywarn')).toHaveCount(0);
+    expect(await app.evaluate(() => promoMissing(campDraft))).toBe('');
+    await app.locator('#promo-qty').fill('500');
+    await app.locator('#promo-qty').dispatchEvent('change');
+    await expect(app.locator('#promo-qtywarn')).toContainText('above the 300 uses left');
+    expect(await app.evaluate(() => promoMissing(campDraft))).toMatch(/quantity 500/);
+    await app.locator('#promo-qty').fill('');
+    await app.locator('#promo-qty').dispatchEvent('change');
+    await expect(app.locator('#promo-qtywarn')).toHaveCount(0);
     // a code another campaign uses cannot be deleted
     await app.evaluate(() => { CAMPAIGNS[0].promo = { on: true, kind: 'Generic', code: 'WELCOME5', valid: '' }; });
     await app.locator('#promo-manage').click();
