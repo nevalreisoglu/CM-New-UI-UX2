@@ -375,8 +375,9 @@ in the list.
 
 Name the offers, or set the strategy to **NBO** and let Next Best Offer decide.
 The table shows each offer's **Benefit** — its discount, bonus or gift, as
-defined on the offer; you do not choose a benefit separately. Optionally attach
-a promo code. Skipped for Information campaigns.
+defined on the offer; you do not choose a benefit separately. With offers you picked yourself you
+can also attach a **promo code**; with Next Best Offer there is none, because
+the offer differs per customer. Skipped for Information campaigns.
 
 #### 4 · Channel & content
 

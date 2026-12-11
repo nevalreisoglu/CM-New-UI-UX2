@@ -2,6 +2,9 @@
 
 Version numbers follow the published artifact versions.
 
+## v72 — 11 Dec 2026
+**No promo code with Next Best Offer** (decision C34). The Offer step shows the Promo code block only with *Manual offer setup*; Summary follows. Demo campaign 3310 (it prints a promo code) is a Manual campaign. A new spec in `campaign.spec.js`.
+
 ## v71 — 11 Dec 2026
 **Survey module replaced by the survey team's prototype** (decision SV7).
 - **Surveys** is now the full module: cards / table list, Templates, create from scratch or from a template, an editor with pages, content and question blocks (single, multiple, dropdown, short and long answer, rating, NPS, matrix), display logic, Style, Settings, respondent Preview, Results and CSV Export.

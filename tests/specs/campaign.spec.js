@@ -202,6 +202,18 @@ test.describe('campaign creation screen', () => {
     await expect(app.locator('#camp-card dl.kv').last()).toContainText('20% off');
   });
 
+  test('the promo code is offered with manual offers only (C34)', async ({ app }) => {
+    await openNewCampaign(app);
+    await app.evaluate(() => { campStep = 2; renderCampaigns(); });
+    await app.locator('#camp-card [data-strat="Manual"]').click();
+    await app.locator('#camp-card [data-pr="code"]').fill('RENEW10');
+    await app.locator('#camp-card [data-strat="NBO"]').click();
+    await expect(app.locator('#camp-card [data-pr]')).toHaveCount(0);
+    await expect(app.locator('#camp-card')).not.toContainText('Promo code');
+    await app.locator('#camp-card [data-strat="Manual"]').click();
+    await expect(app.locator('#camp-card [data-pr="code"]')).toHaveValue('RENEW10');
+  });
+
   test('the Offer step shows each offer\'s benefit (C32)', async ({ app }) => {
     await openNewCampaign(app);
     await app.evaluate(() => { campStep = 2; renderCampaigns(); });

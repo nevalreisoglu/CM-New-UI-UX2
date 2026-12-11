@@ -156,7 +156,8 @@ Step by step:
    the marketer did not add them. Exclusions are channel-scoped.
 3. **Offer / NBO** — name offers, or hand the choice to Next Best Offer.
    Each offer shows its **benefit** — the discount, bonus or gift defined on
-   the offer; there is no separate benefit catalogue. Optional promo code.
+   the offer; there is no separate benefit catalogue. Optional promo code, for
+   manually chosen offers only.
    Skipped for Information campaigns.
 4. **Channel & content** — one content block per channel, written into the
    slots of a chosen template, with a live render (phone frame for SMS/push,

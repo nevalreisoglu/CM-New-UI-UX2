@@ -295,3 +295,11 @@ Source: owner request on 11 Dec 2026, with the survey module's own HTML prototyp
 |---|---|---|---|
 | SV7 | **The Surveys page is the survey module's own prototype, embedded whole.** List (cards / table) and Templates; create from scratch or from a template by use case; an editor with pages, a thank-you page, content and question blocks (single, multiple, dropdown, short and long answer, rating, NPS, matrix), display logic per block, Style, Settings, respondent Preview, Results and CSV Export. It lives in a shadow root on `#srv-card` (`window.SRVX`), so its styles and the app's do not touch each other; primary buttons and the accent follow V3/V4. What was changed for this file's rules: no browser storage (state is in memory), no web-font download, and the sample data names no real person, operator or domain (X5). **The rest of the product still reads `SURVEYS`**: the module rebuilds it on every save (`sync`), so Attach survey, `{{SURVEY_LINK}}`, the in-card render and Operation analysis › Surveys keep working, with matrix and content blocks left out of the simple render. Supersedes SV3 (six types, ten questions, one branching rule) and amends SV5: results are in the module's Results tab **and** in Operation analysis; the two generate their own sample responses, so their totals differ. SV1, SV2 and SV6 stand. | The module was designed separately and in more depth than the narrow builder; rebuilding it by hand inside the app would drift from the source. Embedding keeps one design, and the bridge keeps the campaign and journey flows untouched. | Settled — the two results views are to be reconciled |
 
+## No promo code with Next Best Offer (11 Dec 2026, v72)
+
+Source: owner review of the Offer step on 11 Dec 2026 — "with NBO the promo code section looks unnecessary; remove it for NBO".
+
+| # | Decision | Why | Status |
+|---|---|---|---|
+| C34 | **The Promo code block shows only with Manual offer setup.** With Next Best Offer it is not drawn, and a code entered earlier is neither counted in readiness' label nor shown in Summary (it is kept in the data, so switching back to Manual brings it back). Demo campaign 3310, which prints a promo code, is a Manual campaign with its one offer. | NBO picks a different offer per customer, so one campaign-level code to claim "the offer" has nothing fixed to refer to. | Settled |
+
