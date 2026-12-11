@@ -2,6 +2,9 @@
 
 Version numbers follow the published artifact versions.
 
+## v67 — 11 Dec 2026
+**Real operator name removed from the demo data** (X5). The campaign brand label and the prospects datamart carried a real operator's name; they are now `DEMO-TELCO` and `DEMO TELCO PROSPECTS`, matching the fictional *Demo Telco* site. `demo-data.spec.js` guards it.
+
 ## v66 — 11 Dec 2026
 **Campaign type on the creation screen; Loyalty and Universal** (decision C25).
 - Campaign types are **Offer, Information, Loyalty, Universal**. *Create your campaign* has an optional **Campaign type** row; a goal selects the type and the marketer can pick another.

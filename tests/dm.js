@@ -168,7 +168,7 @@ async function goList(page) {
   await page.click('#dm-card tr[data-dm="DM-4"] [data-open]');
   await page.click('[data-dmtab="load"]');
   check(await page.$eval('#dm-delall', (e) => e.disabled), 'elsewhere it stays disabled until the name is typed');
-  await page.fill('#dm-delname', 'KYIVSTAR PROSPECTS');
+  await page.fill('#dm-delname', 'DEMO TELCO PROSPECTS');
   check(!(await page.$eval('#dm-delall', (e) => e.disabled)), 'typing the exact name enables it');
   await page.close();
 
