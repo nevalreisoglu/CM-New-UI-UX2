@@ -763,6 +763,11 @@ pre.code{margin:0;background:var(--brand-navy);color:#E6E6F0;border-radius:6px;p
 .tg .tbl th,.tg .tbl td{padding:7px 10px}
 /* channel groups push / pull */
 .chgrp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chgrp>.actn{grid-column:1/-1}
+.ordsum{border:1px solid var(--line);border-radius:8px;background:#fff;overflow:hidden;font-size:12.5px}
+.ordsum .oh{background:var(--sec-soft);color:var(--sec-ink);font-weight:600;padding:7px 12px}
+.ordsum .kv{padding:10px 12px;margin:0}
+.ordsum .of{padding:8px 12px;border-top:1px solid var(--line-2);color:var(--ink-2);font-size:12px}
 .chgrp>div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff}
 .chgrp .gh{font-size:11px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px;display:flex;align-items:center;gap:4px}
 /* approval step */
@@ -1804,7 +1809,7 @@ look at the campaign — five for an Information campaign, which has no offer:
 | Info | the campaign has a name, a start and end, and at least one channel |
 | Targeting | at least one segment is included and the target has customers left |
 | Offer | an offer is added, or Next Best Offer is chosen |
-| Channel & content | every required slot of every channel is written — for variant B too when A/B is on |
+| Channel & content | every required slot of every channel is written — for variant B too when A/B is on; the Order channel needs its product (and the discount value, if it has a discount) |
 | Communication rules | you chose *Apply the standard rules* or *Customise* |
 | Schedule | you chose *Run now*, or *Schedule* with its date and time |
 
@@ -1852,15 +1857,18 @@ them?*, *Set the ground rules*, *When will it go out?*, *Send it for approval*,
 Name (required — Next will refuse without it), start and end, control group,
 and program. The goal is not asked again here — it is the chip in the header.
 
-**Channels** are in two groups:
+**Channels** are in three groups:
 
-- **Push — we send to the customer.** SMS, MMS, e-mail, mobile/web push,
-  telemarketing. One schedule for all of them.
+- **Push — we send to the customer.** SMS, MMS, e-mail, WhatsApp, mobile/web
+  push, telemarketing. One schedule for all of them.
 - **Pull — shown when the customer comes.** In-app card, self-care banner,
   chatbot. Nothing is sent; **Priority** decides which campaign wins the slot.
+- **Action — done for the customer, no message.** **Order**: the campaign
+  places an order for a product, with or without a discount. Nothing is written
+  or sent.
 
-A campaign can use channels from one group or from both. Click a channel chip
-to toggle it.
+A campaign can use channels from any of the groups together. Click a channel
+chip to toggle it.
 
 **Tags** — type a tag and press Enter; up to ten per campaign. × removes one.
 The campaign list filters on them (Advanced filters › Tag).
@@ -1884,7 +1892,9 @@ in the list.
 #### 3 · Offer / NBO
 
 Name the offers, or set the strategy to **NBO** and let Next Best Offer decide.
-Optionally attach a promo code. Skipped for Information campaigns.
+The table shows each offer's **Benefit** — its discount, bonus or gift, as
+defined on the offer; you do not choose a benefit separately. Optionally attach
+a promo code. Skipped for Information campaigns.
 
 #### 4 · Channel & content
 
@@ -1902,6 +1912,12 @@ One card per channel you picked. For each:
 6. **Send test** on the card opens the test send with this channel's surface
    highlighted — see **Send a test** below.
 
+The **Order** card is different: it has no template, no text and no preview
+of a message. Choose the **Product** (required) and the **Discount** — *No
+discount*, *Percent off* or *Fixed amount off*, with its value. The box beside
+it says what will happen. The order is placed on the campaign's schedule; add a
+sending channel if the customer should also be told.
+
 Under **Variants**, **A/B test** and **Dynamic by column** are independent
 switches — you can use either, both, or neither. A/B adds a second set of
 slots and the share each variant gets.
@@ -1913,7 +1929,7 @@ to one test recipient and shows what they receive, side by side:
 
 | Surface | What you see |
 | --- | --- |
-| Messages | the SMS, Interactive SMS or MMS on a phone |
+| Messages | the SMS, Interactive SMS, MMS or WhatsApp message on a phone |
 | Mobile push & app | the push notification on the lock screen, or the in-app card |
 | Email | the inbox with the new mail, opened below it |
 | Website | the self-care site the customer signs in to, with **Offers for you** |
@@ -2425,6 +2441,10 @@ const OFFERS = [
    content:{sms:{en:'Welcome! Your 1 GB + 100 min gift is active for 14 days.'}, email:{en:'Welcome to the network.'}}, stageContent:{presented:'Welcome gift', accepted:'Gift active'}, activation:'TMF622 ProductOrder → add PO-77001', journeys:['JRN-12']},
 ];
 
+/* the benefit of an offer is its discount or gift — what the customer gets (decision C32) */
+const OFFER_BENEFIT={'OFR-1042':'+10% top-up bonus · 7 days','OFR-1043':'5 GB extra data · 30 days','OFR-1051':'First month free · 30 days','OFR-1060':'Set by the agent on the call','OFR-1071':'1 GB + 100 min gift · 14 days'};
+const offerBenefit=o=>o.benefit||OFFER_BENEFIT[o.id]||'—';
+
 const JOURNEYS = [
   {id:'JRN-20', name:'Balance low — instant top-up nudge', desc:'Event-only demo journey with second-based timers', status:'Active', version:1, created:'2026-09-10', createdBy:DEMO_USERS.me,
    entry:{segment:'— (event only)', events:['balance_low'], reentryDays:1, maxConcurrent:1},
@@ -2529,7 +2549,7 @@ const CAMP_PROGRAMS=['— none',...PROGRAMS.map(p=>p.name)];
 const CAMP_CGS=['No Control Group','5% Control Group','10% Control Group','Exact 2,000 per channel','Uploaded list CG-11'];
 const CAMP_PRESEND=['1 day','3 days','7 days','30 days','60 days','90 days','365 days'];
 /* meeting 3 follow-up: pre-sent period is a communication-rule default set by the admin, not a per-campaign field */
-const RULE_DEFAULTS={presend:'1 day',cooldown:{sms:'1 day',isms:'1 day',mms:'1 day',email:'3 days',push:'1 day',webpush:'1 day',tm:'7 days',inapp:'—',wsc:'—',chatbot:'—'},overlap:'1 Information · 1 Offer / day'};
+const RULE_DEFAULTS={presend:'1 day',cooldown:{sms:'1 day',isms:'1 day',mms:'1 day',email:'3 days',whatsapp:'1 day',order:'—',push:'1 day',webpush:'1 day',tm:'7 days',inapp:'—',wsc:'—',chatbot:'—'},overlap:'1 Information · 1 Offer / day'};
 function campAudience(c){
   if(c.eventDriven) return {count:null,inc:0,exc:0};
   if(c.type==='Universal'){ const ex=new Set(excludedCids(c.channels)); const all=[...new Set(DATAMART_ROWS.map(r=>r.CUSTOMER_ID))]; return {count:all.filter(i=>!ex.has(i)).length,inc:all.length,exc:ex.size}; }
@@ -2583,12 +2603,12 @@ const EVENTS = {
 const TIMERS = ['Immediately','5 seconds','10 seconds','30 seconds','1 hour','6 hours','1 day','2 days','3 days','7 days','14 days','2 days before bundle expiry','1 day after last step','Next Monday 10:00','Every 7 days at 12:00'];
 const TIMEOUTS = ['10 seconds','20 seconds','60 seconds','1 hour','6 hours','1 day','2 days','3 days','7 days','14 days'];
 const EXPRS = ['delivery.opened equals true','delivery.clicked equals true','appInstalled equals true','device5g equals true','customerType equals prepaid','churnRisk greater and equal 0.8','balance lower 10','region not equals Occupied','lang equals uk','tenureDays lower and equal 14','dataUsageGb between 4 and 20','lastTopUp in last 30 days','external.ticketStatus equals closed','journey.var.attempts greater 2'];
-const CONTENT_CHANNELS=[{k:'survey',n:'Survey',ic:'M4 5h16v11H8l-4 4z'},{k:'sms',n:'SMS',ic:'M4 5h16v11H8l-4 4zM8 9h8M8 12h5'},{k:'mms',n:'MMS',ic:'M4 5h16v14H4zM4 15l4-4 3 3 5-5 4 4M9 9h.5'},{k:'email',n:'Email',ic:'M3 6h18v12H3zM3 7l9 6 9-6'},{k:'webpush',n:'Web Push Notification',ic:'M3 5h18v12H3zM8 21h8M12 17v4'},{k:'push',n:'Mobile Push Notification',ic:'M7 3h10v18H7zM11 18h2'},{k:'inapp',n:'In-App Notification',ic:'M7 3h10v18H7zM9 8h6M9 11h4'},{k:'chatbot',n:'Chatbot',ic:'M5 8h14v9H9l-4 4zM9 12h1M14 12h1'},{k:'wsc',n:'WSC',ic:'M3 5h18v14H3zM3 9h18'},{k:'banner',n:'Banner Studio',ic:'M3 6h18v8H3zM6 18h12'},{k:'tm',n:'Telemarketing',ic:'M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2'},{k:'isms',n:'Interactive SMS',ic:'M4 5h16v11H8l-4 4zM9 10l2 2 4-4'}];
+const CONTENT_CHANNELS=[{k:'survey',n:'Survey',ic:'M4 5h16v11H8l-4 4z'},{k:'sms',n:'SMS',ic:'M4 5h16v11H8l-4 4zM8 9h8M8 12h5'},{k:'mms',n:'MMS',ic:'M4 5h16v14H4zM4 15l4-4 3 3 5-5 4 4M9 9h.5'},{k:'whatsapp',n:'WhatsApp',ic:'M4 5h16v11H8l-4 4zM9 9.5c0 2.5 2 4.5 4.5 4.5'},{k:'email',n:'Email',ic:'M3 6h18v12H3zM3 7l9 6 9-6'},{k:'webpush',n:'Web Push Notification',ic:'M3 5h18v12H3zM8 21h8M12 17v4'},{k:'push',n:'Mobile Push Notification',ic:'M7 3h10v18H7zM11 18h2'},{k:'inapp',n:'In-App Notification',ic:'M7 3h10v18H7zM9 8h6M9 11h4'},{k:'chatbot',n:'Chatbot',ic:'M5 8h14v9H9l-4 4zM9 12h1M14 12h1'},{k:'wsc',n:'WSC',ic:'M3 5h18v14H3zM3 9h18'},{k:'banner',n:'Banner Studio',ic:'M3 6h18v8H3zM6 18h12'},{k:'tm',n:'Telemarketing',ic:'M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2'},{k:'isms',n:'Interactive SMS',ic:'M4 5h16v11H8l-4 4zM9 10l2 2 4-4'}];
 /* ---------- TEMPLATE = design skeleton (layout, brand blocks, slots) — no campaign text. CONTENT = the slots filled, owned by a delivery. (meeting 3 follow-up) ---------- */
 const SLOT_DEFS={email:[['subject','Subject','line'],['preheader','Preheader','line'],['headline','Headline','line'],['lead','Lead','line'],['body','Body','text'],['cta','Button','line']],
   push:[['title','Title','line'],['body','Body','text']],webpush:[['title','Title','line'],['body','Body','text']],inapp:[['title','Title','line'],['body','Body','text'],['cta','Button','line']],
   wsc:[['title','Title','line'],['body','Text','text'],['cta','Button','line']],banner:[['title','Title','line'],['body','Text','text'],['cta','Button','line']],
-  sms:[['body','Message','text']],isms:[['body','Message','text'],['replies','Expected replies','line']],mms:[['body','Caption','text']],chatbot:[['body','Message','text'],['replies','Quick replies','line']],tm:[['body','Agent script','text']],survey:[['body','Question','text']]};
+  whatsapp:[['body','Message','text'],['cta','Button','line']],sms:[['body','Message','text']],isms:[['body','Message','text'],['replies','Expected replies','line']],mms:[['body','Caption','text']],chatbot:[['body','Message','text'],['replies','Quick replies','line']],tm:[['body','Agent script','text']],survey:[['body','Question','text']]};
 const TEMPLATES=[
   {id:'TPL-EML-1',ch:'email',name:'Brand standard — hero + button',desc:'Navy brand header, hero block (headline + lead), body, one button, legal footer with unsubscribe.',layout:'hero',status:'Active',updated:'2026-06-02',by:'Design team',fixed:['Brand header','Legal footer + unsubscribe'],dflt:true},
   {id:'TPL-EML-2',ch:'email',name:'Plain letter',desc:'Text only, no hero. Service and regulatory mails.',layout:'plain',status:'Active',updated:'2026-03-18',by:'Design team',fixed:['Brand header','Legal footer']},
@@ -2596,6 +2616,7 @@ const TEMPLATES=[
   {id:'TPL-SMS-1',ch:'sms',name:'Default',desc:'Sender DEMO-TELCO, GSM-7 / UCS-2 counter, STOP suffix on marketing sends.',status:'Active',updated:'2026-01-10',by:'Admin',fixed:['Sender ID','STOP suffix'],dflt:true,hidden:true},
   {id:'TPL-ISMS-1',ch:'isms',name:'Default — reply keywords',desc:'As SMS, plus keyword handling (YES / NO) routed to the journey.',status:'Active',updated:'2026-01-10',by:'Admin',fixed:['Sender ID','Keyword routing'],dflt:true,hidden:true},
   {id:'TPL-MMS-1',ch:'mms',name:'Image + caption',desc:'One image (max 300 KB) above a short caption.',status:'Active',updated:'2026-09-18',by:'Design team',fixed:['Sender ID','Image slot'],dflt:true},
+  {id:'TPL-WA-1',ch:'whatsapp',name:'Approved template — text + button',desc:'Business-account message on a template approved by WhatsApp; one optional button.',status:'Active',updated:'2026-11-20',by:'Design team',fixed:['Business profile','Opt-out footer'],dflt:true},
   {id:'TPL-PSH-1',ch:'push',name:'Default — icon, title, body',desc:'App icon, title, body; deep link from the content.',status:'Active',updated:'2026-02-04',by:'Design team',fixed:['App icon','Deep link'],dflt:true},
   {id:'TPL-PSH-2',ch:'push',name:'Rich — image banner',desc:'Expanded notification with an image banner.',status:'Active',updated:'2026-05-22',by:'Design team',fixed:['App icon','Image slot','Deep link']},
   {id:'TPL-WPN-1',ch:'webpush',name:'Default',desc:'Browser notification: site icon, title, body.',status:'Active',updated:'2026-02-04',by:'Design team',fixed:['Site icon'],dflt:true},
@@ -3232,6 +3253,7 @@ function renderOffers(){
     <div class="fld"><label class="req">Name</label><input value="${esc(o.name)}" readonly></div>
     <dl class="kv"><dt>Offer ID</dt><dd class="mono">${o.id}</dd><dt>Status</dt><dd><span class="pill ${o.status==='Active'?'ok':''}">${o.status}</span></dd></dl>
     <div class="sec">Catalog mapping</div>
+    <div class="fld"><label>Benefit</label><input value="${esc(offerBenefit(o))}" readonly></div>
     <div class="fld"><label>Product Catalog offering</label><input value="${esc(o.catalog)}" readonly></div>
     <div class="fld"><label>Activation parameters (required by BSS)</label><textarea readonly>${esc(JSON.stringify(o.params,null,1))}</textarea></div>
     <div class="fld"><label>Activation</label><input value="${esc(o.activation)}" readonly></div>
@@ -3732,9 +3754,10 @@ function renderCampaigns(){
   renderCampDetail(card);
 }
 /* ---------- delivery = channel + content + rules + schedule, kept per channel behind the scenes; the user just fills campaign steps ---------- */
-const PLAN_CHANNELS=[['sms','SMS'],['isms','Interactive SMS'],['mms','MMS'],['email','Email'],['push','Mobile Push'],['webpush','Web Push'],['tm','Telemarketing'],['inapp','In-App'],['wsc','WSC'],['chatbot','Chatbot']];
-/* push = we send to the customer; pull = the customer sees it when they come. One campaign can use both (decision C23). */
-const CH_KIND={sms:'push',isms:'push',mms:'push',email:'push',push:'push',webpush:'push',tm:'push',inapp:'pull',wsc:'pull',chatbot:'pull'};
+const PLAN_CHANNELS=[['sms','SMS'],['isms','Interactive SMS'],['mms','MMS'],['email','Email'],['whatsapp','WhatsApp'],['push','Mobile Push'],['webpush','Web Push'],['tm','Telemarketing'],['inapp','In-App'],['wsc','WSC'],['chatbot','Chatbot'],['order','Order']];
+/* push = we send to the customer; pull = the customer sees it when they come; action = done for the customer, no message
+   (the Order channel, decision C31). One campaign can use them together (C23). */
+const CH_KIND={order:'action',whatsapp:'push',sms:'push',isms:'push',mms:'push',email:'push',push:'push',webpush:'push',tm:'push',inapp:'pull',wsc:'pull',chatbot:'pull'};
 const chName=k=>(PLAN_CHANNELS.find(x=>x[0]===k)||[k,k])[1];
 const campHas=(c,kind)=>(c.channels||[]).some(ch=>CH_KIND[ch]===kind);
 const prioRelevant=c=>(c.channels||[]).some(ch=>CH_KIND[ch]==='pull'||ch==='tm');
@@ -3754,15 +3777,15 @@ function planPreviewHtml(p,cust,variant){ if(!p.content) return '<div class="emp
    (decision C21). A journey sends every Delivery step in order, and the website shows the offers its
    Offer / NBO steps hand out (J3). Nothing reaches a real customer, a report or a contact rule. ---------- */
 let tsState=null, tsRunId=0;
-const TS_SURF=[['sms','Messages','SMS · Interactive SMS · MMS'],['push','Mobile push & app','Push notification · in-app card'],['email','Email','Inbox'],['web','Website','www.example.com · self-care']];
-const tsSurfOf=ch=>({sms:'sms',isms:'sms',mms:'sms',push:'push',inapp:'push',email:'email',webpush:'web',wsc:'web',banner:'web'})[ch]||'';
+const TS_SURF=[['sms','Messages','SMS · Interactive SMS · MMS · WhatsApp'],['push','Mobile push & app','Push notification · in-app card'],['email','Email','Inbox'],['web','Website','www.example.com · self-care']];
+const tsSurfOf=ch=>({sms:'sms',isms:'sms',mms:'sms',whatsapp:'sms',push:'push',inapp:'push',email:'email',webpush:'web',wsc:'web',banner:'web'})[ch]||'';
 const tsRecipients=()=>CUSTOMERS.filter(c=>c.row.EMAIL);
 const tsDefaultCust=()=>tsRecipients().find(c=>c.row.APP_INSTALLED==='Y')||tsRecipients()[0]||CUSTOMERS[0];
 const tsNbo=cust=>OFFERS.find(o=>o.status==='Active'&&(o.tags||[]).includes(cust.attrs.customerType==='prepaid'?'Prepaid':'Postpaid'))||OFFERS.find(o=>o.status==='Active')||OFFERS[0];
 /* the cascade picks the first channel the customer can be reached on */
 const tsCascade=cust=>cust.pref[0]||'sms';
 function tsFromCampaign(c,cust){ const out={msgs:[],offers:[],other:[]};
-  (c.plans||[]).forEach(p=>{ const k=tsSurfOf(p.ch); if(!k){ out.other.push(chName(p.ch)); return; }
+  (c.plans||[]).forEach(p=>{ const k=tsSurfOf(p.ch); if(!k){ out.other.push(p.ch==='order'?'Order (no message — the order is placed in BSS)':chName(p.ch)); return; }
     out.msgs.push({surf:k,ch:p.ch,label:chName(p.ch),item:planFilled(p)&&p.content?planItem(p,cust,'A'):null}); });
   if(campOffers(c)) out.offers=c.strategy==='NBO'?[{o:tsNbo(cust),why:'Picked for you by Next Best Offer'}]:(c.offers||[]).map(id=>({o:OFFERS.find(x=>x.id===id),why:esc(c.name)})).filter(x=>x.o);
   return out; }
@@ -3791,7 +3814,7 @@ function tsRender(){ const st=tsState; if(!st) return; const cust=CUSTOMERS.find
   const data=st.kind==='campaign'?tsFromCampaign(src,cust):tsFromJourney(src,cust); const isCamp=st.kind==='campaign';
   const by=k=>data.msgs.filter(m=>m.surf===k); const to={sms:r.MSISDN,push:r.APP_INSTALLED==='Y'?`Demo Telco app · ${r.PUSH_TOKEN||'device'}`:'',email:r.EMAIL,web:`signed in as ${cust.name}`};
   /* each surface: html and its outcome (ok · none · empty · fail) */
-  const surf={};
+  const surf={_other:data.other};
   ['sms','push'].forEach(k=>{ const ms=by(k);
     if(!ms.length){ surf[k]={state:'none',why:isCamp?`Not a channel of this campaign`:'No delivery step on this channel'}; return; }
     if(k==='push'&&r.APP_INSTALLED!=='Y'){ surf[k]={state:'fail',why:`Not delivered — ${esc(cust.name)} has no app installed`}; return; }
@@ -3839,7 +3862,7 @@ function tsRun(surf,cust){ const id=++tsRunId; const m=document.getElementById('
   const t0=new Date(); const hhmmss=d=>d.toTimeString().slice(0,8);
   m.querySelectorAll('.ts-surf').forEach(s=>{ s.classList.remove('done'); if(surf[s.dataset.surf].state==='ok') s.querySelector('.ts-txt').textContent='Sending…'; });
   const order=TS_SURF.map(([k])=>k).filter(k=>surf[k].state==='ok');
-  const fin=()=>{ const lg=m.querySelector('#ts-log'); if(lg) lg.innerHTML=`${hhmmss(t0)} · test send to ${esc(cust.name)} · `+(lines.join(' · ')||'nothing to send'); m.querySelector('.ts-stage').classList.add('done'); };
+  const fin=()=>{ const lg=m.querySelector('#ts-log'); if(lg) lg.innerHTML=`${hhmmss(t0)} · test send to ${esc(cust.name)} · `+(lines.join(' · ')||'nothing to send')+((surf._other||[]).length?` · also: ${esc(surf._other.join(', '))} — not shown here`:''); m.querySelector('.ts-stage').classList.add('done'); };
   m.querySelector('.ts-stage').classList.remove('done');
   if(!order.length){ fin(); return; }
   order.forEach((k,i)=>setTimeout(()=>{ if(id!==tsRunId) return; const s=m.querySelector(`.ts-surf[data-surf="${k}"]`); if(!s) return; const d=new Date(t0.getTime()+(i+1)*1000);
@@ -3887,12 +3910,19 @@ const defaultRules=c=>({cg:{use:c.cg!=='No Control Group',log:true},cooldown:{us
 const defaultSched=()=>({trigger:'',type:'Daily',time:'10:00',date:TODAY,count:'',days:['Mon','Wed','Fri'],sto:false});
 function planContents(ch){ return tplFor(ch).filter(t=>t.status!=='Draft'||true); }
 function contentTextOf(id){ const it=CONTENT_ITEMS.find(x=>x.id===id); if(!it) return ''; return it.ch==='email'?[it.hero,it.lead,it.body].filter(Boolean).join('\n'):Object.values(it.variants)[0]||''; }
-function planBlank(c,ch){ return {id:'DP-'+c.id+'-'+ch.toUpperCase(),ch,content:tplDefault(ch),slots:slotsBlank(ch),slotsB:slotsBlank(ch),bodyAlt:'',text:'',ab:false,dynOn:false,contentB:tplDefault(ch),abSplit:20,dyn:'LANGUAGE',tests:[DEMO_USERS.me.split(' ')[0]+' (test MSISDN)'],status:'Draft'}; }
-const planFilled=p=>!!(p.content&&p.slots&&(p.slots.body||'').trim());
+function planBlank(c,ch){ return {id:'DP-'+c.id+'-'+ch.toUpperCase(),ch,content:tplDefault(ch),slots:slotsBlank(ch),slotsB:slotsBlank(ch),bodyAlt:'',text:'',ab:false,dynOn:false,contentB:tplDefault(ch),abSplit:20,dyn:'LANGUAGE',tests:[DEMO_USERS.me.split(' ')[0]+' (test MSISDN)'],status:'Draft',order:ch==='order'?{product:'',dtype:'none',dval:''}:undefined}; }
+/* the Order channel sends nothing: it places an order for a product, with or without a discount (decision C31) */
+const ORDER_PRODUCTS=()=>[...new Set(OFFERS.map(o=>o.catalog).filter(x=>/^PO-/.test(x)))];
+const ORDER_DTYPES=[['none','No discount'],['pct','Percent off'],['amt','Fixed amount off']];
+const ordOf=p=>p.order=p.order||{product:'',dtype:'none',dval:''};
+const ordDiscText=o=>o.dtype==='pct'?`${o.dval||'?'}% off`:o.dtype==='amt'?`₴ ${o.dval||'?'} off`:'no discount';
+function ordMissing(p,i){ const o=ordOf(p), out=[]; if(!o.product) out.push({t:'Order: no product chosen',step:3,sel:`[data-ord="product"][data-pi="${i}"]`}); if(o.dtype!=='none'&&!(+o.dval>0)) out.push({t:'Order: the discount has no value',step:3,sel:`[data-ord="dval"][data-pi="${i}"]`}); else if(o.dtype==='pct'&&+o.dval>100) out.push({t:'Order: the discount is over 100%',step:3,sel:`[data-ord="dval"][data-pi="${i}"]`}); return out; }
+function ordSummaryHtml(p){ const o=ordOf(p); return `<div class="ordsum"><div class="oh">Order placed for the customer</div><dl class="kv"><dt>Product</dt><dd>${o.product?esc(o.product):'<i>not chosen</i>'}</dd><dt>Discount</dt><dd>${esc(ordDiscText(o))}</dd><dt>Placed through</dt><dd>${esc(CH_DEFAULTS.order[1])}</dd></dl><div class="of">No message is sent on this channel. Add a sending channel if the customer should be told.</div></div>`; }
+const planFilled=p=>p.ch==='order'?!!ordOf(p).product:!!(p.content&&p.slots&&(p.slots.body||'').trim());
 /* required slots per channel: the body everywhere, the subject of an e-mail, the title of push and pull cards */
 const SLOT_REQ={email:['subject','body'],push:['title','body'],webpush:['title','body'],inapp:['title','body'],wsc:['title','body'],banner:['title','body']};
 const slotReq=ch=>SLOT_REQ[ch]||['body'];
-function planMissing(p,i){ const out=[]; const lab=k=>((SLOT_DEFS[p.ch]||[]).find(d=>d[0]===k)||[k,k])[1];
+function planMissing(p,i){ if(p.ch==='order') return ordMissing(p,i); const out=[]; const lab=k=>((SLOT_DEFS[p.ch]||[]).find(d=>d[0]===k)||[k,k])[1];
   const chk=(sl,v)=>slotReq(p.ch).forEach(k=>{ if(!String((sl||{})[k]||'').trim()) out.push({t:`${chName(p.ch)}${v==='B'?' (variant B)':''}: ${lab(k).toLowerCase()} is empty`,step:3,sel:`[data-slot="${k}"][data-pi="${i}"][data-v="${v}"]`}); });
   if(!p.content) out.push({t:`${chName(p.ch)}: no template chosen`,step:3}); chk(p.slots,'A'); if(p.ab) chk(p.slotsB,'B'); return out; }
 const planReady=p=>planMissing(p,0).length===0;
@@ -3905,6 +3935,15 @@ function campContentHtml(c){
   if(!(c.channels||[]).length) return `<div class="empty" style="padding:28px">No channel selected yet — pick the campaign's channels in the <b>Info</b> step, then write the content for each one here.</div>`;
   return `<div class="hintline" style="padding-top:12px"><span class="pill">one content per channel</span><span><b>Template</b> = the design (layout, brand blocks, slots), made by the admin. <b>Content</b> = what you write into the slots here; it belongs to this campaign.</span></div>
   ${c.plans.map((p,i)=>{ const chn=PLAN_CHANNELS.find(x=>x[0]===p.ch); p.slots=p.slots||slotsBlank(p.ch); p.slotsB=p.slotsB||slotsBlank(p.ch); const tpls=planContents(p.ch); const hid=tplHidden(p.ch); const t=tplOf(p.content); const cust=CUSTOMERS[0]; const defs=slotsFor(p.ch);
+    if(p.ch==='order'){ const o=ordOf(p); return `<div class="padx" style="padding-bottom:10px"><div class="card" style="border:1px solid var(--line);box-shadow:none">
+      <div class="card-h" style="padding-bottom:6px"><h2 style="font-size:15px">${chn[1]}</h2><span class="chip">action</span>${planReady(p)?`<span class="pill ok">order ready</span>`:`<span class="pill warn">${o.product?'discount incomplete':'no product'}</span>`}<div class="grow"></div><span class="mono" style="color:var(--ink-3)">${p.id}</span></div>
+      <div class="form2" style="padding-top:0"><div class="span2" style="font-size:12.5px;color:var(--ink-2)">This channel has no content. Instead of a message, the campaign places an order for the customer: choose the product and, if there is one, the discount.</div>
+        <div class="span2" style="display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px"><div class="form2" style="padding:0;gap:8px 12px;align-content:start">
+          <div class="fld span2"><label class="req">Product ${tip('The Product Catalog offering that is ordered for every customer in the target.')}</label><select data-pi="${i}" data-ord="product" aria-label="Order product"><option value="">— choose a product</option>${ORDER_PRODUCTS().map(x=>`<option ${o.product===x?'selected':''}>${esc(x)}</option>`).join('')}</select></div>
+          <div class="fld"><label>Discount ${tip('The price reduction applied to the order. It is the benefit the customer gets, like the benefit of an offer.')}</label><select data-pi="${i}" data-ord="dtype" aria-label="Order discount type">${ORDER_DTYPES.map(([k,l])=>`<option value="${k}" ${o.dtype===k?'selected':''}>${l}</option>`).join('')}</select></div>
+          ${o.dtype!=='none'?`<div class="fld"><label class="req">${o.dtype==='pct'?'Discount (%)':'Discount (₴)'}</label><input type="number" min="1" ${o.dtype==='pct'?'max="100"':''} data-pi="${i}" data-ord="dval" value="${esc(o.dval)}" placeholder="${o.dtype==='pct'?'e.g. 20':'e.g. 50'}"></div>`:''}
+        </div><div><div style="font-size:11px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px">What happens</div><div id="pv-${i}">${ordSummaryHtml(p)}</div></div></div>
+      </div></div></div>`; }
     const others=CAMPAIGNS.filter(x=>x.id!==c.id&&(x.plans||[]).some(q=>q.ch===p.ch&&planFilled(q)));
     const slotField=(v,[k,l,kind],req)=>`<div class="fld ${kind==='text'?'span2':''}"><label class="${req?'req':''}">${l}${k==='body'&&v==='A'?' '+tip(TIPS.text):''}</label>${kind==='text'?`<textarea data-pi="${i}" data-slot="${k}" data-v="${v}" style="font-family:var(--sans);font-size:12.5px;min-height:${p.ch==='tm'?90:60}px">${esc((v==='B'?p.slotsB:p.slots)[k]||'')}</textarea>`:`<input data-pi="${i}" data-slot="${k}" data-v="${v}" value="${esc((v==='B'?p.slotsB:p.slots)[k]||'')}">`}</div>`;
     return `<div class="padx" style="padding-bottom:10px"><div class="card" style="border:1px solid var(--line);box-shadow:none">
@@ -3945,8 +3984,8 @@ function campRulesHtml(c){ c.rules=c.rules||defaultRules(c); const m=c.rulesMode
     :`<div class="empty" style="padding:18px 20px">Choose one to continue. The standard rules are what most campaigns use.</div>`}`;
 }
 function campSchedHtml(c){ const s=c.sched=c.sched||defaultSched();
-  const nm=k=>(c.channels||[]).filter(ch=>CH_KIND[ch]===k).map(chName), pushN=nm('push'), pullN=nm('pull');
-  const chNote=(pushN.length?`The same schedule applies to every push channel of the campaign (${esc(pushN.join(', '))}). `:pullN.length?'':'No channel picked yet — the schedule applies to the push channels. ')+(pullN.length?`<span id="camp-pullnote">${esc(pullN.join(', '))} ${pullN.length>1?'are':'is'} not sent: ${pullN.length>1?'they are':'it is'} shown when the customer comes, from the campaign's start date to its end date.</span> `:'');
+  const nm=k=>(c.channels||[]).filter(ch=>CH_KIND[ch]===k).map(chName), pushN=nm('push'), pullN=nm('pull'), hasOrd=(c.channels||[]).includes('order');
+  const chNote=(pushN.length?`The same schedule applies to every push channel of the campaign (${esc(pushN.join(', '))}). `:pullN.length||hasOrd?'':'No channel picked yet — the schedule applies to the push channels. ')+(hasOrd?`<span id="camp-ordnote">The order is placed on this schedule too.</span> `:'')+(pullN.length?`<span id="camp-pullnote">${esc(pullN.join(', '))} ${pullN.length>1?'are':'is'} not sent: ${pullN.length>1?'they are':'it is'} shown when the customer comes, from the campaign's start date to its end date.</span> `:'');
   return `<div class="h4" style="padding-top:12px"><span class="req">When should it go out?</span> ${tip(TIPS.trigger)} <span style="font-weight:400;color:var(--ink-2)">— required; nothing is chosen for you, so nothing goes out by accident</span></div>
     <div class="tcards" id="camp-strig" role="radiogroup" aria-label="When should it go out?">
       <button type="button" role="radio" aria-checked="${s.trigger==='Run now'}" class="tcard ${s.trigger==='Run now'?'on':''}" data-strig="Run now"><span class="ico">▶</span><span><b>Run now</b><small>Once, right after approval.</small></span>${s.trigger==='Run now'?'<span class="chk">✔</span>':''}</button>
@@ -3966,6 +4005,7 @@ function bindDelivery(card,c,step){
   const rerender=()=>renderCampDetail(card);
   if(step===3){ let lastTa=null;
     card.querySelectorAll('[data-pk]').forEach(el=>{ const h=()=>{ const i=+el.dataset.pi; const p=c.plans[i]; const k=el.dataset.pk; if(el.type==='range'){ p[k]=+el.value; el.parentElement.querySelector('output').textContent=el.value+'%'; return; } if(el.type==='checkbox'){ p[k]=el.checked; if(k==='ab'&&p.ab&&!(p.slotsB.body||'').trim()) p.slotsB=Object.assign({},p.slots); syncPlans(c); rerender(); return; } p[k]=el.value; if(k==='bodyAlt'){ const pv=card.querySelector('#pv-'+i); if(pv) pv.innerHTML=planPreviewHtml(p,CUSTOMERS[0],'A'); return; } syncPlans(c); rerender(); }; el.oninput=el.onchange=h; });
+    card.querySelectorAll('[data-ord]').forEach(el=>{ el.onchange=()=>{ const o=ordOf(c.plans[+el.dataset.pi]); o[el.dataset.ord]=el.value; if(el.dataset.ord==='dtype'&&el.value==='none') o.dval=''; rerender(); }; if(el.dataset.ord==='dval') el.oninput=()=>{ const p=c.plans[+el.dataset.pi]; ordOf(p).dval=el.value; const pv=card.querySelector('#pv-'+el.dataset.pi); if(pv) pv.innerHTML=ordSummaryHtml(p); const pill=el.closest('.card').querySelector('.card-h .pill'); if(pill){ const ok=planReady(p); pill.className='pill '+(ok?'ok':'warn'); pill.textContent=ok?'order ready':'discount incomplete'; } }; });
     card.querySelectorAll('[data-slot]').forEach(el=>{ el.onfocus=()=>{ lastTa=el; }; el.oninput=()=>{ const i=+el.dataset.pi; const p=c.plans[i]; const tgt=el.dataset.v==='B'?p.slotsB:p.slots; tgt[el.dataset.slot]=el.value; if(el.dataset.slot==='body'&&el.dataset.v==='A') p.text=el.value; const pv=card.querySelector((el.dataset.v==='B'?'#pvb-':'#pv-')+i); if(pv) pv.innerHTML=planPreviewHtml(p,CUSTOMERS[0],el.dataset.v); const pill=el.closest('.card').querySelector('.card-h .pill'); if(pill){ const ok=planReady(p); pill.className='pill '+(ok?'ok':'warn'); pill.textContent=ok?'content ready':'no content'; } const sn=card.querySelector('#srvnote-'+i); if(sn) sn.hidden=Object.values(p.slots).some(t=>String(t||'').includes('{{SURVEY_LINK}}')); }; });
     card.querySelectorAll('[data-ins]').forEach(sp=>sp.onclick=()=>{ const ta=lastTa&&lastTa.dataset.pi===sp.dataset.pi?lastTa:card.querySelector(`[data-slot="body"][data-pi="${sp.dataset.pi}"][data-v="A"]`); if(!ta) return; const v=`{{${sp.dataset.ins}}}`; const st=ta.selectionStart||ta.value.length; ta.value=ta.value.slice(0,st)+v+ta.value.slice(st); ta.dispatchEvent(new Event('input')); ta.focus(); });
     card.querySelectorAll('[data-copyfrom]').forEach(el=>el.onchange=()=>{ if(!el.value) return; const i=+el.dataset.pi; const p=c.plans[i]; const src=CAMPAIGNS.find(x=>x.id===el.value); const q=(src.plans||[]).find(q=>q.ch===p.ch); if(!q) return; Object.assign(p,JSON.parse(JSON.stringify({content:q.content,slots:q.slots,slotsB:q.slotsB,bodyAlt:q.bodyAlt,ab:q.ab,dynOn:q.dynOn,dyn:q.dyn,abSplit:q.abSplit,text:q.text}))); syncPlans(c); rerender(); toast('Content copied',`${chName(p.ch)} content of campaign ${src.id} copied — edit it for this campaign.`); });
@@ -4054,8 +4094,8 @@ function renderCampDetail(card){
       ${inp('id','Campaign ID',false,'text',true)}
       ${CAMP_CFG.multiBrand?sel('label','Campaign Brand',CAMP_LABELS,true):''}
       <div class="fld span2"><label class="req">Channels ${tip(TIPS.channels)}</label>
-        <div class="chgrp ${campHas(c,'push')?'push-on':''} ${campHas(c,'pull')?'pull-on':''}"><div class="push"><div class="gh">Push — we send to the customer ${tip('Outbound sends: SMS, MMS, e-mail, mobile / web push, telemarketing. One schedule for all of them.')}</div><div class="chsel">${PLAN_CHANNELS.filter(([k])=>CH_KIND[k]==='push').map(chBtn).join('')}</div></div><div class="pull"><div class="gh">Pull — shown when the customer comes ${tip('In-app card, web self-care banner, chatbot answer. Nothing is sent; the campaign is offered when the customer opens the channel. Priority decides which campaign wins the slot.')}</div><div class="chsel">${PLAN_CHANNELS.filter(([k])=>CH_KIND[k]==='pull').map(chBtn).join('')}</div></div></div>
-        <small style="color:var(--ink-3)">Pick from one group or both. Push channels go out on the schedule; pull channels are shown for the whole campaign period.</small></div>
+        <div class="chgrp ${campHas(c,'push')?'push-on':''} ${campHas(c,'pull')?'pull-on':''}"><div class="push"><div class="gh">Push — we send to the customer ${tip('Outbound sends: SMS, MMS, e-mail, WhatsApp, mobile / web push, telemarketing. One schedule for all of them.')}</div><div class="chsel">${PLAN_CHANNELS.filter(([k])=>CH_KIND[k]==='push').map(chBtn).join('')}</div></div><div class="pull"><div class="gh">Pull — shown when the customer comes ${tip('In-app card, web self-care banner, chatbot answer. Nothing is sent; the campaign is offered when the customer opens the channel. Priority decides which campaign wins the slot.')}</div><div class="chsel">${PLAN_CHANNELS.filter(([k])=>CH_KIND[k]==='pull').map(chBtn).join('')}</div></div><div class="actn"><div class="gh">Action — done for the customer, no message ${tip('Order: the campaign places an order for a product, with or without a discount. Nothing is written or sent; add a sending channel if the customer should be told.')}</div><div class="chsel">${PLAN_CHANNELS.filter(([k])=>CH_KIND[k]==='action').map(chBtn).join('')}</div></div></div>
+        <small style="color:var(--ink-3)">Pick from any group. Push channels go out on the schedule; pull channels are shown for the whole campaign period.</small></div>
       <div style="display:flex;flex-direction:column;gap:12px">${inp('start','Start Date',true,'datetime-local')}${inp('end','End Date',true,'datetime-local')}</div>
       <div style="display:flex;flex-direction:column;gap:12px">${sel('cg','Control Group Selection',CAMP_CGS,true)}</div>
       <div style="display:flex;flex-direction:column;gap:12px">${sel('program','Program',CAMP_PROGRAMS)}${CAMP_CFG.objective?`<div class="fld"><label>Objective ${tip(TIPS.objective)}</label><textarea data-k="objective" maxlength="225" style="font-family:var(--sans);font-size:12.5px;min-height:48px">${esc(c.objective)}</textarea><div class="cnt">${c.objective.length}/225</div></div>`:''}</div>
@@ -4088,7 +4128,7 @@ function renderCampDetail(card){
       <button class="tcard ${c.strategy==='NBO'?'on':''}" data-strat="NBO"><span class="ico">✦</span><span><b>Next Best Offer</b><small>Digital Twin picks the most suitable offer per customer.</small></span>${c.strategy==='NBO'?'<span class="chk">✔</span>':''}</button>
     </div>
     ${c.strategy==='Manual'?`<div class="toolrow" style="align-items:flex-end"><div class="fld" style="min-width:320px;flex:1"><label class="req">Offer</label><select id="of-offer">${OFFERS.filter(o=>!c.offers.includes(o.id)).map(o=>`<option value="${o.id}">${o.id} · ${esc(o.name)} — ${esc(o.catalog)}</option>`).join('')}</select></div><button class="btn primary sm" id="of-add" style="white-space:nowrap">+ Add offer</button></div>
-    <div class="padx"><table class="tbl"><thead><tr><th>Order</th><th>Offer</th><th>Catalog offering</th><th>Priority</th><th>Eligibility <span style="font-weight:400;color:var(--ink-3)">(defined on the offer / BSS)</span></th><th>Actions</th></tr></thead><tbody>${c.offers.map((id,i)=>{ const o=OFFERS.find(x=>x.id===id); if(!o) return ''; return `<tr><td class="num">${i+1}</td><td><b>${o.id}</b> · ${esc(o.name)}</td><td class="mono">${esc(o.catalog)}</td><td class="num">${o.priority}</td><td>${o.eligibility.map(e=>`<span class="chip">${e.join(' ')}</span>`).join(' ')}</td><td><button class="btn sm outline" data-rmo="${i}">Remove</button></td></tr>`; }).join('')||'<tr><td colspan="6" class="empty">No offer yet. Choose what the customer gets and add it here.</td></tr>'}</tbody></table></div>`
+    <div class="padx"><table class="tbl"><thead><tr><th>Order</th><th>Offer</th><th>Benefit ${tip('What the customer gets: the offer\'s discount, bonus or gift. It is defined on the offer, not chosen per campaign.')}</th><th>Catalog offering</th><th>Priority</th><th>Eligibility <span style="font-weight:400;color:var(--ink-3)">(defined on the offer / BSS)</span></th><th>Actions</th></tr></thead><tbody>${c.offers.map((id,i)=>{ const o=OFFERS.find(x=>x.id===id); if(!o) return ''; return `<tr><td class="num">${i+1}</td><td><b>${o.id}</b> · ${esc(o.name)}</td><td data-benefit>${esc(offerBenefit(o))}</td><td class="mono">${esc(o.catalog)}</td><td class="num">${o.priority}</td><td>${o.eligibility.map(e=>`<span class="chip">${e.join(' ')}</span>`).join(' ')}</td><td><button class="btn sm outline" data-rmo="${i}">Remove</button></td></tr>`; }).join('')||'<tr><td colspan="7" class="empty">No offer yet. Choose what the customer gets and add it here.</td></tr>'}</tbody></table></div>`
     :`<div class="form2"><div class="fld"><label>Candidate offers</label><select data-k="nboScope">${NBO_SCOPES.map(x=>`<option ${c.nboScope===x?'selected':''}>${x}</option>`).join('')}</select></div><div class="fld"><label>Minimum score</label><select data-k="nboMin">${NBO_MIN.map(x=>`<option ${c.nboMin===x?'selected':''}>${x}</option>`).join('')}</select></div><div class="fld"><label>Fallback offer</label><select data-k="nboFallback">${OFFERS.map(o=>`<option value="${o.id}" ${c.nboFallback===o.id?'selected':''}>${o.id} · ${esc(o.name)}</option>`).join('')}</select></div><div class="fld"><label>Business Assurance</label><select data-k="nboBa"><option>On — check eligibility & region before send</option><option>Off</option></select></div><div class="note span2">Digital Twin scores each customer against the candidate offers at run time; the chosen offer and its score are written to the delivery result.</div></div>`}
     <div class="h4">Promo code <span style="font-weight:400;color:var(--ink-2)">— optional; the customer quotes it to claim the offer</span></div>
     <div class="form2" style="padding-top:0"><div class="fld"><label>Code ${tip(TIPS.promo)}</label><input data-pr="code" value="${esc(c.promo.code)}" placeholder="e.g. RENEW10"></div><div class="fld"><label>Type</label><select data-pr="kind"><option ${c.promo.kind==='Single code'?'selected':''}>Single code</option><option ${c.promo.kind==='Unique per customer'?'selected':''}>Unique per customer</option></select></div><div class="fld"><label>Valid until</label><input type="date" data-pr="valid" value="${esc(c.promo.valid)}"></div><div class="note">Use {{PROMO_CODE}} in the content to print it. Redemption is validated by BSS.</div></div>`; }
@@ -4116,7 +4156,7 @@ function renderCampDetail(card){
   else { const u=campUsedBy(c.id); const rs=campReady(c); body=`<div class="b4sub${rs.missing.length?'':' ok'}" id="camp-b4sub">${rs.missing.length?`<h3>Before you can submit <span class="pill warn">${rs.missing.length} to do</span></h3>${campMissingList(rs)}`:`<h3><span class="pill ok">✓</span> Ready to submit</h3><small>Every part a marketer completes is done. Approval: ${rs.approval.toLowerCase()}.</small>`}</div>
     <div class="form2" style="padding-top:14px">
       <dl class="kv"><dt>Campaign</dt><dd><b>${c.id}</b> · ${esc(c.name)||'<i>unnamed</i>'}</dd><dt>Type</dt><dd><span class="typechip ${c.type}">${c.type}</span> ${CAMP_CFG.multiBrand?`<span class="lbl-chip">${c.label}</span>`:''}</dd><dt>Goal</dt><dd>${esc(campGoal(c)||c.category)}</dd><dt>Period</dt><dd>${c.start.replace('T',' ')} → ${c.end.replace('T',' ')}</dd><dt>Control group</dt><dd>${c.cg}</dd><dt>Pre-sent</dt><dd>${RULE_DEFAULTS.presend} <span style="color:var(--ink-3)">(Parameters)</span></dd><dt>Priority</dt><dd>${c.priority} / 20</dd></dl>
-      <dl class="kv"><dt>Target</dt><dd><b>${a.count}</b> customers · ${!campTargets(c)?'everyone — Universal campaign, no targeting':c.lists.map(l=>`${l.id} (${l.mode})`).join(', ')||'no segment'}</dd><dt>Tags</dt><dd>${(c.tags||[]).map(t=>`<span class="chip">${esc(t)}</span>`).join(' ')||'—'}</dd><dt>Offer</dt><dd>${!campOffers(c)?'—':c.strategy==='NBO'?'Next Best Offer (Digital Twin)':(c.offers.join(', ')||'no offer')}${c.promo.code?' · promo '+esc(c.promo.code):''}</dd><dt>Content</dt><dd>${c.plans.map(p=>`<div>${chName(p.ch)} · ${planFilled(p)?esc((p.slots.subject||p.slots.title||p.slots.body||'').slice(0,60))+(tplHidden(p.ch)?'':' <span style="color:var(--ink-3)">· '+esc((tplOf(p.content)||{}).name||'')+'</span>'):'<i>no content</i>'}${planModeText(p)!=='Single'?' · '+planModeText(p):''}</div>`).join('')||'—'}</dd><dt>Rules</dt><dd>${rulesText(c)}</dd><dt>Schedule</dt><dd>${esc(planSchedText(c))}${(c.sched||{}).sto?' · STO':''} · next ${planNext(c)}</dd><dt>Journeys</dt><dd>${u.join(', ')||'not referenced'}</dd></dl>
+      <dl class="kv"><dt>Target</dt><dd><b>${a.count}</b> customers · ${!campTargets(c)?'everyone — Universal campaign, no targeting':c.lists.map(l=>`${l.id} (${l.mode})`).join(', ')||'no segment'}</dd><dt>Tags</dt><dd>${(c.tags||[]).map(t=>`<span class="chip">${esc(t)}</span>`).join(' ')||'—'}</dd><dt>Offer</dt><dd>${!campOffers(c)?'—':c.strategy==='NBO'?'Next Best Offer (Digital Twin)':(c.offers.join(', ')||'no offer')}${c.promo.code?' · promo '+esc(c.promo.code):''}</dd><dt>Content</dt><dd>${c.plans.map(p=>p.ch==='order'?`<div>Order · ${ordOf(p).product?esc(ordOf(p).product)+' · '+esc(ordDiscText(ordOf(p))):'<i>no product</i>'}</div>`:`<div>${chName(p.ch)} · ${planFilled(p)?esc((p.slots.subject||p.slots.title||p.slots.body||'').slice(0,60))+(tplHidden(p.ch)?'':' <span style="color:var(--ink-3)">· '+esc((tplOf(p.content)||{}).name||'')+'</span>'):'<i>no content</i>'}${planModeText(p)!=='Single'?' · '+planModeText(p):''}</div>`).join('')||'—'}</dd><dt>Rules</dt><dd>${rulesText(c)}</dd><dt>Schedule</dt><dd>${esc(planSchedText(c))}${(c.sched||{}).sto?' · STO':''} · next ${planNext(c)}</dd><dt>Journeys</dt><dd>${u.join(', ')||'not referenced'}</dd></dl>
       <div class="note span2">Read-only overview of the whole campaign. Submitting and approving happen in the <b>Approval</b> step. No messages are sent from this environment.</div>
       <div class="span2"><button class="btn outline sm" id="camp-pdf" title="Opens the print dialog with this summary — choose Save as PDF">Export PDF</button></div></div>`; }
   const rd=campReady(c);
@@ -4174,7 +4214,7 @@ let ctCh='email', ctSel='TPL-EML-1', ctMode='list', ctDraft=null, ctDevice='desk
 const ctSw={gmail:false,utm:true,opens:true,clicks:true};
 let ctSavedAt='', ctQ='';
 function ctOpen(id){ ctMode='editor'; ctSel=id; ctSavedAt=''; const it=id?tplOf(id):null; ctDraft=it?JSON.parse(JSON.stringify(it)):ctBlank(); renderContent(); }
-function ctBlank(){ const pre={sms:'SMS',email:'EML',push:'PSH',webpush:'WPN',inapp:'INA',chatbot:'BOT',wsc:'WSC',banner:'BAN',tm:'TM',survey:'SRV',isms:'ISMS',mms:'MMS'}[ctCh]; const n=tplFor(ctCh).length+1; return {id:`TPL-${pre}-${n}`,ch:ctCh,name:'',desc:'',layout:ctCh==='email'?'hero':'',status:'Draft',updated:TODAY,by:DEMO_USERS.me,fixed:[],dflt:false,hidden:false}; }
+function ctBlank(){ const pre={sms:'SMS',email:'EML',push:'PSH',webpush:'WPN',inapp:'INA',chatbot:'BOT',wsc:'WSC',banner:'BAN',tm:'TM',survey:'SRV',isms:'ISMS',mms:'MMS',whatsapp:'WA'}[ctCh]; const n=tplFor(ctCh).length+1; return {id:`TPL-${pre}-${n}`,ch:ctCh,name:'',desc:'',layout:ctCh==='email'?'hero':'',status:'Draft',updated:TODAY,by:DEMO_USERS.me,fixed:[],dflt:false,hidden:false}; }
 function smsSegs(t){ const uni=/[^\x00-\x7F]/.test(t); const per=uni?70:160; return {len:t.length,segs:Math.max(1,Math.ceil(t.length/per)),enc:uni?'UCS-2 (70/segment)':'GSM-7 (160/segment)'}; }
 function tplUsedBy(id){ return CAMPAIGNS.filter(c=>(c.plans||[]).some(p=>p.content===id||p.contentB===id)).map(c=>c.id).concat(JOURNEYS.filter(j=>j.nodes.some(n=>n.type==='delivery'&&String(n.cfg.content||'').startsWith(id))).map(j=>j.id)); }
 function renderContent(){
@@ -4206,6 +4246,7 @@ function ctPreviewHtml(d,cust){
   if(d.ch==='mms') return `<div class="phone"><div class="time">Today 10:00</div><div class="bubble"><div class="from">${esc(d.sender||'DEMO-TELCO')}</div><div style="height:110px;border-radius:8px;background:linear-gradient(135deg,var(--green),var(--orange));display:grid;place-items:center;color:#fff;font-size:11px;margin-bottom:6px">${esc(d.media||'image.jpg')}</div>${R(txt)||'<i>Caption…</i>'}</div></div>`;
   if(['sms','isms'].includes(d.ch)) return `<div class="phone"><div class="time">Today 10:00</div><div class="bubble"><div class="from">${esc(d.sender||'DEMO-TELCO')}</div>${R(txt)||'<i>Message text…</i>'}</div>${d.ch==='isms'?`<div style="margin-top:10px;display:flex;justify-content:flex-end"><div class="bubble" style="background:var(--orange-soft);border-color:var(--orange);border-top-left-radius:14px;border-top-right-radius:4px">YES</div></div><div class="bubble" style="margin-top:8px"><div class="from">${esc(d.sender||'DEMO-TELCO')}</div>Thanks ${R('{{FIRST_NAME}}')}, your offer is being activated.</div>`:''}</div>`;
   if(['push','webpush','inapp'].includes(d.ch)) return `<div class="phone"><div class="time">${d.ch==='webpush'?'Browser notification':'Lock screen · now'}</div><div class="pushcard"><div class="app"><i></i>Demo Telco app · now</div><b>${R(d.title)||'<i>Title</i>'}</b>${R(txt)||'<i>Body…</i>'}</div>${d.ch==='inapp'?'<div style="margin-top:14px;font-size:11px;color:var(--ink-3);text-align:center">Shown as a card on the app home screen</div>':''}</div>`;
+  if(d.ch==='whatsapp') return `<div class="phone"><div class="time">WhatsApp · now</div><div class="bubble"><div class="from">Demo Telco ✓ <span style="font-weight:400">business account</span></div>${R(txt)||'<i>Message text…</i>'}${d.cta?`<div style="margin-top:8px;padding-top:7px;border-top:1px solid var(--line-2);text-align:center;color:var(--cta);font-weight:500">${esc(d.cta)}</div>`:''}</div></div>`;
   if(d.ch==='chatbot') return `<div class="phone"><div class="time">Chat · now</div><div class="bubble"><div class="from">Demo Telco bot</div>${R(txt).replace(/\[(.+?)\]/g,'<span class="chip" style="display:inline-block;margin:4px 4px 0 0;border-color:var(--orange);color:var(--orange-ink)">$1</span>')}${d.replies?`<div style="margin-top:6px">${String(d.replies).split(/[·,]/).map(x=>x.trim()).filter(Boolean).map(x=>`<span class="chip" style="display:inline-block;margin:4px 4px 0 0;border-color:var(--orange);color:var(--orange-ink)">${esc(x)}</span>`).join('')}</div>`:''}</div></div>`;
   if(['wsc','banner'].includes(d.ch)) return `<div class="mail" style="max-width:${d.ch==='banner'?'600px':'420px'}"><div class="hero" style="padding:20px"><h1 style="font-size:18px">${R(d.title)||'<i>Banner title</i>'}</h1><p>${R(txt)}</p><span class="cta" style="background:#fff;color:var(--orange-ink)">${d.ch==='banner'?'Learn more':'Renew'}</span></div></div>`;
   if(d.ch==='tm') return `<div class="mail" style="max-width:520px"><div class="hd"><i></i>Agent script · ${d.id}</div><div class="bd" style="white-space:pre-wrap">${R(txt)||'<i>Script…</i>'}</div><div class="ft">Outcomes: accepted · declined · call back · not reached</div></div>`;
@@ -4410,7 +4451,7 @@ function renderSegList(){
   document.querySelectorAll('#seg-table [data-del]').forEach(b=>b.onclick=()=>{ const i=MLS.findIndex(x=>x.id===b.dataset.del); if(i<0) return; const m=MLS[i]; if(used(m.id).length){ toast('Cannot delete',`${m.id} is the target audience of ${used(m.id).join(', ')}.`,'bad'); return; } MLS.splice(i,1); MLISTS=MLISTS_get(); if(segEdit===m.id) segLoad(null); toast('Deleted',`${m.id} · ${m.name} removed.`,'warn'); renderSegList(); });
 }
 const SEG_GROUPS=[{n:'Package renewal',d:'Expiry and renewal audiences',o:'Marketing ops'},{n:'Retention',d:'Churn-risk and save lists',o:'CVM'},{n:'Onboarding',d:'New subscriber lifecycle',o:'Marketing ops'},{n:'Upsell',d:'Cross-sell / upsell candidates',o:'CVM'},{n:'Exclusions',d:'Regulatory and do-not-contact lists',o:'Admin'},{n:'Ad-hoc',d:'One-off lists',o:'—'}];
-const CH_DEFAULTS={sms:['DEMO-TELCO','SMSC-1 (SMPP)','200,000','MSISDN'],isms:['DEMO-TELCO','SMSC-1 (SMPP, MO enabled)','50,000','MSISDN'],mms:['DEMO-TELCO','MMSC (MM7)','20,000','MSISDN'],email:['offers@example.com','SES relay','500,000','EMAIL'],push:['Demo Telco app','FCM / APNs','1,000,000','DEVICE_TOKEN'],webpush:['www.example.com','Web push service','300,000','BROWSER_ID'],tm:['Contact centre','Dialer export (CSV)','5,000','MSISDN'],inapp:['—','Decision API (pull)','—','CUSTOMER_ID'],wsc:['—','Decision API (pull)','—','CUSTOMER_ID'],chatbot:['—','Decision API (pull)','—','CUSTOMER_ID']};
+const CH_DEFAULTS={sms:['DEMO-TELCO','SMSC-1 (SMPP)','200,000','MSISDN'],isms:['DEMO-TELCO','SMSC-1 (SMPP, MO enabled)','50,000','MSISDN'],mms:['DEMO-TELCO','MMSC (MM7)','20,000','MSISDN'],email:['offers@example.com','SES relay','500,000','EMAIL'],whatsapp:['Demo Telco (business account)','WhatsApp Business API','100,000','MSISDN'],order:['—','BSS order management (TMF622)','50,000','CUSTOMER_ID'],push:['Demo Telco app','FCM / APNs','1,000,000','DEVICE_TOKEN'],webpush:['www.example.com','Web push service','300,000','BROWSER_ID'],tm:['Contact centre','Dialer export (CSV)','5,000','MSISDN'],inapp:['—','Decision API (pull)','—','CUSTOMER_ID'],wsc:['—','Decision API (pull)','—','CUSTOMER_ID'],chatbot:['—','Decision API (pull)','—','CUSTOMER_ID']};
 function renderParamsExtra(){
   const cfg=document.getElementById('par-cfg'); if(cfg){ cfg.innerHTML=[['objective','Objective','one or two sentences on what the campaign should achieve; shown to the approver'],['desc','Description','long free text at the bottom of the Info step — off by default to keep the form simple'],['multiBrand','Multi-brand — show "Campaign Brand"','single-brand customers never see the field; the brand is fixed to '+CAMP_LABELS[0]]].map(([k,l,d])=>`<label class="ck" style="display:flex;gap:8px;padding:4px 0;align-items:flex-start"><input type="checkbox" data-cfg="${k}" ${CAMP_CFG[k]?'checked':''} style="margin-top:2px"> <span><b>${l}</b> <span style="color:var(--ink-3)">— ${d}</span></span></label>`).join('')+`<div class="note" style="margin-top:8px">Per customer / version. Campaign Status and Budget fields are gone for good (unused for years). Hidden fields keep their default value.</div>`; cfg.querySelectorAll('[data-cfg]').forEach(el=>el.onchange=()=>{ CAMP_CFG[el.dataset.cfg]=el.checked; toast('Campaign form updated',`${el.checked?'Showing':'Hiding'} ${el.dataset.cfg==='multiBrand'?'Campaign Brand':el.dataset.cfg==='desc'?'Description':'Objective'} in the Info step.`); }); }
   const pr=document.getElementById('par-rules'); if(pr){ pr.innerHTML=`<div class="form2" style="padding:0;gap:10px 16px;grid-template-columns:1fr 1fr 1fr"><div class="fld"><label>Campaign pre-sent period ${tip('Days between two sends of the same campaign to one customer. Was a per-campaign field; now one default for all campaigns.')}</label><select id="par-presend">${CAMP_PRESEND.map(x=>`<option ${RULE_DEFAULTS.presend===x?'selected':''}>${x}</option>`).join('')}</select></div><div class="fld"><label>Campaign Type overlap ${tip('Max. sends per customer per day, per campaign type.')}</label><input value="${RULE_DEFAULTS.overlap}" readonly></div><div class="fld"><label>Channel cooldown ${tip('Days between two sends on the same channel, any campaign.')}</label><div class="chips" style="padding-top:6px">${PLAN_CHANNELS.filter(([k])=>CH_KIND[k]==='push').map(([k,n])=>`<span class="chip">${n} · ${RULE_DEFAULTS.cooldown[k]}</span>`).join('')}</div></div></div>`; pr.querySelector('#par-presend').onchange=e=>{ RULE_DEFAULTS.presend=e.target.value; toast('Pre-sent period updated',`${e.target.value} between two sends of the same campaign — applies to every campaign.`); }; }

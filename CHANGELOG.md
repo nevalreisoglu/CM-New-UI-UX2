@@ -2,6 +2,13 @@
 
 Version numbers follow the published artifact versions.
 
+## v69 — 11 Dec 2026
+**Second group of gaps against the current ECM: WhatsApp, Order, Benefit** (decisions C30–C32).
+- **WhatsApp** is a campaign channel (push): own template, content card with a button slot, preview, Parameters row, and it shows on *Messages* in Send test.
+- **Order** is a campaign channel of a new kind, *action*: no content — the card asks for a product and a discount, and the order is placed on the schedule. Info shows it in its own group.
+- The Offer step shows each offer's **Benefit** (its discount, bonus or gift); no separate benefit picker.
+- Tests: three new specs in `campaign.spec.js`.
+
 ## v68 — 11 Dec 2026
 **First group of gaps against the current ECM** (decisions C26–C29).
 - **Universal** campaigns have no Targeting step: open to every customer, minus global exclusions (seven steps, five readiness items).

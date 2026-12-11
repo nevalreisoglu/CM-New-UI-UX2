@@ -260,7 +260,7 @@ Source: owner review on 11 Dec 2026, with the current ECM's Campaign Type list (
 
 ## Gaps against the current ECM, first group (11 Dec 2026, v68)
 
-Source: the owner's gap list of 11 Dec 2026 (what the current ECM has and the redesign lacked), and the review of it in the same session. Still open from that list: WhatsApp as a campaign channel, the Order channel, Benefit selection in the Offer step. *Copy Target From a Campaign* stays removed (Toplantı 2).
+Source: the owner's gap list of 11 Dec 2026 (what the current ECM has and the redesign lacked), and the review of it in the same session. WhatsApp, the Order channel and Benefit followed in v69 (C30–C32). *Copy Target From a Campaign* stays removed (Toplantı 2).
 
 | # | Decision | Why | Status |
 |---|---|---|---|
@@ -269,3 +269,12 @@ Source: the owner's gap list of 11 Dec 2026 (what the current ECM has and the re
 | C28 | **Campaigns carry up to ten free tags** (`c.tags`, Info step), shown in Summary and filterable from the list's Advanced filters. | The current ECM has them and operators use them to find campaigns across programs. | Settled |
 | C29 | **Export PDF is the browser's print dialog on the Summary step**, with a print stylesheet that leaves only the summary on the page. No PDF library. | `CLAUDE.md`: one file, no dependencies. Summary already is the one-page read. | Settled |
 
+## Gaps against the current ECM, second group (11 Dec 2026, v69)
+
+Source: the same gap list, and the owner's answers of 11 Dec 2026 — "the benefit is the same thing as the offer's discount; the Order channel has no content, it has a product and a discount".
+
+| # | Decision | Why | Status |
+|---|---|---|---|
+| C30 | **WhatsApp is a push channel of a campaign.** It has its own template (an approved business template: message and one optional button), sender row in Parameters (business account, WhatsApp Business API), a one-day cooldown, a preview, and it lands on *Messages* in Send test. The journey Delivery step already had it. | The current ECM sends on WhatsApp and the campaign channel list lacked it. | Settled |
+| C31 | **Order is a campaign channel of a third kind, *action*: no content.** Its card in *Channel & content* asks for a **product** (a Product Catalog offering, required) and a **discount** (none, percent or fixed amount; a value is required once a kind is chosen) and shows what will happen instead of a message preview. No template, variants, survey or Send test; the order is placed on the campaign's schedule. Info shows it in its own group, *Action — done for the customer, no message*; `CH_KIND.order='action'`. Readiness counts the product and the discount value in place of content slots. | Owner, 11 Dec. An order is not a message, so forcing it into the slot model would ask for text nobody sends; and it is neither sent to the customer nor shown when they come, so it is neither push nor pull. | Settled |
+| C32 | **The benefit is the offer's discount, shown, not chosen.** The Offer step's table has a **Benefit** column (`offerBenefit`); there is no benefit catalogue and no benefit picker. | Owner, 11 Dec: benefit and offer discount are the same thing — a second picker would ask the same question twice (the reasoning of C13). | Settled |

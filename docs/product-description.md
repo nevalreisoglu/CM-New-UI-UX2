@@ -142,7 +142,7 @@ Step by step:
 
 1. **Info** — name, period, control group,
    program, and **channels**. Channels are grouped into **push** (SMS, MMS,
-   e-mail, mobile/web push, telemarketing — we send) and **pull** (in-app card,
+   e-mail, WhatsApp, mobile/web push, telemarketing — we send) and **pull** (in-app card,
    self-care banner, chatbot — shown when the customer comes). A campaign can use
    both kinds: the schedule applies to its push channels, and its pull channels
    are shown for the whole campaign period. Priority applies to pull and telemarketing only,
@@ -155,11 +155,16 @@ Step by step:
    and excluded; the global exclusion lists are a separate quiet line, since
    the marketer did not add them. Exclusions are channel-scoped.
 3. **Offer / NBO** — name offers, or hand the choice to Next Best Offer.
-   Optional promo code. Skipped for Information campaigns.
+   Each offer shows its **benefit** — the discount, bonus or gift defined on
+   the offer; there is no separate benefit catalogue. Optional promo code.
+   Skipped for Information campaigns.
 4. **Channel & content** — one content block per channel, written into the
    slots of a chosen template, with a live render (phone frame for SMS/push,
    mail frame for e-mail). A/B and dynamic content are two independent
-   switches. Content can be copied from another campaign.
+   switches. Content can be copied from another campaign. The **Order**
+   channel is the exception: it is an *action*, not a message — its card asks
+   for a product and a discount instead of content, and the order is placed on
+   the campaign's schedule.
 5. **Communication rules** — an explicit choice: apply the standard rules from
    Parameters (shown read-only) or customise them for this campaign.
 6. **Schedule** — an explicit choice: Run now or Schedule, with its date and
