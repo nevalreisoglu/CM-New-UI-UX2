@@ -42,11 +42,12 @@ const SHOTS = [
   ['operation-analysis', 'marketer', async (app) => app.locator('.nav button[data-view="opsan"]').click()],
   ['survey-results', 'marketer', async (app) => {
     await app.locator('.nav button[data-view="surveys"]').click();
-    await app.locator('[data-srvres="SRV-01"]').click();
+    await app.evaluate(() => SRVX.open('SRV-01'));
+    await app.locator('#srv-card [data-act="tab"][data-v="results"]').click();
   }],
   ['survey-editor', 'marketer', async (app) => {
     await app.locator('.nav button[data-view="surveys"]').click();
-    await app.locator('[data-srvopen="SRV-01"]').click();
+    await app.evaluate(() => SRVX.open('SRV-01'));
   }],
   ['parameters', 'admin', async (app) => app.locator('.nav button[data-view="parameters"]').click()],
   ['dashboard-cmo', 'cmo', async (app) => app.locator('.nav button[data-view="dashboard"]').click()],

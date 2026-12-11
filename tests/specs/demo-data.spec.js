@@ -9,7 +9,7 @@ const { test, expect } = require('./fixtures');
  * ids, +90 5XX numbers and @example.com addresses.
  */
 const SOURCE = fs.readFileSync(path.resolve(__dirname, '..', '..', 'index.html'), 'utf8');
-const REMOVED = ['Fahri Kerçek', 'Emrah Tekkanat', 'Neval Reisoğlu', 'Burcu Şahin', 'Berk Demir', 'Buket Vatansever', 'Ali Yasin Çiçek'];
+const REMOVED = ['Fahri Kerçek', 'Emrah Tekkanat', 'Neval Reisoğlu', 'Burcu Şahin', 'Berk Demir', 'Buket Vatansever', 'Ali Yasin Çiçek', 'Eray B.'];
 
 test.describe('demo data', () => {
   test('no real person is named anywhere in the file', () => {
@@ -18,6 +18,8 @@ test.describe('demo data', () => {
 
   test('no real operator is named anywhere in the file', () => {
     expect(SOURCE).not.toMatch(/kyivstar/i);
+    // the survey module's source prototype carried an operator brand and an ISP domain
+    expect(SOURCE).not.toMatch(/fizz|videotron/i);
   });
 
   test('every e-mail address in the file is on example.com', () => {

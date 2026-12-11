@@ -510,33 +510,35 @@ Parameters.
 
 ## Surveys
 
-**Surveys** in the menu (Audience & content). Short feedback surveys — NPS,
-CSAT and a few questions — that go out as content inside a campaign or journey
+**Surveys** in the menu (Audience & content). Feedback surveys — NPS, ratings,
+choice and text questions — that go out as content inside a campaign or journey
 message. There is no survey campaign: you attach a survey to a channel.
+
+The page has two tabs: **Surveys** (cards or a list, with search and filters)
+and **Templates** (ready-made surveys by use case, plus the ones you save).
 
 ### Create a survey
 
-1. **+ New survey**.
-2. On the left, give it a **Name** (required), a description, a **Status**
-   (*Draft* sends nothing; *Active* goes out with the message it is attached to;
-   *Closed* stops recording answers), the dates it is valid, and the
-   **thank-you message**.
-3. **Languages** — English is always on. Add a second language and every
-   question gets a translation field.
-4. **Scoring** — on by default. NPS, CSAT and rating answers count as their
-   value; for choice questions you give each option a score.
-5. In the middle, **+ Add question** and pick a type: **NPS (0–10)**, **CSAT
-   (1–5)**, **Rating**, **Single choice**, **Multiple choice** or **Free text**.
-   Write the question, tick **Required** if it is, and add options where the
-   type needs them.
-6. Optionally, one **branching rule** per question: *If the answer is …, skip to
-   question N* (or *the end*). Free-text questions cannot branch.
-7. Reorder with **↑ ↓**, remove with **×**. Ten questions is the limit — split a
-   longer survey into two.
-8. On the right, the **Preview** shows the survey as the customer sees it:
-   **Mobile** in the phone frame or **Web Self Care** as a card, in each
-   language. Branching rules show as a small note under their question.
-9. **Save**, or **Save & close** to go back to the list.
+1. **New survey**.
+2. Pick **Start from scratch** or the template closest to what you want to
+   ask; the use-case chips narrow the templates. Give it a **name** and create.
+3. The editor opens on **Content**. On the left are the **pages** of the survey
+   and the **Thank-you page**; **Add page** adds one. Under them, **Add
+   blocks**: page content (image, heading, text, button, divider, spacer) and
+   questions — **Single choice**, **Multiple choice**, **Dropdown**, **Short
+   answer**, **Long answer**, **Rating**, **NPS** and **Matrix**.
+4. Click a block on the page to edit it on the right: its text, its options,
+   whether an answer is required, its look, and its **Display logic** — show it
+   always, or only when an earlier answer matches.
+5. **Style** sets the survey's colours, fonts, progress bar and numbering;
+   **Settings** holds the name, who can answer (a personal link per contact, or
+   anyone with the link), one response per contact, and link tracking.
+6. **Preview** shows the survey as a respondent sees it, page by page, and lets
+   you answer it. **Copy link** copies the survey address.
+7. **Save**. **Save as template** keeps the survey as a template of your own.
+
+A survey used by an active campaign says so at the top: saved changes reach
+respondents right away.
 
 ### Attach it to a campaign or a journey
 
@@ -553,8 +555,12 @@ message. There is no survey campaign: you attach a survey to a channel.
 
 ### Read the results
 
-**Results** on a survey row (or in the editor) opens **Operation analysis ›
-Surveys** on that survey. See *Operation analysis* below.
+The survey's own **Results** tab shows the responses, the completion and one
+chart per question; **Export** downloads the responses as CSV (delimiter,
+column headers, answers as labels or values, with or without unfinished
+responses). **Operation analysis › Surveys** shows the same survey next to the
+deliveries that carried it — see *Operation analysis* below. The two views
+count their own sample responses, so their totals differ.
 
 ---
 

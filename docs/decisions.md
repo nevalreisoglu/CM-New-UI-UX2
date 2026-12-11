@@ -286,3 +286,12 @@ Source: owner request on 11 Dec 2026, reviewing the Info step — "move telemark
 | # | Decision | Why | Status |
 |---|---|---|---|
 | C33 | **Telemarketing is a pull channel** (`CH_KIND.tm='pull'`). It sits in the Pull group in Info, the schedule does not apply to it (it is offered for the whole campaign period, like the other pull channels), and Priority applies to it as a pull channel. Its content stays the agent script; no survey can be attached. | Owner decision. The campaign reaches the customer through the agent's script when the contact happens, and it already competed for a slot by priority, like the pull channels. | Settled |
+
+## Survey module replaced (11 Dec 2026, v71)
+
+Source: owner request on 11 Dec 2026, with the survey module's own HTML prototype (`ECM_Survey.html`) — "update the survey module with this HTML".
+
+| # | Decision | Why | Status |
+|---|---|---|---|
+| SV7 | **The Surveys page is the survey module's own prototype, embedded whole.** List (cards / table) and Templates; create from scratch or from a template by use case; an editor with pages, a thank-you page, content and question blocks (single, multiple, dropdown, short and long answer, rating, NPS, matrix), display logic per block, Style, Settings, respondent Preview, Results and CSV Export. It lives in a shadow root on `#srv-card` (`window.SRVX`), so its styles and the app's do not touch each other; primary buttons and the accent follow V3/V4. What was changed for this file's rules: no browser storage (state is in memory), no web-font download, and the sample data names no real person, operator or domain (X5). **The rest of the product still reads `SURVEYS`**: the module rebuilds it on every save (`sync`), so Attach survey, `{{SURVEY_LINK}}`, the in-card render and Operation analysis › Surveys keep working, with matrix and content blocks left out of the simple render. Supersedes SV3 (six types, ten questions, one branching rule) and amends SV5: results are in the module's Results tab **and** in Operation analysis; the two generate their own sample responses, so their totals differ. SV1, SV2 and SV6 stand. | The module was designed separately and in more depth than the narrow builder; rebuilding it by hand inside the app would drift from the source. Embedding keeps one design, and the bridge keeps the campaign and journey flows untouched. | Settled — the two results views are to be reconciled |
+

@@ -34,6 +34,8 @@ const probe = () => {
      over whatever opaque background sits under them */
   const layers = [];
   const composite = (base) => layers.reduceRight((acc, [c, a]) => c.map((v, i) => Math.round(a * v + (1 - a) * acc[i])), base);
+  /* the Survey module lives in a shadow root: walk into it, and out of it to its host */
+  const up = (n) => n.parentElement || (n.getRootNode && n.getRootNode().host) || null;
   const bgOf = (el) => {
     const box = el.getBoundingClientRect();
     let n = el; layers.length = 0;
@@ -49,13 +51,16 @@ const probe = () => {
       if (c.length >= 3 && (c[3] === undefined || c[3] > 0.92)) {
         if (n === el || overlaps(box, n.getBoundingClientRect())) return composite(c.slice(0, 3));
       }
-      n = n.parentElement;
+      n = up(n);
     }
     return composite([255, 255, 255]);
   };
   const out = [];
-  document.querySelectorAll('body *').forEach((el) => {
+  const all = []; const walk = (r) => r.querySelectorAll('*').forEach((el) => { all.push(el); if (el.shadowRoot) walk(el.shadowRoot); }); walk(document.body);
+  all.forEach((el) => {
+    if (el.tagName === 'STYLE' || el.tagName === 'TEMPLATE') return;
     if (el.closest('[hidden]') || !el.offsetParent) return;
+    { const h = el.getRootNode().host; if (h && (!h.offsetParent || h.closest('[hidden]'))) return; }
     const txt = [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent.trim()).join(' ').trim();
     if (!txt || txt.length < 2) return;
     const cs = getComputedStyle(el);
@@ -65,7 +70,7 @@ const probe = () => {
     if (box.width < 1 || box.height < 1) return;
     /* text scrolled out of a scrolling container (the menu once it is taller
        than the window) is not on screen, so it has no background to measure */
-    for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) {
+    for (let a = up(el); a && a !== document.body; a = up(a)) {
       const o = getComputedStyle(a).overflowY;
       if ((o === 'auto' || o === 'scroll' || o === 'hidden') && !overlaps(box, a.getBoundingClientRect())) return;
     }
@@ -138,8 +143,15 @@ const probe = () => {
     ['ops-empty', async () => { await page.keyboard.press('Escape'); await page.evaluate(() => { opsScope.camp = '436'; renderOpsan(); }); }],
     ['ops-surveys', async () => { await page.keyboard.press('Escape'); await page.click('#ops-reset'); await page.click('[data-opt="srv"]'); }],
     ['ops-survey-response', async () => { await page.click('#ops-grid tbody tr[data-oid]'); await page.waitForTimeout(250); }],
-    ['survey-editor', async () => { await page.keyboard.press('Escape'); await page.click('.nav button[data-view="surveys"]'); await page.click('[data-srvopen="SRV-01"]'); }],
-    ['survey-editor-web', async () => { await page.click('[data-dev="web"]'); await page.click('[data-plang="uk"]'); }],
+    ['survey-editor', async () => { await page.keyboard.press('Escape'); await page.click('.nav button[data-view="surveys"]'); await page.evaluate(() => SRVX.open('SRV-01')); }],
+    ['survey-results', async () => { await page.click('#srv-card [data-act="tab"][data-v="results"]'); }],
+    ['survey-style', async () => { await page.click('#srv-card [data-act="tab"][data-v="style"]'); }],
+    ['survey-settings', async () => { await page.click('#srv-card [data-act="tab"][data-v="settings"]'); }],
+    ['survey-export', async () => { await page.click('#srv-card [data-act="tab"][data-v="export"]'); }],
+    ['survey-templates', async () => { await page.click('#srv-card [data-act="back"]'); await page.click('#srv-card [data-act="list"][data-v="templates"]'); }],
+    ['survey-create', async () => { await page.click('#srv-card [data-act="list"][data-v="surveys"]'); await page.click('#srv-card [data-act="newsv"]'); await page.click('#srv-card [data-act="crsel"][data-v="sys:care:EN"]'); }],
+    ['survey-preview', async () => { await page.click('#srv-card [data-act="crcancel"]'); await page.click('#srv-card [data-act="svprev"]'); }],
+    ['survey-preview-closed', async () => { await page.click('#srv-card #sx-modal [data-act="close"]'); }],
     ['survey-attach-pull', async () => { await page.click('.nav button[data-view="campaigns"]'); await page.click('#camp-new'); await page.fill('#cc-name', 'Audit'); await page.click('#cc-start'); await page.evaluate(() => { campDraft.channels = ['wsc']; syncPlans(campDraft); campDraft.plans[0].survey = 'SRV-02'; campStep = 3; renderCampaigns(); }); }],
     ['dashboard-executive', async () => { await page.selectOption('#role-sel', 'cmo'); await page.click('.nav button[data-view="dashboard"]'); }],
     ['dashboard-marketer', async () => { await page.selectOption('#role-sel', 'marketer'); await page.click('.nav button[data-view="dashboard"]'); await page.click('#db-card .db-hd .tile[data-dbc]'); }],

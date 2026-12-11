@@ -488,8 +488,7 @@ are slices of that history.
 
 ## 8e. Surveys (Audience & content)
 
-**The principle: a narrow, native feedback capability, not a survey research
-platform.** Surveys ran through LimeSurvey; answers stayed in another tool.
+**The principle: a native feedback capability inside ECM.** Surveys ran through LimeSurvey; answers stayed in another tool.
 Natively, responses land in the Event DataMart and become segmentable — the
 detractors of last month are an audience like any other.
 
@@ -498,22 +497,21 @@ detractors of last month are an audience like any other.
   telemarketing) has **Attach survey**; the journey Delivery step has the same
   control. SMS, e-mail and push get a personal `{{SURVEY_LINK}}` placeholder;
   In-App, Web Self Care and Chatbot render the questions inside the card.
-- **The list** shows status (Draft / Active / Closed), question count,
-  channels, responses, last response and the campaigns that use each survey.
-- **The editor** is a workbench like Segments: definition on the left (name,
-  description, status, validity, thank-you message, languages, scoring),
-  questions in the middle, the survey as the customer sees it on the right — in
-  the phone frame, or as a Web Self Care card, in each language.
-- **Six question types**: NPS (0–10), CSAT (1–5), Rating (stars), Single choice,
-  Multiple choice, Free text. Each has its text, a required switch, options
-  where the type needs them (with a score when scoring is on), and **one
-  branching rule**: *if the answer is X, skip to question N or to the end*.
-  Reorder with ↑ ↓, remove with ×. **At most ten questions** — the screen says
-  why: completion drops with every question and most customers answer on a
-  phone.
-- **Deliberately out of scope**: pages or sections, drag-and-drop, a logic
-  canvas, quotas, panels.
-- **Results** are the Surveys tab of Operation analysis: a survey picker;
+- **The list** is cards or a table, with search and filters, and a
+  **Templates** tab: ready-made surveys by use case and the ones a marketer
+  saves.
+- **A new survey** starts from scratch or from a template, then opens in the
+  editor with five tabs: **Content** (pages, a thank-you page, and blocks —
+  image, heading, text, button, divider, spacer, single choice, multiple
+  choice, dropdown, short and long answer, rating, NPS, matrix — each with its
+  own settings and display logic), **Style** (colours, fonts, progress,
+  numbering), **Settings** (who can answer, one response per contact, link
+  tracking), **Results** and **Export** (CSV). **Preview** runs the survey as
+  a respondent.
+- The module is the survey team's own design, embedded as it is (decision
+  SV7); it replaces the earlier narrow six-type, ten-question builder.
+- **Results** are in the survey's own Results tab and in the Surveys tab of
+  Operation analysis, which has a survey picker;
   responses, response rate (of the deliveries that carried the survey), average
   score, completion rate and NPS; an NPS panel with promoters, passives and
   detractors as a stacked bar and the trend over the period; one chart per
