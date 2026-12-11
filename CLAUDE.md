@@ -7,6 +7,7 @@ Related reading, load when relevant:
 - @docs/decisions.md — every product decision, with the reason behind it
 - @docs/product-description.md — what the prototype is, module by module
 - @docs/user-manual.md — the click-through walkthrough
+- docs/developer-handoff.md — the flows and rules explained for the development team (Turkish)
 - @docs/meetings/ — the source meeting notes (Turkish)
 - @CHANGELOG.md — version history
 

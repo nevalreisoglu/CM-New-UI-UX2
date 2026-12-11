@@ -2,6 +2,9 @@
 
 Version numbers follow the published artifact versions.
 
+## Docs — 11 Dec 2026
+**Developer hand-off document** (`docs/developer-handoff.md`, Turkish). Roles, the object model, the campaign, journey and segment flows with their rules and status diagrams, what is stand-in in the prototype, open points, and a code map. No change to `index.html`.
+
 ## v76 — 11 Dec 2026
 **Segment groups in Segments; a richer query builder** (decisions S5, S6).
 - **Segments › Groups**: a second tab on the Segments list with every group, **+ New group** (name and description), Edit and Delete (when empty). **+ New** beside the *Segment Group* field creates one from the editor. Parameters shows the same list.
