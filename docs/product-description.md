@@ -214,7 +214,9 @@ The segment editor is two columns:
 
 - **Left — definition.** Name, description, group, source (datamart query,
   uploaded file, or SQL), and the query builder: column · operator · value,
-  combined with AND or OR.
+  in groups that each have AND / OR and NOT and can be nested, with drag to
+  reorder and duplicate per filter. Segment groups are created here too — a
+  **Groups** tab on the list and **+ New** beside the field.
 - **Right — audience.** Live insight that updates as filters change: headline
   counts, distribution charts, reachability by channel. Result rows are pulled
   on demand with **Search**, not on every keystroke.

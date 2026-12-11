@@ -2,6 +2,12 @@
 
 Version numbers follow the published artifact versions.
 
+## v76 — 11 Dec 2026
+**Segment groups in Segments; a richer query builder** (decisions S5, S6).
+- **Segments › Groups**: a second tab on the Segments list with every group, **+ New group** (name and description), Edit and Delete (when empty). **+ New** beside the *Segment Group* field creates one from the editor. Parameters shows the same list.
+- **Query builder**: NOT and AND / OR on every group, nested groups (**+ Add group**), a drag handle to reorder (arrow keys too) and **Duplicate** per filter. The query text and the live count follow.
+- Tests: two new specs in `segments.spec.js`.
+
 ## v75 — 11 Dec 2026
 **Quantity on generic promo codes** (decision C37). With a Generic code the Offer step has an optional **Quantity** — how many times this campaign may use the code. The usage-limit line shows the uses left; a quantity above them is flagged and listed in *Before you can submit*. Summary shows the quantity.
 

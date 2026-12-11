@@ -270,6 +270,28 @@ pre.code{margin:0;background:var(--brand-navy);color:#E6E6F0;border-radius:6px;p
 .toast div b{display:block;font-size:13px;margin-bottom:2px}
 @keyframes tin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 /* modal */
+/* query builder (S5): groups with NOT / AND / OR, nested */
+.qb-grp{border:1px solid var(--line);border-radius:8px;background:#fff;border-left:3px solid var(--sec)}
+.qb-grp .qb-grp{background:rgba(93,93,141,.05);border-left-color:#5D5D8D}
+.qb-grp .qb-grp .qb-grp{background:#fff}
+.qb-grp.neg{border-left-color:var(--bad,#B3261E)}
+.qb-gh{display:flex;align-items:center;gap:8px;padding:6px 8px;border-bottom:1px solid var(--line-2);flex-wrap:wrap}
+.qb-not{border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:6px;padding:3px 9px;font-size:12px;font-weight:600;cursor:pointer}
+.qb-not.on{background:#FBE9E7;border-color:#B3261E;color:#8C1D18}
+.qb-lg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.qb-lg button{border:0;background:#fff;color:var(--ink-2);padding:3px 11px;font-size:12px;font-weight:600;cursor:pointer}
+.qb-lg button.on{background:#242441;color:#fff}
+.qb-hint{font-size:12px;color:var(--ink-2)}
+.qb-items{display:flex;flex-direction:column;gap:6px;padding:8px}
+.qb-row{display:flex;align-items:center;gap:6px;border-radius:6px}
+.qb-row select,.qb-row input{min-width:0}
+.qb-row select[data-k="op"]{flex:.7}
+.qb-row.drag{opacity:.45}
+.qb-row.over{box-shadow:0 -2px 0 0 var(--sec)}
+.qb-items.over{background:rgba(245,130,32,.08)}
+.qb-h{flex:0 0 auto;border:0;background:none;color:var(--ink-2);font-size:16px;line-height:1;padding:6px 4px;cursor:grab;border-radius:4px}
+.qb-h:focus-visible{outline:2px solid var(--sec)}
+.qb-ic{flex:0 0 auto;padding-left:8px;padding-right:8px}
 .modal-bg{position:fixed;inset:0;background:rgba(31,41,55,.35);display:grid;place-items:center;z-index:40}
 .modal-bg[hidden]{display:none!important}
 /* test send */
@@ -1353,9 +1375,14 @@ i.pro,.tb .tc i.pro{background:var(--ok)} i.pas,.tb .tc i.pas{background:#9595B0
       <div class="card left" id="seg-listcard" style="flex:1">
         <div class="card-h"><h2>Segments</h2><div class="grow"></div><button class="btn primary sm" id="seg-new" style="white-space:nowrap">+ New segment</button>
           <p>Segments are built with the query builder on a DataMart (Main or Event/feedback) and belong to a Segment Group. A segment is a campaign's target audience, or an exclusion list that removes customers from deliveries on the chosen channels.</p></div>
-        <div class="toolrow" style="gap:8px">
+        <div class="tabs" id="seg-listtabs" style="margin:0 20px"><button data-lt="segments" class="on">Segments</button><button data-lt="groups">Groups</button></div>
+        <div class="toolrow" id="seg-list-tools" style="gap:8px">
           <div class="search-in"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="seg-q" placeholder="Search by name, ID, group or description"></div>
           <span class="kpi" id="seg-kpi"></span>
+        </div>
+        <div id="seg-grp-wrap" hidden style="flex:1;overflow:auto">
+          <div class="toolrow" style="gap:8px"><span class="kpi" id="seg-grp-kpi"></span><div class="grow" style="flex:1"></div><button class="btn primary sm" id="seg-grp-new" style="white-space:nowrap">+ New group</button></div>
+          <div class="padx" style="padding-top:0"><table class="tbl" id="seg-grp-table"><thead><tr><th>Group</th><th>Description</th><th>Segments</th><th>Owner</th><th>Actions</th></tr></thead><tbody></tbody></table></div>
         </div>
         <div class="padx" id="seg-list-wrap" style="padding-top:0;overflow:auto;flex:1">
         <table class="tbl" id="seg-table">
@@ -1369,7 +1396,7 @@ i.pro,.tb .tc i.pro{background:var(--ok)} i.pas,.tb .tc i.pas{background:#9595B0
           <div class="pb" id="seg-form" style="padding-top:4px">
             <div class="fld"><label class="req" for="seg-name">Name</label><input id="seg-name" placeholder="e.g. Package expiry in next 2 days"></div>
             <div class="fld"><label for="seg-desc">Description</label><textarea id="seg-desc" style="font-family:var(--sans);font-size:12.5px;min-height:52px" placeholder="Why this segment exists, for your team"></textarea></div>
-            <div class="fld"><label class="req" for="seg-group">Segment Group</label><select id="seg-group"><option>Package renewal</option><option>Retention</option><option>Onboarding</option><option>Upsell</option><option>Exclusions</option><option>Ad-hoc</option></select></div>
+            <div class="fld"><label class="req" for="seg-group">Segment Group</label><div style="display:flex;gap:6px"><select id="seg-group" style="flex:1;min-width:0"><option>Package renewal</option><option>Retention</option><option>Onboarding</option><option>Upsell</option><option>Exclusions</option><option>Ad-hoc</option></select><button class="btn sm outline" id="seg-group-new" type="button" style="white-space:nowrap" title="Create a new segment group">+ New</button></div></div>
             <div class="fld"><label class="req" for="seg-dm">DataMart</label><select id="seg-dm"><option value="Main">Main DataMart (customer)</option><option value="Event">Event DataMart (delivery feedback)</option></select></div>
             <div id="seg-dm2wrap"></div>
             <div class="sec">Exclusion</div>
@@ -1389,9 +1416,9 @@ i.pro,.tb .tc i.pro{background:var(--ok)} i.pas,.tb .tc i.pas{background:#9595B0
           <select id="seg-method" hidden><option>Dynamic query</option><option>Static (file upload)</option><option>SQL</option></select>
           <div style="flex:1;overflow:auto;padding:12px 20px 8px;display:flex;flex-direction:column;gap:12px">
             <div id="seg-src-query" style="display:flex;flex-direction:column;gap:10px">
-              <div class="row" style="display:flex;align-items:center;gap:10px"><span class="sec" style="margin:0">Filters</span><span style="font-size:11.5px;color:var(--ink-3)">column · operator · value</span><div class="grow" style="flex:1"></div><label for="seg-logic" style="font-size:11.5px;color:var(--ink-2)">combine with</label><select id="seg-logic" style="width:auto"><option>AND</option><option>OR</option></select><button class="btn sm outline" id="seg-nl-open" title="Concept — describe the audience in a sentence; the assistant proposes filters you then edit">✦ Assistant</button><button class="btn sm outline" id="seg-clear">Clear filters</button></div>
+              <div class="row" style="display:flex;align-items:center;gap:10px"><span class="sec" style="margin:0">Filters</span><span style="font-size:11.5px;color:var(--ink-2)">column · operator · value</span><div class="grow" style="flex:1"></div><select id="seg-logic" hidden aria-hidden="true"><option>AND</option><option>OR</option></select><button class="btn sm outline" id="seg-nl-open" title="Concept — describe the audience in a sentence; the assistant proposes filters you then edit">✦ Assistant</button><button class="btn sm outline" id="seg-clear">Clear filters</button></div>
               <div id="seg-filters" style="display:flex;flex-direction:column;gap:6px"></div>
-              <div><button class="btn sm outline" id="seg-add">+ Add filter</button></div>
+              <div style="display:flex;gap:8px"><button class="btn sm outline" id="seg-add">+ Add filter</button><button class="btn sm outline" id="seg-addgrp" title="A group is a set of filters with its own AND / OR and NOT — e.g. prepaid AND (Kyiv OR Odesa)">+ Add group</button></div>
             </div>
             <div id="seg-src-file" hidden>
               <div class="drop"><b>Drop a CSV / XLSX here or browse</b>One column must be the customer key (MSISDN or CUSTOMER_ID). The file replaces the query; other settings stay.</div>
@@ -1479,7 +1506,7 @@ i.pro,.tb .tc i.pro{background:var(--ok)} i.pas,.tb .tc i.pas{background:#9595B0
           <div class="subnav" id="par-subnav"><button class="on">Segment Groups</button><button>Execution configuration</button><button>Communication rules</button><button>Channels &amp; senders</button><button>Test users</button><button>Users &amp; roles</button></div>
         </div>
         <div class="card" id="par-card" style="display:flex;flex-direction:column;min-height:0;overflow:auto">
-          <div class="card-h"><h2>Segment Groups</h2><div class="grow"></div><button class="btn primary sm" id="par-grp-new" style="white-space:nowrap">+ New group</button><p>Every segment belongs to one group. Groups are defined here by the admin so the marketer's list stays organised; marketers pick a group when saving a segment.</p></div>
+          <div class="card-h"><h2>Segment Groups</h2><div class="grow"></div><button class="btn primary sm" id="par-grp-new" style="white-space:nowrap">+ New group</button><p>Every segment belongs to one group. Groups are created where segments are built — <b>Segments › Groups</b> — and the same list is managed here.</p></div>
           <div class="padx"><table class="tbl" id="par-grp-table"><thead><tr><th>Group</th><th>Description</th><th>Segments</th><th>Owner</th><th>Actions</th></tr></thead><tbody></tbody></table></div>
           <div class="h4">Campaign form <span style="font-weight:400;color:var(--ink-2)">— optional Info-step fields, switched per customer / version</span></div>
           <div class="padx" id="par-cfg" style="padding-top:0"></div>
@@ -2046,12 +2073,24 @@ or go back to any step.
 **Segments** in the menu → the list → **+ New segment**, or click a row.
 **‹ Segments** goes back.
 
+The list has a second tab, **Groups**: every segment group with how many
+segments it holds. **+ New group** asks for a name and a description; **Edit**
+renames it; **Delete** works once the group is empty.
+
 The editor is a workbench:
 
 **Left — definition.** Name, description, group, and the source: a datamart
-query, an uploaded file, or SQL. In the query builder each filter is
-*column · operator · value*; **+ Add filter** for more, combine them with
-**AND** or **OR**, **Clear filters** to start again. The column picker is
+query, an uploaded file, or SQL. **+ New** beside *Segment Group* creates a
+group without leaving the segment. In the query builder each filter is
+*column · operator · value*; **+ Add filter** for more, and the **AND / OR**
+switch at the top says how they combine — the words beside it spell it out
+(*match all of these*, *match any of these*). **NOT** keeps the customers who
+do not match. **+ Add group** puts a set of filters with its own AND / OR and
+NOT inside the list, for audiences such as *prepaid AND (Kyiv OR Odesa)*;
+groups can hold groups, two levels deep. Drag a filter by its **≡** handle to
+reorder it or move it into a group (or focus the handle and use the arrow
+keys), **⧉** duplicates it, **Remove** deletes it. **Clear filters** starts
+again. The column picker is
 grouped by attribute group and shows each column's label; a column the admin
 marked as a category offers a value list.
 
@@ -2068,8 +2107,7 @@ rows need it, because pulling rows on every keystroke would be slow.
 
 **Use as an exclusion list** turns the segment into an exclusion list and asks
 for the channels it applies to. **Save**, **Save & new** (save and start
-another), **Save & close** or **Cancel**. Segment **groups** are set up in
-Parameters.
+another), **Save & close** or **Cancel**.
 
 ---
 
@@ -2411,8 +2449,8 @@ branching rule skipped.
   and where each template is used. Wording is *not* here; it is written inside
   each delivery.
 - **Parameters** — one page, top to bottom:
-  - **Segment Groups** — the groups segments are filed under; **+ New group**,
-    rename, and delete when a group is empty.
+  - **Segment Groups** — the same list as **Segments › Groups**; **+ New group**,
+    edit, and delete when a group is empty.
   - **Campaign form** — turn Objective, Description and Campaign Brand
     (multi-brand) on or off for this customer. Hidden fields keep their default
     value. Campaign Status and Budget are gone for good.
@@ -3129,9 +3167,16 @@ function evalFilter(row,f,dm){
   switch(f.op){ case 'equals': return sv===tv; case 'not equals': return sv!==tv; case 'contains': return sv.includes(tv); case 'not contains': return !sv.includes(tv);
     case 'in': return tv.split(/[,;]\s*/).includes(sv); case 'not in': return !tv.split(/[,;]\s*/).includes(sv); } return true;
 }
+/* Query builder (S5): an item of m.filters is a condition {col,op,val} or a group {items,logic,not}; the root group is
+   m.filters + m.logic + m.not. A group without conditions is ignored. */
+const isGrp=f=>!!f&&Array.isArray(f.items);
+const fltFlat=fs=>(fs||[]).flatMap(f=>isGrp(f)?fltFlat(f.items):[f]);
+function evalGroup(row,items,logic,not,dm){ const live=(items||[]).filter(f=>!isGrp(f)||fltFlat(f.items).length); if(!live.length) return true;
+  const res=live.map(f=>isGrp(f)?evalGroup(row,f.items,f.logic,f.not,dm):evalFilter(row,f,dm)); const ok=logic==='OR'?res.some(Boolean):res.every(Boolean); return not?!ok:ok; }
+function qbText(items,logic,not){ const t=(items||[]).filter(f=>!isGrp(f)||fltFlat(f.items).length).map(f=>isGrp(f)?'('+qbText(f.items,f.logic,f.not)+')':`${f.col} ${f.op}${/null/.test(f.op)?'':' '+f.val}`).join(` ${logic||'AND'} `); return not&&t?`NOT (${t})`:t; }
 function evalML(m){
   const src=m.dm==='Event'?EVENT_ROWS:DATAMART_ROWS;
-  const rows=src.filter(r=>{ if(!m.filters.length) return true; const res=m.filters.map(f=>evalFilter(r,f,m.dm)); return m.logic==='OR'?res.some(Boolean):res.every(Boolean); });
+  const rows=src.filter(r=>evalGroup(r,m.filters,m.logic,m.not,m.dm));
   const ids=[...new Set(rows.map(r=>r.CUSTOMER_ID))]; return {rows,ids,count:ids.length};
 }
 const mlCustomers=label=>{ const m=mlByLabel(label); if(!m) return []; return evalML(m).ids.map(custByCid).filter(Boolean); };
@@ -3417,7 +3462,7 @@ function dmUsage(dmId){
 }
 function colUsage(dmId,colName){
   const d=dmById(dmId); if(!d) return {segments:[],param:false};
-  const segs=MLS.filter(m=>(m.dm===d.key||m.dm2===d.key)&&(m.filters||[]).some(f=>f.col===colName));
+  const segs=MLS.filter(m=>(m.dm===d.key||m.dm2===d.key)&&fltFlat(m.filters).some(f=>f.col===colName));
   return {segments:segs,param:PARAMS.includes(colName)};
 }
 const usageText=u=>[[u.segments.length,'segment'],[u.campaigns.length,'campaign'],[u.journeys.length,'journey']]
@@ -4875,7 +4920,7 @@ let segResult=null; // {m,res}
 let segQ='';
 let segMode='list';
 function segShow(mode){ segMode=mode; document.getElementById('seg-listcard').hidden=mode!=='list'; document.getElementById('segsplit').hidden=mode!=='edit'; if(curView==='segmentation') setCrumb(mode==='edit'?(segEdit?segEdit:'New segment'):''); }
-function segLoad(m){ segShow('edit'); segEdit=m?m.id:null; segDraft=m?JSON.parse(JSON.stringify({name:m.name,desc:m.desc||'',group:m.group,dm:m.dm,dm2:m.dm2||'',method:m.method,logic:m.logic,excl:m.excl,exclCh:m.exclCh||[],filters:m.filters})):segBlank(); segResult=null; document.getElementById('seg-saved').hidden=true; document.getElementById('seg-prevwrap').open=false; renderSegForm(); renderSegList(); }
+function segLoad(m){ segShow('edit'); segEdit=m?m.id:null; segDraft=m?JSON.parse(JSON.stringify({name:m.name,desc:m.desc||'',group:m.group,dm:m.dm,dm2:m.dm2||'',method:m.method,logic:m.logic,not:!!m.not,excl:m.excl,exclCh:m.exclCh||[],filters:m.filters})):segBlank(); segResult=null; document.getElementById('seg-saved').hidden=true; document.getElementById('seg-prevwrap').open=false; renderSegForm(); renderSegList(); }
 /* Datamarts the admin has related to this one, in either direction. */
 function segJoinable(key){
   const me=dmByKey(key); if(!me) return [];
@@ -4891,10 +4936,44 @@ function segJoinText(a,b){
   return r2?r2.on.map(p=>p[1]+' = '+p[0]).join(', '):'no relationship';
 }
 function segCols(){ const a=colsOf(segDraft.dm).map(c=>({k:c.k,t:c.t,src:segDraft.dm})); if(segDraft.dm2&&segDraft.dm2!==segDraft.dm){ colsOf(segDraft.dm2).forEach(c=>{ if(!a.some(x=>x.k===c.k)) a.push({k:c.k,t:c.t,src:segDraft.dm2}); }); } return a; }
+/* query builder paths: '' is the root group, '1' its second item, '1.0' the first item of that group */
+let qbDrag=null;
+const qbArr=p=>{ let a=segDraft.filters; if(p==='') return a; String(p).split('.').forEach(i=>{ a=a[+i].items; }); return a; };
+const qbPar=p=>{ const a=String(p).split('.'), i=+a.pop(); return [qbArr(a.join('.')),i]; };
+const qbGet=p=>{ const [a,i]=qbPar(p); return a[i]; };
+const qbGrp=p=>p===''?segDraft:qbGet(p);
+const qbNewCond=()=>{ const c=colsOf(segDraft.dm)[segDraft.dm==='Event'?7:9]; return {col:c.k,op:opsFor(segDraft.dm,c.k)[0],val:''}; };
+/* Segment groups are created where segments are built (S6): Segments › Groups, or + New beside the Segment Group field. */
+let segListTab='segments';
+function segGroupOpts(){ const sel=document.getElementById('seg-group'); if(!sel) return; const v=sel.value; sel.innerHTML=SEG_GROUPS.map(x=>`<option>${esc(x.n)}</option>`).join(''); sel.value=v; }
+function segGroupDlg(grp,done){ let m=document.getElementById('seg-grp-dlg'); if(m) m.remove(); m=document.createElement('div'); m.className='modal-bg'; m.id='seg-grp-dlg';
+  const close=()=>{ m.remove(); document.removeEventListener('keydown',esc_); }; const esc_=e=>{ if(e.key==='Escape') close(); };
+  m.innerHTML=`<div class="card modal" style="width:min(460px,92vw)" role="dialog" aria-modal="true" aria-labelledby="seg-grp-dlg-h"><div class="ph"><h3 id="seg-grp-dlg-h">${grp?'Edit segment group':'Create segment group'}</h3></div><div style="padding:12px 16px;display:grid;gap:12px">
+    <div class="fld"><label class="req" for="sg-name">Group name</label><input id="sg-name" maxlength="60" value="${esc(grp?grp.n:'')}" placeholder="e.g. Churn save"></div>
+    <div class="fld"><label for="sg-desc">Description</label><input id="sg-desc" maxlength="140" value="${esc(grp?grp.d:'')}" placeholder="What kind of segments belong here"></div></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;padding:0 16px 16px"><button class="btn outline" id="sg-cancel">Cancel</button><button class="btn primary" id="sg-save">Save</button></div></div>`;
+  const q=x=>m.querySelector(x); q('#sg-cancel').onclick=close; m.onclick=e=>{ if(e.target===m) close(); };
+  q('#sg-save').onclick=()=>{ const n=q('#sg-name').value.trim(), d=q('#sg-desc').value.trim();
+    if(!n){ toast('Name is required','Give the group a name.','bad'); q('#sg-name').focus(); return; }
+    if(SEG_GROUPS.some(x=>x!==grp&&x.n.toLowerCase()===n.toLowerCase())){ toast('This group exists already',n,'bad'); q('#sg-name').focus(); return; }
+    if(grp){ const old=grp.n; grp.n=n; grp.d=d; MLS.forEach(x=>{ if(x.group===old) x.group=n; }); if(segDraft&&segDraft.group===old) segDraft.group=n; toast('Group saved',n,'ok'); }
+    else { SEG_GROUPS.push({n,d,o:DEMO_USERS.me}); toast('Group created',`${n} is now in the Segment Group list.`,'ok'); }
+    close(); segGroupOpts(); if(done) done(n); renderSegGroups(); if(curView==='parameters') renderParameters(); };
+  q('#sg-name').onkeydown=q('#sg-desc').onkeydown=e=>{ if(e.key==='Enter') q('#sg-save').click(); };
+  document.body.appendChild(m); document.addEventListener('keydown',esc_); q('#sg-name').focus(); }
+function segGroupDel(grp){ if(MLS.some(x=>x.group===grp.n)){ toast('Cannot delete',`${grp.n} still has segments. Move them to another group first.`,'bad'); return; } if(SEG_GROUPS.length<2){ toast('Cannot delete','At least one group is needed.','bad'); return; }
+  SEG_GROUPS.splice(SEG_GROUPS.indexOf(grp),1); if(segDraft&&segDraft.group===grp.n) segDraft.group=SEG_GROUPS[0].n; segGroupOpts(); toast('Group deleted',grp.n,'warn'); renderSegGroups(); if(curView==='parameters') renderParameters(); }
+const segGroupRows=()=>SEG_GROUPS.map((x,i)=>{ const n=MLS.filter(m=>m.group===x.n).length; return `<tr><td><b>${esc(x.n)}</b></td><td>${esc(x.d)||'<span style="color:var(--ink-2)">—</span>'}</td><td class="num">${n}</td><td>${esc(x.o)}</td><td><span class="act"><button class="btn sm outline" data-gedit="${i}">Edit</button><button class="btn sm outline" data-gdel="${i}" ${n?'disabled title="Has segments — move them to another group first"':''}>Delete</button></span></td></tr>`; }).join('');
+function segGroupBind(tb){ tb.querySelectorAll('[data-gedit]').forEach(b=>b.onclick=()=>segGroupDlg(SEG_GROUPS[+b.dataset.gedit])); tb.querySelectorAll('[data-gdel]').forEach(b=>b.onclick=()=>segGroupDel(SEG_GROUPS[+b.dataset.gdel])); }
+function renderSegGroups(){ const g=id=>document.getElementById(id); if(!g('seg-grp-wrap')) return; const grp=segListTab==='groups';
+  document.querySelectorAll('#seg-listtabs button').forEach(b=>{ b.classList.toggle('on',b.dataset.lt===segListTab); b.onclick=()=>{ segListTab=b.dataset.lt; renderSegGroups(); }; });
+  g('seg-list-tools').hidden=grp; g('seg-list-wrap').hidden=grp; g('seg-grp-wrap').hidden=!grp; g('seg-list-tools').style.display=grp?'none':''; g('seg-list-wrap').style.display=grp?'none':'';
+  g('seg-grp-kpi').innerHTML=`<b>${SEG_GROUPS.length}</b> groups`; const tb=document.querySelector('#seg-grp-table tbody'); tb.innerHTML=segGroupRows(); segGroupBind(tb);
+  g('seg-grp-new').onclick=()=>segGroupDlg(null); }
 function renderSegForm(){
   const g=id=>document.getElementById(id);
   g('seg-title').textContent=segEdit?`Segment · ${segEdit}`:'New segment'; if(curView==='segmentation') setCrumb(segEdit?segEdit:'New segment');
-  g('seg-name').value=segDraft.name; g('seg-desc').value=segDraft.desc||''; g('seg-group').value=segDraft.group; g('seg-dm').value=segDraft.dm; g('seg-method').value=segDraft.method; g('seg-logic').value=segDraft.logic; g('seg-excl').checked=!!segDraft.excl;
+  g('seg-name').value=segDraft.name; g('seg-desc').value=segDraft.desc||''; segGroupOpts(); g('seg-group').value=segDraft.group; g('seg-dm').value=segDraft.dm; g('seg-method').value=segDraft.method; g('seg-logic').value=segDraft.logic; g('seg-excl').checked=!!segDraft.excl;
   // second DataMart — only datamarts the admin has related to this one, and the
   // join text comes from the relationship rather than being hard-coded.
   const joinable=segJoinable(segDraft.dm);
@@ -4903,7 +4982,7 @@ function renderSegForm(){
     :(joinable.length?`<div><button class="btn sm outline" id="seg-dm2add" style="white-space:nowrap">+ Join a second DataMart</button></div>`
       :`<div style="font-size:12px;color:var(--ink-3)">No datamart is related to this one — an admin defines relationships in Administration › Datamart.</div>`);
   if(g('seg-dm2add')) g('seg-dm2add').onclick=()=>{ segDraft.dm2=other; renderSegForm(); };
-  if(g('seg-dm2rm')) g('seg-dm2rm').onclick=()=>{ segDraft.dm2=''; segDraft.filters=segDraft.filters.filter(f=>colsOf(segDraft.dm).some(c=>c.k===f.col)); renderSegForm(); };
+  if(g('seg-dm2rm')) g('seg-dm2rm').onclick=()=>{ segDraft.dm2=''; const keep=fs=>fs.filter(f=>isGrp(f)?(f.items=keep(f.items),true):colsOf(segDraft.dm).some(c=>c.k===f.col)); segDraft.filters=keep(segDraft.filters); renderSegForm(); };
   if(g('seg-dm2')) g('seg-dm2').onchange=e=>{ segDraft.dm2=e.target.value; renderSegForm(); };
   // audience source tabs
   document.querySelectorAll('#seg-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.m===segDraft.method));
@@ -4938,9 +5017,13 @@ function renderSegForm(){
     }
     return `<input data-i="${i}" data-k="val" value="${esc(f.val)}" placeholder="${/^(in|not in)$/.test(f.op)?'a, b, c':'value'}" style="flex:.9">`;
   };
-  g('seg-filters').innerHTML=(segDraft.filters.length>3||segFq?`<div class="fld" style="margin-bottom:2px"><input id="seg-fq" placeholder="Find a column…" value="${esc(segDraft.__fq||'')}" style="max-width:260px"></div>`:'')+segDraft.filters.map((f,i)=>`<div class="fld"><div class="row" style="align-items:center"><select data-i="${i}" data-k="col" style="flex:1.3">${opt(f)}</select><select data-i="${i}" data-k="op">${opsFor(segDraft.dm,f.col).map(o=>`<option ${o===f.op?'selected':''}>${o}</option>`).join('')}</select>${valInput(f,i)}<button class="btn sm outline" data-del="${i}" style="flex:0 0 auto">Remove</button></div>${i<segDraft.filters.length-1?`<div style="font-size:11px;color:var(--ink-3);padding-left:4px">${segDraft.logic}</div>`:''}</div>`).join('') || '<div class="empty" style="padding:8px">No filters — the segment would contain every row of the DataMart.</div>';
+  const condHtml=(f,p)=>`<div class="qb-row" data-row="${p}"><button type="button" class="qb-h" draggable="true" data-drag="${p}" title="Drag to reorder, or use the arrow keys" aria-label="Move filter">≡</button><select data-i="${p}" data-k="col" style="flex:1.3" aria-label="Column">${opt(f)}</select><select data-i="${p}" data-k="op" aria-label="Operator">${opsFor(segDraft.dm,f.col).map(o=>`<option ${o===f.op?'selected':''}>${o}</option>`).join('')}</select>${valInput(f,p)}<button type="button" class="btn sm outline qb-ic" data-dup="${p}" title="Duplicate this filter" aria-label="Duplicate filter">⧉</button><button type="button" class="btn sm outline" data-del="${p}" style="flex:0 0 auto">Remove</button></div>`;
+  const qbHint=(logic,not)=>not?(logic==='OR'?'match none of these':'do not match all of these'):(logic==='OR'?'match any of these':'match all of these');
+  const grpHtml=(items,logic,not,p)=>{ const root=p==='', pre=root?'':p+'.', depth=root?0:p.split('.').length;
+    return `<div class="qb-grp ${root?'root':''} ${not?'neg':''}" data-grp="${p}"><div class="qb-gh"><button type="button" class="qb-not ${not?'on':''}" data-not="${p}" aria-pressed="${!!not}" title="NOT — keep the customers who do not match ${root?'the filters':'this group'}">NOT</button><span class="qb-lg" role="group" aria-label="Combine with"><button type="button" class="${logic!=='OR'?'on':''}" data-lg="${p}" data-v="AND" aria-pressed="${logic!=='OR'}">AND</button><button type="button" class="${logic==='OR'?'on':''}" data-lg="${p}" data-v="OR" aria-pressed="${logic==='OR'}">OR</button></span><span class="qb-hint">Customers ${qbHint(logic,not)}</span><span style="flex:1"></span>${root?'':`<button type="button" class="btn sm outline" data-addc="${p}">+ Filter</button>${depth<2?`<button type="button" class="btn sm outline" data-addg="${p}">+ Group</button>`:''}<button type="button" class="btn sm outline" data-delg="${p}">Remove group</button>`}</div><div class="qb-items" data-items="${p}">${items.map((f,i)=>isGrp(f)?grpHtml(f.items,f.logic,f.not,pre+i):condHtml(f,pre+i)).join('')||`<div class="empty" style="padding:8px">${root?'No filters — the segment would contain every row of the DataMart.':'Empty group — add a filter, or remove the group.'}</div>`}</div></div>`; };
+  g('seg-filters').innerHTML=(fltFlat(segDraft.filters).length>3||segFq?`<div class="fld" style="margin-bottom:2px"><input id="seg-fq" placeholder="Find a column…" value="${esc(segDraft.__fq||'')}" style="max-width:260px"></div>`:'')+grpHtml(segDraft.filters,segDraft.logic,segDraft.not,'');
   const fq=g('seg-fq'); if(fq) fq.oninput=e=>{ segDraft.__fq=e.target.value; const v=e.target.value; renderSegForm(); const i=g('seg-fq'); if(i){ i.focus(); i.setSelectionRange(v.length,v.length); } };
-  document.querySelectorAll('#seg-filters [data-k]').forEach(el=>el.onchange=el.oninput=()=>{ const f=segDraft.filters[+el.dataset.i];
+  document.querySelectorAll('#seg-filters [data-k]').forEach(el=>el.onchange=el.oninput=()=>{ const f=qbGet(el.dataset.i);
     if(el.dataset.k==='val'&&el.multiple){ f.val=[...el.selectedOptions].map(o=>o.value).join(', '); renderSegInsight(); return; }
     f[el.dataset.k]=el.value;
     if(el.dataset.k==='col'){
@@ -4950,7 +5033,27 @@ function renderSegForm(){
       if(m&&m.category&&ops.includes('in')) f.op='in'; else if(!ops.includes(f.op)) f.op=ops[0];
       f.val=''; renderSegForm();
     } else if(el.dataset.k==='op') renderSegForm(); else renderSegInsight(); });
-  document.querySelectorAll('#seg-filters [data-del]').forEach(b=>b.onclick=()=>{ segDraft.filters.splice(+b.dataset.del,1); renderSegForm(); });
+  const F=g('seg-filters'), on=(sel,fn)=>F.querySelectorAll(sel).forEach(b=>b.onclick=()=>{ fn(b); renderSegForm(); });
+  on('[data-del]',b=>{ const [a,i]=qbPar(b.dataset.del); a.splice(i,1); });
+  on('[data-dup]',b=>{ const [a,i]=qbPar(b.dataset.dup); a.splice(i+1,0,JSON.parse(JSON.stringify(a[i]))); });
+  on('[data-not]',b=>{ const o=qbGrp(b.dataset.not); o.not=!o.not; });
+  on('[data-lg]',b=>{ qbGrp(b.dataset.lg).logic=b.dataset.v; });
+  on('[data-addc]',b=>{ qbArr(b.dataset.addc).push(qbNewCond()); });
+  on('[data-addg]',b=>{ qbArr(b.dataset.addg).push({items:[qbNewCond()],logic:qbGrp(b.dataset.addg).logic==='OR'?'AND':'OR',not:false}); });
+  on('[data-delg]',b=>{ const [a,i]=qbPar(b.dataset.delg); a.splice(i,1); });
+  // reorder: drag the handle onto another filter (or into a group), or use the arrow keys on the handle
+  const qbMove=(from,to,into)=>{ const [fa,fi]=qbPar(from), node=fa[fi]; if(into!=null){ const ta=qbArr(into); if(ta===fa&&fi===fa.length-1) return; fa.splice(fi,1); ta.push(node); return; }
+    const [ta,ti]=qbPar(to), tn=ta[ti]; if(tn===node) return; const after=ta===fa&&fi<ti; fa.splice(fi,1); ta.splice(ta.indexOf(tn)+(after?1:0),0,node); };
+  const clr=()=>F.querySelectorAll('.over,.drag').forEach(x=>x.classList.remove('over','drag'));
+  F.querySelectorAll('.qb-h').forEach(h=>{ const row=h.closest('.qb-row');
+    h.ondragstart=e=>{ qbDrag=h.dataset.drag; e.dataTransfer.effectAllowed='move'; e.dataTransfer.setData('text/plain',qbDrag); if(e.dataTransfer.setDragImage) e.dataTransfer.setDragImage(row,12,12); row.classList.add('drag'); };
+    h.ondragend=()=>{ qbDrag=null; clr(); };
+    h.onkeydown=e=>{ if(e.key!=='ArrowUp'&&e.key!=='ArrowDown') return; e.preventDefault(); const [a,i]=qbPar(h.dataset.drag), j=i+(e.key==='ArrowUp'?-1:1); if(j<0||j>=a.length) return; const node=a[i]; a.splice(i,1); a.splice(j,0,node);
+      const pre=h.dataset.drag.split('.').slice(0,-1); renderSegForm(); const n=g('seg-filters').querySelector(`[data-drag="${[...pre,j].join('.')}"]`); if(n) n.focus(); }; });
+  F.querySelectorAll('.qb-row').forEach(r=>{ r.ondragover=e=>{ if(qbDrag==null) return; e.preventDefault(); e.stopPropagation(); clr(); r.classList.add('over'); };
+    r.ondrop=e=>{ if(qbDrag==null) return; e.preventDefault(); e.stopPropagation(); const from=qbDrag; qbDrag=null; qbMove(from,r.dataset.row); renderSegForm(); }; });
+  F.querySelectorAll('.qb-items').forEach(z=>{ z.ondragover=e=>{ if(qbDrag==null) return; e.preventDefault(); e.stopPropagation(); clr(); z.classList.add('over'); };
+    z.ondrop=e=>{ if(qbDrag==null) return; e.preventDefault(); e.stopPropagation(); const from=qbDrag; qbDrag=null; qbMove(from,null,z.dataset.items); renderSegForm(); }; });
   // exclusion channels
   g('seg-exclwrap').hidden=!segDraft.excl;
   g('seg-exclch').innerHTML=SEG_CHANNELS.map(([k,n])=>`<button type="button" class="${segDraft.exclCh.includes(k)?'on':''}" data-ch="${k}">${n}</button>`).join('');
@@ -4980,7 +5083,7 @@ function segFromText(t){
 function renderSegInsight(){
   const box=document.getElementById('seg-insight'); if(!box) return; const m=segDraft; const res=evalML(m); const rows=res.rows; const n=res.count; const total=(m.dm==='Event'?EVENT_ROWS:DATAMART_ROWS).length; const pct=(a,b)=>b?Math.round(100*a/b):0;
   const live=document.getElementById('seg-live'); if(live) live.innerHTML=`<b>${n}</b>&nbsp;customers`;
-  const kp=document.getElementById('seg-kpi-inline'); if(kp) kp.innerHTML=m.filters.length?`<span class="mono" style="color:var(--ink-3)">${m.filters.map(f=>`${f.col} ${f.op}${/null/.test(f.op)?'':' '+esc(f.val)}`).join(` ${m.logic} `)}</span>`:'<span style="color:var(--ink-3)">no filter — whole DataMart</span>';
+  const kp=document.getElementById('seg-kpi-inline'); if(kp) kp.innerHTML=fltFlat(m.filters).length?`<span class="mono" style="color:var(--ink-3)">${esc(qbText(m.filters,m.logic,m.not))}</span>`:'<span style="color:var(--ink-3)">no filter — whole DataMart</span>';
   const hb=(items,hiKey)=>{ const mx=Math.max(1,...items.map(x=>x[1])); return items.map(([k,v])=>`<div class="hbar ${k===hiKey?'hi':''}" title="${esc(k)}: ${v} (${pct(v,n)}%)"><span class="lb">${esc(k)}</span><span class="tr"><i style="width:${pct(v,mx)}%"></i></span><span class="n">${v}</span></div>`).join('')||'<div class="empty" style="padding:8px">—</div>'; };
   const group=(key,top)=>{ const c={}; rows.forEach(r=>{ const k=r[key]||'—'; c[k]=(c[k]||0)+1; }); return Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,top||6); };
   const distinct=(key)=>[...new Set(rows.map(r=>r.CUSTOMER_ID+'|'+(r[key]||'')))].length;
@@ -5016,6 +5119,7 @@ function renderSegRows(res,m){ const tbl=document.getElementById('seg-prev'); if
 function renderSegPreview(){ renderSegInsight(); }
 const exclLabel=m=>!m.excl?'—':`<span class="pill warn" title="${m.exclCh&&m.exclCh.length?'Excluded from: '+m.exclCh.map(k=>chanIcon[k]||k).join(', '):'Excluded from all channels'}">excl. · ${m.exclCh&&m.exclCh.length?m.exclCh.map(k=>chanIcon[k]||k).join(', '):'all channels'}</span>`;
 function renderSegList(){
+  renderSegGroups();
   const used=id=>JOURNEYS.filter(j=>String(j.nodes[0].cfg.segment).startsWith(id)).map(j=>j.id).concat(CAMPAIGNS.filter(c=>(c.lists||[]).some(l=>l.id===id)).map(c=>'CMP-'+c.id));
   const groups=[...new Set(MLS.map(m=>m.group))]; const q=segQ.toLowerCase();
   const rows=MLS.filter(m=>(!q||m.name.toLowerCase().includes(q)||m.id.toLowerCase().includes(q)||m.group.toLowerCase().includes(q)||(m.desc||'').toLowerCase().includes(q)));
@@ -5024,7 +5128,7 @@ function renderSegList(){
   document.querySelectorAll('#seg-table tr.row').forEach(tr=>tr.onclick=e=>{ if(e.target.tagName==='BUTTON') return; segLoad(MLS.find(m=>m.id===tr.dataset.id)); });
   document.querySelectorAll('#seg-table [data-edit]').forEach(b=>b.onclick=()=>segLoad(MLS.find(x=>x.id===b.dataset.edit)));
   document.querySelectorAll('#seg-table [data-run]').forEach(b=>b.onclick=()=>{ const m=MLS.find(x=>x.id===b.dataset.run); segLoad(m); document.getElementById('seg-prevwrap').open=true; });
-  document.querySelectorAll('#seg-table [data-copy]').forEach(b=>b.onclick=()=>{ const m=MLS.find(x=>x.id===b.dataset.copy); segLoad(null); segDraft=JSON.parse(JSON.stringify({name:m.name+' (copy)',desc:m.desc||'',group:m.group,dm:m.dm,dm2:m.dm2||'',method:m.method,logic:m.logic,excl:m.excl,exclCh:m.exclCh||[],filters:m.filters})); renderSegForm(); toast('Copied to a new segment',`${m.id} settings copied — rename and save.`); });
+  document.querySelectorAll('#seg-table [data-copy]').forEach(b=>b.onclick=()=>{ const m=MLS.find(x=>x.id===b.dataset.copy); segLoad(null); segDraft=JSON.parse(JSON.stringify({name:m.name+' (copy)',desc:m.desc||'',group:m.group,dm:m.dm,dm2:m.dm2||'',method:m.method,logic:m.logic,not:!!m.not,excl:m.excl,exclCh:m.exclCh||[],filters:m.filters})); renderSegForm(); toast('Copied to a new segment',`${m.id} settings copied — rename and save.`); });
   document.querySelectorAll('#seg-table [data-del]').forEach(b=>b.onclick=()=>{ const i=MLS.findIndex(x=>x.id===b.dataset.del); if(i<0) return; const m=MLS[i]; if(used(m.id).length){ toast('Cannot delete',`${m.id} is the target audience of ${used(m.id).join(', ')}.`,'bad'); return; } MLS.splice(i,1); MLISTS=MLISTS_get(); if(segEdit===m.id) segLoad(null); toast('Deleted',`${m.id} · ${m.name} removed.`,'warn'); renderSegList(); });
 }
 const SEG_GROUPS=[{n:'Package renewal',d:'Expiry and renewal audiences',o:'Marketing ops'},{n:'Retention',d:'Churn-risk and save lists',o:'CVM'},{n:'Onboarding',d:'New subscriber lifecycle',o:'Marketing ops'},{n:'Upsell',d:'Cross-sell / upsell candidates',o:'CVM'},{n:'Exclusions',d:'Regulatory and do-not-contact lists',o:'Admin'},{n:'Ad-hoc',d:'One-off lists',o:'—'}];
@@ -5771,10 +5875,10 @@ function renderOpsSurveys(){ if(!srvById(opsSrv)) opsSrv=SURVEYS[0].id; const sv
 function bindOpsSurveys(card){ const s=card.querySelector('#ops-srv'); if(s) s.onchange=()=>{ opsSrv=s.value; opsDrawer=null; opsGrid('srv').page=1; renderOpsan(); };
   const o=card.querySelector('#ops-srvopen'); if(o) o.onclick=()=>{ showView('surveys'); SRVX.open(opsSrv); }; }
 /* static form labels (segment editor) get their tooltips once */
-const STATIC_TIPS={'Name':'Short and searchable — shown in Targeting, journeys and reports.','Description':'Optional. Shown in the segment list so colleagues know what the segment is for.','Segment Group':'Groups are defined by the admin in Parameters; they keep the segment list organised and filterable.','DataMart':'Main = customer master data. Event = delivery feedback (sent, opened, clicked). Add a second DataMart to join them on the reference column.','Customer key column':'The column in the uploaded file that identifies the customer; matched to CUSTOMER_ID or MSISDN.','SQL on the selected DataMart':'For power users. The query must return the customer key; it is validated before saving.','Exclude these customers from deliveries on':'Channel-scoped exclusion: applied at delivery time only on the selected channels; empty = every channel.'};
+const STATIC_TIPS={'Name':'Short and searchable — shown in Targeting, journeys and reports.','Description':'Optional. Shown in the segment list so colleagues know what the segment is for.','Segment Group':'Groups keep the segment list organised and filterable. Create one with + New, or manage them all in Segments › Groups.','DataMart':'Main = customer master data. Event = delivery feedback (sent, opened, clicked). Add a second DataMart to join them on the reference column.','Customer key column':'The column in the uploaded file that identifies the customer; matched to CUSTOMER_ID or MSISDN.','SQL on the selected DataMart':'For power users. The query must return the customer key; it is validated before saving.','Exclude these customers from deliveries on':'Channel-scoped exclusion: applied at delivery time only on the selected channels; empty = every channel.'};
 function applyStaticTips(){ document.querySelectorAll('#view-segmentation label').forEach(l=>{ const t=(l.childNodes[0]&&l.childNodes[0].textContent||'').trim(); if(STATIC_TIPS[t]&&!l.querySelector('.tip')) l.insertAdjacentHTML('beforeend',tip(STATIC_TIPS[t])); }); }
-function renderParameters(){ renderParamsExtra(); const tb=document.querySelector('#par-grp-table tbody'); if(!tb) return; tb.innerHTML=SEG_GROUPS.map(g=>{ const n=MLS.filter(m=>m.group===g.n).length; return `<tr><td><b>${esc(g.n)}</b></td><td>${esc(g.d)}</td><td class="num">${n}</td><td>${esc(g.o)}</td><td><span class="act"><button class="btn sm outline">Rename</button><button class="btn sm outline" ${n?'disabled title="Has segments"':''}>Delete</button></span></td></tr>`; }).join('');
-  const nb=document.getElementById('par-grp-new'); if(nb) nb.onclick=()=>{ const n='Group '+(SEG_GROUPS.length+1); SEG_GROUPS.push({n,d:'',o:'Admin'}); const sel=document.getElementById('seg-group'); sel.add(new Option(n,n)); renderParameters(); toast('Group created',`${n} is now available in the Segment Group list.`); }; }
+function renderParameters(){ renderParamsExtra(); const tb=document.querySelector('#par-grp-table tbody'); if(!tb) return; tb.innerHTML=segGroupRows(); segGroupBind(tb);
+  const nb=document.getElementById('par-grp-new'); if(nb) nb.onclick=()=>segGroupDlg(null); }
 function renderSegmentation(){ renderSegList(); if(curView==='segmentation') setCrumb(segMode==='edit'?(segEdit?segEdit:'New segment'):''); }
 (function(){
   const g=id=>document.getElementById(id);
@@ -5784,20 +5888,22 @@ function renderSegmentation(){ renderSegList(); if(curView==='segmentation') set
   g('seg-excl').onchange=()=>{ pull(); renderSegForm(); };
   g('seg-logic').onchange=()=>{ pull(); renderSegForm(); };
   document.querySelectorAll('#seg-tabs button').forEach(b=>b.onclick=()=>{ pull(); segDraft.method=b.dataset.m; g('seg-method').value=segDraft.method; renderSegForm(); });
-  g('seg-add').onclick=()=>{ pull(); const c=colsOf(segDraft.dm)[segDraft.dm==='Event'?7:9]; segDraft.filters.push({col:c.k,op:opsFor(segDraft.dm,c.k)[0],val:''}); renderSegForm(); };
-  g('seg-nl-go').onclick=()=>{ pull(); const t=g('seg-nl').value.trim(); if(!t){ toast('Describe the audience','Type a sentence such as "prepaid customers in Kyiv or Odesa whose package expires in 2 days".','warn'); return; } const fs=segFromText(t); if(!fs.length){ toast('Nothing recognised','Try plan type, region, churn risk, package expiry, 5G device, app installed, tenure.','warn'); return; } segDraft.filters=fs; segDraft.logic='AND'; if(!segDraft.name) segDraft.name=t[0].toUpperCase()+t.slice(1); g('seg-nl-modal').hidden=true; renderSegForm(); toast('Filters built',`${fs.length} filter(s) added from your description — review them, then Search.`); };
+  g('seg-add').onclick=()=>{ pull(); segDraft.filters.push(qbNewCond()); renderSegForm(); };
+  g('seg-addgrp').onclick=()=>{ pull(); segDraft.filters.push({items:[qbNewCond()],logic:segDraft.logic==='OR'?'AND':'OR',not:false}); renderSegForm(); };
+  g('seg-group-new').onclick=()=>{ pull(); segGroupDlg(null,n=>{ segDraft.group=n; g('seg-group').value=n; }); };
+  g('seg-nl-go').onclick=()=>{ pull(); const t=g('seg-nl').value.trim(); if(!t){ toast('Describe the audience','Type a sentence such as "prepaid customers in Kyiv or Odesa whose package expires in 2 days".','warn'); return; } const fs=segFromText(t); if(!fs.length){ toast('Nothing recognised','Try plan type, region, churn risk, package expiry, 5G device, app installed, tenure.','warn'); return; } segDraft.filters=fs; segDraft.logic='AND'; segDraft.not=false; if(!segDraft.name) segDraft.name=t[0].toUpperCase()+t.slice(1); g('seg-nl-modal').hidden=true; renderSegForm(); toast('Filters built',`${fs.length} filter(s) added from your description — review them, then Search.`); };
   g('seg-nl').onkeydown=e=>{ if(e.key==='Enter') g('seg-nl-go').click(); };
   g('seg-nl-open').onclick=()=>{ g('seg-nl-modal').hidden=false; g('seg-nl').focus(); };
   g('seg-nl-close').onclick=()=>{ g('seg-nl-modal').hidden=true; };
   g('seg-nl-modal').onclick=e=>{ if(e.target===g('seg-nl-modal')) g('seg-nl-modal').hidden=true; };
   g('seg-q').oninput=e=>{ segQ=e.target.value; renderSegList(); };
   g('seg-search').onclick=()=>{ pull(); renderSegInsight(); const d=g('seg-prevwrap'); d.open=true; d.scrollIntoView({behavior:'smooth',block:'nearest'}); };
-  g('seg-clear').onclick=()=>{ pull(); segDraft.filters=[]; segResult=null; renderSegForm(); };
+  g('seg-clear').onclick=()=>{ pull(); segDraft.filters=[]; segDraft.not=false; segResult=null; renderSegForm(); };
   g('seg-cancel').onclick=()=>{ segShow('list'); renderSegList(); };
   g('seg-back').onclick=()=>{ segShow('list'); renderSegList(); };
   g('seg-saveclose').onclick=()=>{ if(save()){ segShow('list'); renderSegList(); } };
   g('seg-new').onclick=()=>{ segLoad(null); g('seg-name').focus(); };
-  const save=()=>{ pull(); if(!segDraft.name.trim()){ toast('Name is required','Give the segment a name before saving.','bad'); g('seg-name').focus(); return null; } if(segDraft.method==='Dynamic query'&&!segDraft.filters.length){ toast('No filters','Add at least one filter — an empty query would select the whole DataMart.','bad'); return null; }
+  const save=()=>{ pull(); if(!segDraft.name.trim()){ toast('Name is required','Give the segment a name before saving.','bad'); g('seg-name').focus(); return null; } if(segDraft.method==='Dynamic query'&&!fltFlat(segDraft.filters).length){ toast('No filters','Add at least one filter — an empty query would select the whole DataMart.','bad'); return null; }
     const res=evalML(segDraft); let m;
     if(segEdit){ m=MLS.find(x=>x.id===segEdit); Object.assign(m,JSON.parse(JSON.stringify(segDraft))); }
     else { const nid='ML-'+(Math.max(...MLS.map(x=>parseInt(x.id.slice(3))))+1); m=Object.assign({id:nid,status:'Active',created:TODAY,by:DEMO_USERS.me},JSON.parse(JSON.stringify(segDraft))); MLS.push(m); }
@@ -6451,14 +6557,14 @@ const TOURS={
     advance:{until:()=>segMode==='edit'&&segDraft&&segDraft.name.trim().length>=3},
     sample:()=>{ segDraft.name='Prepaid — package ends in 3 days'; renderSegForm(); }},
    {id:'group', view:'segmentation', target:'#seg-group', placement:'bottom',
-    title:'File it in a group', body:'Groups keep the list navigable once there are hundreds of segments. An admin manages the list in <b>Parameters › Segment Groups</b>.',
+    title:'File it in a group', body:'Groups keep the list navigable once there are hundreds of segments. Create one with <b>+ New</b>, or manage them all in <b>Segments › Groups</b>.',
     advance:'next'},
    {id:'dm', view:'segmentation', target:'#seg-dm', placement:'bottom',
     title:'Pick the DataMart', body:'<b>Main</b> holds customers and their attributes. <b>Event</b> holds delivery feedback — opened, clicked, bounced — so you can segment on what happened to earlier sends.',
     advance:'next'},
    {id:'filters', view:'segmentation', target:'#seg-filters', placement:'right',
     title:'Add a filter', body:'Each filter is <i>column · operator · value</i>, combined with AND or OR. Or press <b>✦ Assistant</b> and describe the audience in a sentence — it proposes filters you can still see and edit.',
-    advance:{until:()=>segDraft&&(segDraft.filters||[]).length>0},
+    advance:{until:()=>segDraft&&fltFlat(segDraft.filters).length>0},
     sample:()=>{ const f=segDraft.filters; if(!f.length){ document.getElementById('seg-add').click(); } }},
    {id:'insight', view:'segmentation', target:'#seg-insight', placement:'left',
     title:'Watch the audience', body:'This updates as you change filters: how many customers match, how many you can actually reach per channel, and how they break down. The result <i>rows</i> need <b>Search</b> — pulling them on every keystroke would be slow.',

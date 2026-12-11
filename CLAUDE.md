@@ -57,7 +57,8 @@ Olgay Bey, then the customer.
 - **Templates vs content**: `SLOT_DEFS` / `TEMPLATES` define the *design* (admin-owned,
   slot structure per channel). `CONTENT_ITEMS` and the per-delivery slot values are the
   *text*. `tplFor` / `slotsFor` / `planPreviewHtml` bind them.
-- **Segments** live inside segment groups; the create screen is a workbench
+- **Segments** live inside segment groups (created in Segments › Groups, `segGroupDlg`, S6); the query builder nests
+  groups with NOT / AND / OR (`isGrp`, `evalGroup`, paths like `1.0` in `data-i`, S5); the create screen is a workbench
   (`#segsplit`) with live result charts (`renderSegInsight()`). The natural-language
   assistant is a modal (`#seg-nl-modal`), never an input embedded in the audience column.
 - **Exclusions are channel-scoped** (`exclApplies`, `excludedCids`).
