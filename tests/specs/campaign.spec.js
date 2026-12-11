@@ -159,6 +159,59 @@ test.describe('campaign creation screen', () => {
     await expect(app.locator('#camp-table tbody tr.row')).toContainText('Tagged');
   });
 
+  test('WhatsApp is a push channel with its own content and lands on Messages in Send test (C30)', async ({ app }) => {
+    await openNewCampaign(app);
+    await app.locator('#camp-card input[data-k="name"]').fill('WhatsApp nudge');
+    await expect(app.locator('#camp-card .chgrp .push [data-ch="whatsapp"]')).toBeVisible();
+    await app.locator('#camp-card [data-ch="sms"]').click(); // the Skip form starts on SMS
+    await app.locator('#camp-card [data-ch="whatsapp"]').click();
+    await app.evaluate(() => { campStep = 3; renderCampaigns(); });
+    await expect(app.locator('#camp-card .card-h h2', { hasText: 'WhatsApp' })).toBeVisible();
+    await expect(app.locator('#camp-card .card-h .pill.warn')).toHaveText('no content');
+    await app.locator('[data-slot="body"][data-pi="0"][data-v="A"]').fill('Hi {{FIRST_NAME}}, your bonus is ready.');
+    await app.locator('[data-slot="cta"][data-pi="0"][data-v="A"]').fill('Get it');
+    await expect(app.locator('#camp-card .card-h .pill.ok')).toHaveText('content ready');
+    await expect(app.locator('#pv-0')).toContainText('business account');
+    await expect(app.locator('#pv-0')).toContainText('Get it');
+    await app.locator('#camp-testsend').click();
+    await expect(app.locator('#ts-modal [data-surf="sms"]')).toContainText('your bonus is ready');
+  });
+
+  test('the Order channel has no content: it asks for a product and a discount (C31)', async ({ app }) => {
+    await openNewCampaign(app);
+    await app.locator('#camp-card input[data-k="name"]').fill('Order it');
+    await app.locator('#camp-card [data-ch="sms"]').click(); // the Skip form starts on SMS
+    await app.locator('#camp-card .chgrp .actn [data-ch="order"]').click();
+    await app.evaluate(() => { campStep = 3; renderCampaigns(); });
+    await expect(app.locator('#camp-card [data-slot]')).toHaveCount(0);
+    await expect(app.locator('#camp-card [data-pk="content"]')).toHaveCount(0);
+    await expect(app.locator('#camp-card .card-h .pill.warn')).toHaveText('no product');
+    expect(await app.evaluate(() => campDraft.plans.flatMap((p, i) => planMissing(p, i).map(x => x.t)))).toEqual(['Order: no product chosen']);
+    await app.locator('[data-ord="product"]').selectOption({ index: 1 });
+    await expect(app.locator('#camp-card .card-h .pill.ok')).toHaveText('order ready');
+    await app.locator('[data-ord="dtype"]').selectOption('pct');
+    await expect(app.locator('#camp-card .card-h .pill.warn')).toHaveText('discount incomplete');
+    await app.locator('[data-ord="dval"]').fill('20');
+    await expect(app.locator('#camp-card .card-h .pill.ok')).toHaveText('order ready');
+    await expect(app.locator('#pv-0')).toContainText('20% off');
+    await expect(app.locator('#pv-0')).toContainText('No message is sent');
+    // The schedule covers the order, and Summary reads it back.
+    await app.evaluate(() => { campStep = 5; renderCampaigns(); });
+    await expect(app.locator('#camp-ordnote')).toBeVisible();
+    await app.evaluate(() => { campStep = 7; renderCampaigns(); });
+    await expect(app.locator('#camp-card dl.kv').last()).toContainText('20% off');
+  });
+
+  test('the Offer step shows each offer\'s benefit (C32)', async ({ app }) => {
+    await openNewCampaign(app);
+    await app.evaluate(() => { campStep = 2; renderCampaigns(); });
+    const manual = app.locator('#camp-card [data-strat="Manual"]');
+    if (await manual.count()) await manual.click();
+    await app.locator('#of-add').click();
+    await expect(app.locator('#camp-card th', { hasText: 'Benefit' })).toBeVisible();
+    await expect(app.locator('#camp-card td[data-benefit]')).toHaveText('+10% top-up bonus · 7 days');
+  });
+
   test('stop and delete from the list; approval before the start date waits (C27)', async ({ app }) => {
     await app.locator('.nav button[data-view="campaigns"]').click();
     // A marketer sees Stop disabled, and can delete a draft.

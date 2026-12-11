@@ -291,7 +291,7 @@ look at the campaign — five for an Information campaign, which has no offer:
 | Info | the campaign has a name, a start and end, and at least one channel |
 | Targeting | at least one segment is included and the target has customers left |
 | Offer | an offer is added, or Next Best Offer is chosen |
-| Channel & content | every required slot of every channel is written — for variant B too when A/B is on |
+| Channel & content | every required slot of every channel is written — for variant B too when A/B is on; the Order channel needs its product (and the discount value, if it has a discount) |
 | Communication rules | you chose *Apply the standard rules* or *Customise* |
 | Schedule | you chose *Run now*, or *Schedule* with its date and time |
 
@@ -339,15 +339,18 @@ them?*, *Set the ground rules*, *When will it go out?*, *Send it for approval*,
 Name (required — Next will refuse without it), start and end, control group,
 and program. The goal is not asked again here — it is the chip in the header.
 
-**Channels** are in two groups:
+**Channels** are in three groups:
 
-- **Push — we send to the customer.** SMS, MMS, e-mail, mobile/web push,
-  telemarketing. One schedule for all of them.
+- **Push — we send to the customer.** SMS, MMS, e-mail, WhatsApp, mobile/web
+  push, telemarketing. One schedule for all of them.
 - **Pull — shown when the customer comes.** In-app card, self-care banner,
   chatbot. Nothing is sent; **Priority** decides which campaign wins the slot.
+- **Action — done for the customer, no message.** **Order**: the campaign
+  places an order for a product, with or without a discount. Nothing is written
+  or sent.
 
-A campaign can use channels from one group or from both. Click a channel chip
-to toggle it.
+A campaign can use channels from any of the groups together. Click a channel
+chip to toggle it.
 
 **Tags** — type a tag and press Enter; up to ten per campaign. × removes one.
 The campaign list filters on them (Advanced filters › Tag).
@@ -371,7 +374,9 @@ in the list.
 #### 3 · Offer / NBO
 
 Name the offers, or set the strategy to **NBO** and let Next Best Offer decide.
-Optionally attach a promo code. Skipped for Information campaigns.
+The table shows each offer's **Benefit** — its discount, bonus or gift, as
+defined on the offer; you do not choose a benefit separately. Optionally attach
+a promo code. Skipped for Information campaigns.
 
 #### 4 · Channel & content
 
@@ -389,6 +394,12 @@ One card per channel you picked. For each:
 6. **Send test** on the card opens the test send with this channel's surface
    highlighted — see **Send a test** below.
 
+The **Order** card is different: it has no template, no text and no preview
+of a message. Choose the **Product** (required) and the **Discount** — *No
+discount*, *Percent off* or *Fixed amount off*, with its value. The box beside
+it says what will happen. The order is placed on the campaign's schedule; add a
+sending channel if the customer should also be told.
+
 Under **Variants**, **A/B test** and **Dynamic by column** are independent
 switches — you can use either, both, or neither. A/B adds a second set of
 slots and the share each variant gets.
@@ -400,7 +411,7 @@ to one test recipient and shows what they receive, side by side:
 
 | Surface | What you see |
 | --- | --- |
-| Messages | the SMS, Interactive SMS or MMS on a phone |
+| Messages | the SMS, Interactive SMS, MMS or WhatsApp message on a phone |
 | Mobile push & app | the push notification on the lock screen, or the in-app card |
 | Email | the inbox with the new mail, opened below it |
 | Website | the self-care site the customer signs in to, with **Offers for you** |

@@ -49,7 +49,7 @@ Olgay Bey, then the customer.
   `campReady()` (`campStepperHtml`, refreshed in place by `campStepSync`). Campaign types are
   `Offer`, `Information` (never "Info" — that is the step), `Loyalty` and `Universal` (C25: the goal
   pre-fills the type, `#camp-typechip` changes it, only Information skips Offer — `campOffers`; Universal skips Targeting — `campSkip`, C26); a campaign may mix push and pull
-  channels (C23) and on the creation screen only the name is required (C24); the goal is a header chip
+  channels (C23), and the Order channel is a third kind, `action`, with a product and a discount instead of content (`ordOf`, C31); on the creation screen only the name is required (C24); the goal is a header chip
   (`#camp-goalchip`), not a form field.
   Readiness is "ready to submit" (six items, five for Information); approval is a state
   (`campApproval`), not an item. Rules and Schedule need an explicit choice (`rulesMode`,
