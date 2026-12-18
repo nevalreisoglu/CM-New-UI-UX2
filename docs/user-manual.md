@@ -907,8 +907,8 @@ branching rule skipped.
   - **Segment groups** — the same list as **Segments › Groups**; **+ New group**,
     edit, and delete when a group is empty.
 - **Datamart** — the data catalogue. See **Datamarts (admin)** above.
-- **Release & licences** — version, environment and licence information, and
-  the role and permission presets.
+- **Release & licences** — version and environment information, and the role
+  and permission presets.
 
 ---
 

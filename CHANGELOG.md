@@ -11,7 +11,7 @@ Version numbers follow the published artifact versions.
 - **Parameters rebuilt** as five sections with a working menu: Campaign form · Templates · Communication rules · Channels & senders · Segment groups.
 - **Campaign types**: Event and Survey are types again (six in all) and every type shows all eight steps; a type only makes a step optional. Event campaigns can go out *when an event happens*; Survey campaigns need a survey on a channel.
 - Tests: new specs for the template dialog, the category switches, the types and the Parameters sections; the assistant specs are replaced; the brand audit drops the two removed pages.
-- **Release & licences stays** in every release (X14).
+- **Release & licences stays** in every release (X14); its third-party components table and the Stripo editor button are removed.
 - Not built, waiting for a decision: the Journey Builder / Monitor changes, and the UX approach for Segmentation, Survey, Getting started and the User manual.
 
 ## v76 — 11 Dec 2026

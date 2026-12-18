@@ -1506,12 +1506,6 @@ i.pro,.tb .tc i.pro{background:var(--ok)} i.pas,.tb .tc i.pas{background:#9595B0
             <div class="stat"><div class="l">Environment</div><div class="v" style="font-size:16px">Demo · EU-1</div><div class="s">no messages are sent from here</div></div>
             <div class="stat"><div class="l">Journey Studio</div><div class="v" style="font-size:16px">2.0</div><div class="s">UX/UI redesign track</div></div>
           </div>
-          <div class="h4">Third-party components</div>
-          <div class="padx"><table class="tbl"><thead><tr><th>Component</th><th>Used for</th><th>Licence</th><th>Status</th><th>Decision</th></tr></thead><tbody>
-            <tr><td><b>AG Grid</b></td><td>Data grids (Datamart, lists)</td><td>Enterprise (dev licence)</td><td><span class="pill warn">licence ending</span></td><td>Move to Community edition; grid styling and export to be re-done on our side.</td></tr>
-            <tr><td><b>Stripo</b></td><td>E-mail template editor</td><td>Free tier · one account per customer · ~100 templates per account</td><td><span class="pill ok">branding removed</span></td><td>Enterprise (~1,200 USD/yr) optional in the licence model. Decide in ~6 months: keep, Figma import, or AI-generated content.</td></tr>
-            <tr><td><b>LimeSurvey</b></td><td>Survey channel</td><td>Per customer</td><td><span class="pill">in review</span></td><td>No survey demand in recent RFPs; hidden from Templates. Check contract scope of the customer that renewed before retiring.</td></tr>
-          </tbody></table></div>
         </div>
         <aside class="card panel">
           <div class="ph"><h3>Role &amp; permission presets</h3></div>
@@ -2451,8 +2445,8 @@ branching rule skipped.
   - **Segment groups** — the same list as **Segments › Groups**; **+ New group**,
     edit, and delete when a group is empty.
 - **Datamart** — the data catalogue. See **Datamarts (admin)** above.
-- **Release & licences** — version, environment and licence information, and
-  the role and permission presets.
+- **Release & licences** — version and environment information, and the role
+  and permission presets.
 
 ---
 
@@ -4849,7 +4843,7 @@ function renderCtEditor(card){
           <div class="fld"><label class="req">Template name ${tip('How marketers see it in the design dropdown of the content step.')}</label><input id="ct-name-in" data-k="name" value="${esc(d.name)}" placeholder="${chn.n} design name"></div>
           <div class="fld"><label>Status</label><select data-k="status"><option ${d.status==='Draft'?'selected':''}>Draft</option><option ${d.status==='Active'?'selected':''}>Active</option></select></div>
           <div class="fld span2"><label>Description ${tip('One line on when to use this design.')}</label><input data-k="desc" value="${esc(d.desc||'')}"></div>
-          ${d.ch==='email'?`<div class="fld"><label>Layout ${tip('The block structure of the mail. The Stripo editor opens here in the product.')}</label><select data-k="layout"><option value="hero" ${d.layout==='hero'?'selected':''}>Hero block + button</option><option value="plain" ${d.layout==='plain'?'selected':''}>Plain letter (no hero)</option><option value="promo" ${d.layout==='promo'?'selected':''}>Promo — image + benefits</option></select></div><div class="fld"><label>Editor</label><button class="btn sm outline" disabled title="Concept — opens the block editor">Open in block editor (Stripo)</button></div>`:''}
+          ${d.ch==='email'?`<div class="fld"><label>Layout ${tip('The block structure of the mail.')}</label><select data-k="layout"><option value="hero" ${d.layout==='hero'?'selected':''}>Hero block + button</option><option value="plain" ${d.layout==='plain'?'selected':''}>Plain letter (no hero)</option><option value="promo" ${d.layout==='promo'?'selected':''}>Promo — image + benefits</option></select></div>`:''}
           <div class="fld span2"><label>Fixed blocks ${tip('Brand elements every message on this template carries. Marketers cannot change them.')}</label><input data-k="fixed" value="${esc((d.fixed||[]).join(', '))}" placeholder="e.g. Brand header, Legal footer"></div>
           <div class="fld span2"><label>Slots the marketer fills ${tip('Fixed per channel in this release; the content step shows one field per slot.')}</label><div class="chips" style="padding-top:4px">${slotsFor(d.ch).map(([k,l,kind])=>`<span class="chip">${l}<span style="color:var(--ink-3)"> · ${kind==='text'?'multi-line':'one line'}</span></span>`).join('')}</div></div>
           <div class="fld"><label class="ck"><input type="checkbox" data-k="dflt" ${d.dflt?'checked':''}> Default for ${chn.n} ${tip('Pre-selected when a marketer adds this channel to a campaign.')}</label></div>
