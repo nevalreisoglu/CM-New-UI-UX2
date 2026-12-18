@@ -49,7 +49,7 @@ test.describe('navigation', () => {
     }
   });
 
-  test('Decision API is gone; Templates is a page under Audience & content (X13, T5)', async ({ app }) => {
+  test('Decision API is gone; there is no Templates page (X13, T6)', async ({ app }) => {
     await app.selectOption('#role-sel', 'admin');
     await expect(app.locator('.nav button[data-view="api"], #view-api, .nav button[data-view="content"], #view-content')).toHaveCount(0);
     await expect(app.locator('.nav')).not.toContainText('Decision API');
@@ -63,18 +63,8 @@ test.describe('navigation', () => {
     }
     await app.locator('#par-subnav button[data-sec="chan"]').click();
     await expect(app.locator('#par-ch-table')).not.toContainText('Decision API');
-    // Templates: its own page, for marketers and admins only.
-    for (const [role, shown] of [['admin', true], ['marketer', true], ['approver', false], ['cmo', false]]) {
-      await app.selectOption('#role-sel', role);
-      const b = app.locator('.nav button[data-view="templates"]');
-      if (shown) await expect(b).toBeVisible(); else await expect(b).toBeHidden();
-    }
-    await app.selectOption('#role-sel', 'marketer');
-    await app.locator('.nav button[data-view="templates"]').click();
-    await expect(app.locator('#view-templates #par-tpl tbody tr').first()).toBeVisible();
-    await app.locator('#par-tpl-new').click();
-    await expect(app.locator('#tpl-dlg')).toBeVisible();
-    await app.keyboard.press('Escape');
+    // No Templates page: templates are created and edited inside the campaign (T6).
+    await expect(app.locator('.nav button[data-view="templates"]')).toHaveCount(0);
   });
 
   test('the burger collapses the menu to an icon rail and back', async ({ app }) => {

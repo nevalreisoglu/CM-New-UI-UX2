@@ -49,7 +49,6 @@ const SHOTS = [
     await app.locator('.nav button[data-view="surveys"]').click();
     await app.evaluate(() => SRVX.open('SRV-01'));
   }],
-  ['templates', 'marketer', async (app) => app.locator('.nav button[data-view="templates"]').click()],
   ['parameters', 'admin', async (app) => app.locator('.nav button[data-view="parameters"]').click()],
   ['dashboard-cmo', 'cmo', async (app) => app.locator('.nav button[data-view="dashboard"]').click()],
   ['dashboard-campaign-detail', 'cmo', async (app) => {

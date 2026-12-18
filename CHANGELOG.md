@@ -2,6 +2,9 @@
 
 Version numbers follow the published artifact versions.
 
+## v80 — 18 Dec 2026
+**Templates page removed** (decision T6). Templates are created (**+ New template**) and changed (**Edit** beside the list) in a campaign's Channel & content step; the menu entry, the page and the admin-tour step are gone.
+
 ## v79 — 18 Dec 2026
 **Email designer** (decision E1). The e-mail card of a campaign's *Channel & content* step has **Open email designer**: the current ECM's e-mail editor, full screen — Subject and Preheader with counters, the inbox line, **Design** (blocks by drag or click: saved blocks, layouts, basic and rich content; block and email settings), **Code** (JSON editable, MJML and HTML generated, live preview), **Preview** (eight screen sizes, rotate, zoom), **Templates** (gallery with starters, *Use template*, *Save as template*) and **Brand kit** (header and footer pairs). Blocks bound to slots keep the card's fields and the design in step; the card preview, Send test and readiness follow a saved design. Tests: `tests/specs/emaildesigner.spec.js`; the brand audit adds four designer states.
 

@@ -39,7 +39,7 @@ Olgay Bey, then the customer.
 
 - **Views** are switched by `data-view` on the left nav: `dashboard`, `programs`,
   `campaigns`, `journeys`, `monitor`, `segmentation`, `surveys`, `offers`, `reports`,
-  `opsan` (Operation analysis), `policies`, `templates`, `parameters`, `about`. There is no Decision API page (X13); Templates is a page under Audience & content for marketers and admins (`renderTemplates`, T5).
+  `opsan` (Operation analysis), `policies`, `parameters`, `about`. There is no Decision API page (X13); there is no Templates page either (T6): templates are created and edited inside the campaign.
   Parameters is four sections, one shown at a time (`parSec`, `parGo`, `#par-subnav [data-sec]`, P3); Category and Sub Category are `CAMP_CFG` switches (`cfgCat`, `cfgSub`, C39). Each has a `render<View>()` function.
 - **Roles** — `marketer`, `approver`, `admin`, `cmo` — are applied by `applyRole()`
   reading `data-roles` attributes. Every new screen or control must declare its roles.
@@ -56,7 +56,7 @@ Olgay Bey, then the customer.
   (`campApproval`), not an item. Rules and Schedule need an explicit choice (`rulesMode`,
   `sched.trigger`), never a default. There is no readiness side panel.
 - **Templates vs content**: `SLOT_DEFS` / `TEMPLATES` define the *design* (slot structure per channel; created with
-  `tplDlg` from *+ New template* in Channel & content or on the Templates page, which lists them all, T4, T5). `CONTENT_ITEMS` and the per-delivery slot values are the
+  `tplDlg` from *+ New template* in Channel & content and *Edit* beside the list, T4, T6). `CONTENT_ITEMS` and the per-delivery slot values are the
   *text*. `tplFor` / `slotsFor` / `planPreviewHtml` bind them.
 - **Email designer** (`emlOpen`, `#eml-dlg`, state `EM`, classes `emx-*`, E1): opened from the e-mail card of Channel & content
   (`[data-emldes]`); a saved design is `plan.design` (rows › cells › blocks, `emlBodyHtml` renders it everywhere); a block's `bind`

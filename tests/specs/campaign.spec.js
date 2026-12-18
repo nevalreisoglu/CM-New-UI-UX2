@@ -575,12 +575,10 @@ test.describe('campaign wizard', () => {
     await app.locator('#camp-card [data-tplnew]').first().click();
     await app.keyboard.press('Escape');
     await expect(app.locator('#tpl-dlg')).toHaveCount(0);
-    // The Templates page (Audience & content, T5) lists it — for the marketer too.
-    await app.locator('.nav button[data-view="templates"]').click();
-    await expect(app.locator('#crumb')).toContainText('Templates');
-    await expect(app.locator('#par-tpl')).toContainText('Autumn push design');
-    await app.locator('#par-tpl [data-tedit="TPL-EML-1"]').click();
-    await expect(app.locator('#tpl-dlg h2')).toContainText('Edit Email template');
+    // Edit beside the list opens the chosen design in the same dialog (T6).
+    await app.locator('#camp-card [data-tpledit]').first().click();
+    await expect(app.locator('#tpl-dlg h2')).toContainText('Edit');
+    await expect(app.locator('#ct-name-in')).toHaveValue('Autumn push design');
     await app.locator('#ct-back').click();
   });
 
