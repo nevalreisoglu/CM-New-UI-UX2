@@ -37,10 +37,10 @@ test.describe('test send', () => {
     await expect(app.locator('#ts-log')).toContainText('Messages ✓');
   });
 
-  test('an Information campaign puts nothing on the website', async ({ app }) => {
+  test('an Information campaign without an offer puts nothing on the website', async ({ app }) => {
     await openCampaign(app, '435');
     await app.locator('#camp-testsend').click();
-    await expect(surf(app, 'web').locator('.ts-st')).toContainText('Information campaign shows nothing on the website');
+    await expect(surf(app, 'web').locator('.ts-st')).toContainText('This Information campaign has no offer, so it shows nothing on the website');
   });
 
   test('a plan card opens the test send on its own channel', async ({ app }) => {

@@ -93,7 +93,7 @@ test.describe('campaign creation screen', () => {
   test('the campaign type can be chosen on the creation screen and changed in the header (C25)', async ({ app }) => {
     await app.locator('.nav button[data-view="campaigns"]').click();
     await app.locator('#camp-new').click();
-    await expect(app.locator('#camp-card [data-cctype]')).toHaveText([/^Offer/, /^Information/, /^Loyalty/, /^Universal/]);
+    await expect(app.locator('#camp-card [data-cctype]')).toHaveText([/^Offer/, /^Information/, /^Loyalty/, /^Universal/, /^Event/, /^Survey/]);
     await expect(app.locator('#camp-card [data-cctype].on')).toHaveCount(0);
     // A goal suggests the type…
     await app.locator('#camp-card [data-obj="Informational"]').click();
@@ -106,35 +106,41 @@ test.describe('campaign creation screen', () => {
     await app.locator('#cc-start').click();
     await expect(app.locator('#camp-typechip')).toHaveText('Loyalty');
     await expect(app.locator('#camp-goalchip')).toHaveText(/Goal: Retention/);
-    // Loyalty keeps every step; Information drops Offer, Universal drops Targeting.
+    // Every type keeps every step (C38); the type only changes what is required.
     await expect(app.locator('#camp-card .stepper button:visible')).toHaveCount(8);
     await app.locator('#camp-typechip').click();
-    await expect(app.locator('#camp-typepop [data-ctype]')).toHaveCount(4);
+    await expect(app.locator('#camp-typepop [data-ctype]')).toHaveCount(6);
     await app.locator('#camp-typepop [data-ctype="Information"]').click();
     await expect(app.locator('#camp-typechip')).toHaveText('Information');
-    await expect(app.locator('#camp-card .stepper button:visible')).toHaveCount(7);
+    await expect(app.locator('#camp-card .stepper button:visible')).toHaveCount(8);
+    await expect(app.locator('#camp-card .stepper .spos')).toContainText('of 5');
     await app.locator('#camp-typechip').click();
     await app.locator('#camp-typepop [data-ctype="Universal"]').click();
-    await expect(app.locator('#camp-card .stepper button:visible')).toHaveCount(7);
-    // The list's Type filter offers the four types.
+    await expect(app.locator('#camp-card .stepper button:visible')).toHaveCount(8);
+    // The list's Type filter offers the six types.
     await app.locator('#camp-back').click();
-    for (const t of ['Offer', 'Information', 'Loyalty', 'Universal']) await expect(app.locator('#camp-card .chipbar').first()).toContainText(t);
+    for (const t of ['Offer', 'Information', 'Loyalty', 'Universal', 'Event', 'Survey']) await expect(app.locator('#camp-card .chipbar').first()).toContainText(t);
   });
 
-  test('a Universal campaign has no Targeting step and reaches everyone (C26)', async ({ app }) => {
+  test('a Universal campaign reaches everyone unless a segment narrows it (C38)', async ({ app }) => {
     await app.locator('.nav button[data-view="campaigns"]').click();
     await app.locator('#camp-new').click();
     await app.locator('#cc-name').fill('Everyone hears it');
     await app.locator('#camp-card [data-cctype="Universal"]').click();
     await app.locator('#cc-start').click();
-    await expect(app.locator('#camp-card .stepper button:visible')).toHaveCount(7);
-    await expect(app.locator('#camp-card .stepper button:visible', { hasText: 'Targeting' })).toHaveCount(0);
+    await expect(app.locator('#camp-card .stepper button:visible')).toHaveCount(8);
     await expect(app.locator('#camp-card .stepper .spos')).toContainText('of 5');
-    // Next goes from Info straight to Offer.
+    // Targeting is shown, and says it is optional.
     await app.locator('#camp-next').click();
-    await expect(app.locator('#camp-card .stepper button.on')).toContainText('Offer');
+    await expect(app.locator('#camp-card .stepper button.on')).toContainText('Targeting');
+    await expect(app.locator('#camp-optnote')).toContainText('reaches every customer');
     const all = await app.evaluate(() => campAudience(campDraft).count);
     expect(all).toBeGreaterThan(20);
+    // A segment narrows it, and the step turns green.
+    await app.locator('#camp-card [data-tgadd][data-mode="Include"]').first().click();
+    const some = await app.evaluate(() => campAudience(campDraft).count);
+    expect(some).toBeLessThan(all);
+    await expect(app.locator('#camp-card .stepper button[data-step="1"]')).toHaveClass(/done/);
     // Back to Offer type: Targeting returns.
     await app.locator('#camp-typechip').click();
     await app.locator('#camp-typepop [data-ctype="Offer"]').click();
@@ -377,7 +383,7 @@ test.describe('campaign wizard', () => {
     await expect(rows.first()).toContainText('Win-back 20% discount');
   });
 
-  test('a new campaign shows eight steps; an Information campaign skips Offer and shows seven', async ({ app }) => {
+  test('every campaign type shows eight steps; the offer is optional for an Information campaign (C38)', async ({ app }) => {
     await openNewCampaign(app);
     const stepper = app.locator('#camp-card .stepper button');
     // Skip — go straight to the form: no goal yet.
@@ -391,17 +397,22 @@ test.describe('campaign wizard', () => {
     await expect(stepper.nth(2)).toBeEnabled();
     await expect(app.locator('#camp-card .stepper')).toContainText('Step 1 of 8');
 
-    // An Information campaign has nothing to offer: the step leaves the path and the
-    // connector runs from Targeting straight to Channel & content.
+    // An Information campaign keeps the Offer step; it is optional and not counted.
     await pickGoal(app, 'Informational');
     await expect(app.locator('#camp-card .typechip')).toHaveText('Information');
     const offer = stepper.nth(2);
-    await expect(offer).toBeHidden();
-    await expect(offer).toBeDisabled();
-    await expect(offer).toHaveAttribute('title', 'Information campaign — no offer');
-    await expect(app.locator('#camp-card .stepper button:visible')).toHaveCount(7);
-    await expect(app.locator('#camp-card .stepper .sconn')).toHaveCount(6);
-    await expect(app.locator('#camp-card .stepper')).toContainText('Step 1 of 7');
+    await expect(offer).toBeVisible();
+    await expect(offer).toBeEnabled();
+    await expect(offer).toHaveAttribute('title', 'Optional for this campaign type');
+    await expect(app.locator('#camp-card .stepper button:visible')).toHaveCount(8);
+    await expect(app.locator('#camp-card .stepper .sconn')).toHaveCount(7);
+    await expect(app.locator('#camp-card .stepper')).toContainText('Step 1 of 8');
+    await expect(app.locator('#camp-card .stepper .spos')).toContainText('of 5');
+    await offer.click();
+    await expect(app.locator('#camp-optnote')).toContainText('does not need an offer');
+    // Visited and left empty, an optional step is not amber.
+    await stepper.nth(0).click();
+    await expect(offer).not.toHaveClass(/todo/);
   });
 
   test('the stepper colours follow readiness, not visits, and never block', async ({ app }) => {
@@ -545,5 +556,95 @@ test.describe('campaign wizard', () => {
     await app.locator('#camp-b4sub [data-goto="0"]').first().click();
     await expect(app.locator('#camp-card .stepper button.on')).toContainText('Info');
     await expect(app.locator('#camp-card input[data-k="name"]')).toBeFocused();
+  });
+
+  test('a template is created from Channel & content and used at once (T4)', async ({ app }) => {
+    await app.locator('.nav button[data-view="campaigns"]').click();
+    await app.locator('#camp-card tr.row[data-id="436"] .lnk').click();
+    await app.locator('#camp-card .stepper button[data-step="3"]').click();
+    await app.locator('#camp-card [data-tplnew]').first().click();
+    await expect(app.locator('#tpl-dlg')).toBeVisible();
+    // The name is required.
+    await app.locator('#ct-save').click();
+    await expect(app.locator('#tpl-dlg')).toBeVisible();
+    await app.locator('#ct-name-in').fill('Autumn push design');
+    await app.locator('#ct-save').click();
+    await expect(app.locator('#tpl-dlg')).toHaveCount(0);
+    await expect(app.locator('#camp-card select[data-pk="content"] option:checked').first()).toHaveText('Autumn push design');
+    // Escape closes the dialog without saving.
+    await app.locator('#camp-card [data-tplnew]').first().click();
+    await app.keyboard.press('Escape');
+    await expect(app.locator('#tpl-dlg')).toHaveCount(0);
+    // There is no Templates page; the list is in Parameters.
+    await expect(app.locator('.nav button[data-view="content"], #view-content')).toHaveCount(0);
+    await setRole(app, 'admin');
+    await app.locator('.nav button[data-view="parameters"]').click();
+    await app.locator('#par-subnav button[data-sec="tpl"]').click();
+    await expect(app.locator('#par-tpl')).toContainText('Autumn push design');
+    await app.locator('#par-tpl [data-tedit="TPL-EML-1"]').click();
+    await expect(app.locator('#tpl-dlg h2')).toContainText('Edit Email template');
+    await app.locator('#ct-back').click();
+  });
+
+  test('Category and Sub Category are switched in Parameters and leave the form, the list and the filter (C39)', async ({ app }) => {
+    const openInfo = async () => { await app.locator('.nav button[data-view="campaigns"]').click(); if (await app.locator('#camp-back').count()) await app.locator('#camp-back').click(); };
+    await app.locator('.nav button[data-view="campaigns"]').click();
+    await expect(app.locator('#camp-card tr.row[data-id="436"]')).toContainText('Upsell › Data add-on');
+    await app.locator('#camp-card tr.row[data-id="436"] .lnk').click();
+    await expect(app.locator('#camp-card select[data-catk="category"]')).toHaveValue('Upsell');
+    await expect(app.locator('#camp-card select[data-catk="sub"]')).toHaveValue('Data add-on');
+    // Another category brings its own sub categories.
+    await app.locator('#camp-card select[data-catk="category"]').selectOption('Retention');
+    await expect(app.locator('#camp-card select[data-catk="sub"]')).toHaveValue('Package renewal');
+    await app.locator('#camp-card select[data-catk="category"]').selectOption('Upsell');
+    // Sub Category off: one level everywhere.
+    await setRole(app, 'admin');
+    await app.locator('.nav button[data-view="parameters"]').click();
+    await app.locator('#par-cfg input[data-cfg="subcategory"]').uncheck();
+    await openInfo();
+    await expect(app.locator('#camp-card tr.row[data-id="436"]')).toContainText('Upsell');
+    await expect(app.locator('#camp-card tr.row[data-id="436"]')).not.toContainText('›');
+    // Category off: gone from the list, the filter and the form.
+    await app.locator('.nav button[data-view="parameters"]').click();
+    await app.locator('#par-cfg input[data-cfg="category"]').uncheck();
+    await expect(app.locator('#par-cfg input[data-cfg="subcategory"]')).toBeDisabled();
+    await expect(app.locator('#par-cats')).toBeEmpty();
+    await openInfo();
+    await expect(app.locator('#camp-card tr.row[data-id="436"]')).not.toContainText('Upsell');
+    await app.locator('#camp-adv').click();
+    await expect(app.locator('#camp-card select[data-f="category"]')).toHaveCount(0);
+    await app.locator('#camp-card tr.row[data-id="436"] .lnk').click();
+    await expect(app.locator('#camp-card select[data-catk]')).toHaveCount(0);
+  });
+
+  test('Event and Survey are campaign types with their own requirement (C38)', async ({ app }) => {
+    // The seeded Event and Survey campaigns keep their type.
+    await app.locator('.nav button[data-view="campaigns"]').click();
+    await expect(app.locator('#camp-card tr.row[data-id="434"] .typechip')).toHaveText('Event');
+    expect(await app.evaluate(() => CAMPAIGNS.find((c) => c.id === '2511').type)).toBe('Survey');
+    // Event: the Schedule step offers the event trigger and asks for the event.
+    await app.locator('#camp-new').click();
+    await app.locator('#cc-name').fill('Balance low nudge');
+    await app.locator('#camp-card [data-cctype="Event"]').click();
+    await app.locator('#cc-start').click();
+    await expect(app.locator('#camp-card .stepper button:visible')).toHaveCount(8);
+    await app.locator('#camp-card .stepper button[data-step="5"]').click();
+    await app.locator('#camp-strig [data-strig="Event"]').click();
+    await expect(app.locator('#camp-card .stepper button[data-step="5"]')).not.toHaveClass(/done/);
+    await app.locator('#camp-card select[data-sk="event"]').selectOption({ index: 1 });
+    await expect(app.locator('#camp-card .stepper button[data-step="5"]')).toHaveClass(/done/);
+    // Another type has no event trigger, and the choice is asked again.
+    await app.locator('#camp-typechip').click();
+    await app.locator('#camp-typepop [data-ctype="Survey"]').click();
+    await expect(app.locator('#camp-strig [data-strig]')).toHaveCount(2);
+    await expect(app.locator('#camp-strig [data-strig].on')).toHaveCount(0);
+    // Survey: a channel must carry a survey.
+    await app.locator('#camp-card .stepper button[data-step="0"]').click();
+    await app.locator('#camp-card .chsel button', { hasText: /^SMS/ }).first().click();
+    const miss = () => app.evaluate(() => campReady(campDraft).missing.map((m) => m.t));
+    expect(await miss()).toContain('Survey campaign: attach a survey to a channel');
+    await app.locator('#camp-card .stepper button[data-step="3"]').click();
+    await app.locator('#camp-card select[data-pk="survey"]').selectOption({ index: 1 });
+    expect(await miss()).not.toContain('Survey campaign: attach a survey to a channel');
   });
 });

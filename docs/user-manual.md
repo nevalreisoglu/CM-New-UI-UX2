@@ -26,7 +26,7 @@ tooltips, so nothing becomes unidentifiable.
 | --- | --- |
 | Marketer | Dashboard, Getting started, Program, Campaign, Journey Builder, Segments, Surveys, Reports, Operation analysis, Journey Monitor |
 | Approver | Dashboard, Getting started, Program, Campaign, Journey Builder, Reports, Operation analysis, Journey Monitor — no Segments or Surveys — plus the approve / activate and pause / resume actions |
-| Admin | Everything the marketer sees, plus Decision API, Datamart, Templates (design), Parameters and Release & licences |
+| Admin | Everything the marketer sees, plus Datamart, Parameters and Release & licences |
 | CMO / Executive | Dashboard, Getting started, Program, Reports, Journey Monitor |
 
 If you switch to a role that may not see the open page, you are moved to the
@@ -225,7 +225,7 @@ A program is the business initiative campaigns and journeys belong to.
 ## Building a campaign
 
 **Campaign** in the menu opens the **Campaign List**: a search box, **Type**
-chips (All · Offer · Information · Loyalty · Universal), **Status** chips (All · Active · Draft · Pending
+chips (All · Offer · Information · Loyalty · Universal · Event · Survey), **Status** chips (All · Active · Draft · Pending
 approval · Waiting for start date · Stopped · Expired) and **Advanced filters** for category, tag, campaign brand (when
 the admin has turned it on), datamart, delivery status, created by and the
 start and end dates. Each row shows how ready the campaign is to submit as a
@@ -252,14 +252,13 @@ that day, then **Active**. **+ New campaign** starts a new one.
 2. **What is it for?** — optional. Pick one objective card: Acquisition, Upsell /
    Cross-sell, Retention, Winback or Informational; click it again to clear it.
    Without a goal the header reads **Set goal** until you pick one. The goal decides the
-   campaign type and category for you: Informational is an Information campaign
-   (no Offer step), the other four are Offer campaigns filed under their category.
-   You are not asked for type, category or sub-category again.
-3. **Campaign type** — optional. **Offer**, **Information**, **Loyalty** or
-   **Universal**. Picking a goal selects the type for you; click another card
-   if it should be different. Left empty, the campaign starts as an Offer
-   campaign. An Information campaign has no Offer step; a Universal campaign
-   has no Targeting step, because it is open to every customer.
+   campaign type and category for you: Informational is an Information campaign,
+   the other four are Offer campaigns filed under their category.
+3. **Campaign type** — optional. **Offer**, **Information**, **Loyalty**,
+   **Universal**, **Event** or **Survey**. Picking a goal selects the type for
+   you; click another card if it should be different. Left empty, the campaign
+   starts as an Offer campaign. Every type has all eight steps; the type only
+   changes what is required (see *The eight steps*).
 4. **How will it reach people?** — optional, and nothing is chosen for you.
    **We send it** (push: SMS, e-mail, WhatsApp, push), **The customer sees
    it when they come** (pull: telemarketing, in-app, self-care, chatbot), both, or neither.
@@ -284,7 +283,8 @@ Approval · Summary`
 stops you saving — parts get done by different people on different days.
 
 **Ready to submit** counts the six things you complete before an approver can
-look at the campaign — five for an Information campaign, which has no offer:
+look at the campaign — five when the campaign type makes the offer or the
+target optional:
 
 | Step | Done when |
 | --- | --- |
@@ -316,14 +316,22 @@ clear it. Empty required fields are marked in red once you have left the step
 (or tried to submit), never on first open. *Step n of 8 · Ready to submit: n of
 6* on the right says the same in words.
 
-An **Information** campaign has nothing to offer, so the Offer step leaves the
-path: the stepper shows seven steps and runs from Targeting straight to Channel
-& content, and *Ready to submit* counts five. A **Universal** campaign is open
-to every customer, so its Targeting step leaves the path the same way; global
-exclusion lists still apply.
+**Every campaign type shows all eight steps.** The type changes what a step
+needs:
 
-**The header** shows the status, the campaign type (**Offer**, **Information**,
-**Loyalty** or **Universal**) and the goal — **Goal: Retention**, for example.
+| Type | What is different |
+| --- | --- |
+| Offer, Loyalty | nothing — every step is required |
+| Information | the **Offer** step is optional |
+| Universal | **Targeting** is optional: without a segment it reaches every customer; a segment narrows it. Global exclusion lists always apply |
+| Event | the Offer step is optional, and Schedule has a third choice, **When an event happens**, with the event to pick |
+| Survey | the Offer step is optional, and at least one channel must have a survey attached |
+
+An optional step says so at its top and in its tooltip, is not counted in
+*Ready to submit* (which then reads *n of 5*), never turns amber, and turns
+green once you put something in it.
+
+**The header** shows the status, the campaign type and the goal — **Goal: Retention**, for example.
 Click the type chip to choose another type. Click the goal chip to change the
 goal; a campaign opened with *Skip* reads **Set goal** until you pick one.
 Changing the goal sets the type and category it suggests; the type can then be
@@ -338,6 +346,8 @@ them?*, *Set the ground rules*, *When will it go out?*, *Send it for approval*,
 
 Name (required — Next will refuse without it), start and end, control group,
 and program. The goal is not asked again here — it is the chip in the header.
+**Category** and **Sub Category** are filled from the goal and can be changed;
+they appear only if an admin has left them on in Parameters › Campaign form.
 
 **Channels** are in three groups:
 
@@ -375,7 +385,8 @@ in the list.
 
 Name the offers, or set the strategy to **NBO** and let Next Best Offer decide.
 The table shows each offer's **Benefit** — its discount, bonus or gift, as
-defined on the offer; you do not choose a benefit separately. Skipped for Information campaigns.
+defined on the offer; you do not choose a benefit separately. Optional for Information, Event and
+Survey campaigns.
 
 **Promo code** — with offers you picked yourself, turn the switch on to give
 the customer a code to claim the offer (with Next Best Offer there is none,
@@ -399,7 +410,9 @@ codes in the pool, is listed in *Before you can submit*.
 
 One card per channel you picked. For each:
 
-1. Choose a **template** (the design, with named slots).
+1. Choose a **template** (the design, with named slots), or press
+   **+ New template** beside the list to create one: name it, set its layout
+   and fixed blocks, **Save template**, and it is selected on the card.
 2. Fill the **slots** — subject, headline, body, CTA. The preview beside them
    renders as you type: a phone for SMS and push, a mail frame for e-mail.
 3. The placeholder chips (`{{FIRST_NAME}}` and the like) insert a
@@ -436,7 +449,7 @@ to one test recipient and shows what they receive, side by side:
 The surfaces fill one after another and each says when it was delivered and
 to which number, address or app. A channel the campaign does not use says so.
 An Offer campaign's offer always appears on the website, even when the
-campaign itself sends by SMS; an Information campaign shows nothing there.
+campaign itself sends by SMS; a campaign without an offer shows nothing there.
 
 Pick another **Test recipient** at the top to see the message with their name,
 plan and language — the personalised values are in bold. A recipient without
@@ -461,7 +474,9 @@ lists always apply.
 - **When should it go out?** — **Run now** (once, right after approval) or
   **Schedule**. Neither is preselected, so nothing goes out by accident; the
   step is done once you choose, and for *Schedule* once its date and time are
-  set.
+  set. An **Event** campaign has a third choice, **When an event happens**:
+  pick the event, and each customer in the target gets the message when the
+  event happens to them, between the campaign's start and end date.
 - **Recurrence** — Once, Daily, Weekly, Every 2 weeks or Monthly, with an end
   date or a number of sends, the time of day and, for weekly, the days.
 - **Send time optimization** — let each customer receive it at the hour they
@@ -528,11 +543,6 @@ marked as a category offers a value list.
 
 **Right — audience insight.** Counts and charts that update as you change
 filters: distribution by the columns you filtered, reachability per channel.
-
-**✦ Assistant** opens a dialog. Describe the audience in a sentence —
-*"prepaid customers in Kyiv or Odesa whose package expires in 2 days"* — and
-**Build filters** turns it into filters in the query builder, which you then
-review and edit. Close it with **Close** or **Esc**.
 
 **Preview rows** pulls the matching customer rows. Counts update without it;
 rows need it, because pulling rows on every keystroke would be slow.
@@ -877,25 +887,28 @@ branching rule skipped.
 
 ## Administration (admin role)
 
-- **Templates (design)** — the designs, per channel, with their named slots,
-  and where each template is used. Wording is *not* here; it is written inside
-  each delivery.
-- **Parameters** — one page, top to bottom:
-  - **Segment Groups** — the same list as **Segments › Groups**; **+ New group**,
-    edit, and delete when a group is empty.
-  - **Campaign form** — turn Objective, Description and Campaign Brand
-    (multi-brand) on or off for this customer. Hidden fields keep their default
-    value. Campaign Status and Budget are gone for good.
-  - **Communication rule defaults** — the **campaign pre-sent period** (moved
-    here from the campaign form), the campaign-type overlap and the channel
-    cooldowns every campaign starts with.
+- **Parameters** — a menu of five sections on the left, one shown at a time:
+  - **Campaign form** — turn Objective, Description, Campaign Brand
+    (multi-brand), **Category** and **Sub Category** on or off for this
+    customer. A field that is off is not shown in the campaign form, the
+    campaign list or its filters, and keeps its default value. Sub Category
+    needs Category. Below the switches, **Categories** lists each category
+    with its sub categories; add a category at the bottom, or type a sub
+    category in a row and press Enter.
+  - **Templates** — every template (the design of a channel message), with its
+    slots, where it is used and its status; filter by channel, **Edit**,
+    **Copy** or **+ New template**. Templates have no page of their own:
+    they are created in a campaign's **Channel & content** step and listed
+    here. Wording is *not* in a template; it is written inside each delivery.
+  - **Communication rules** — the **campaign pre-sent period**, the
+    campaign-type overlap and the channel cooldowns every campaign starts with.
   - **Channels & senders** — per channel the sender profile, gateway, maximum
     volume per day and receiver column.
+  - **Segment groups** — the same list as **Segments › Groups**; **+ New group**,
+    edit, and delete when a group is empty.
 - **Datamart** — the data catalogue. See **Datamarts (admin)** above.
 - **Release & licences** — version, environment and licence information, and
   the role and permission presets.
-- **Decision API** (under Operate) — the endpoints channels call, each with a
-  sample request and response for a chosen customer and channel.
 
 ---
 
@@ -909,8 +922,8 @@ branching rule skipped.
   campaigns are in the approval loop: **2004** is waiting for approval and
   **2613** was sent back by the approver, so the dashboard and the approver
   tour have something to show. Every name, number and address is made up.
-- **Esc** closes any dialog: the manual, the execution report, the segment
-  assistant and the Operation analysis side panel.
+- **Esc** closes any dialog: the manual, the execution report, the template
+  dialog and the Operation analysis side panel.
 - *Offers* and *Policies* are hidden from the menu for every role for now. The
   screens are still in the page and can be brought back without rework.
 - The product opens on the **Dashboard**.

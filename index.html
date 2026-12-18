@@ -257,11 +257,6 @@ svg.canvas{display:block;width:100%;height:100%;user-select:none}
 #jtable td:first-child{white-space:nowrap}
 
 /* api */
-.api{display:grid;grid-template-columns:280px 1fr;gap:12px;flex:1;min-height:0;padding:0 20px 16px}
-.api .list{display:flex;flex-direction:column;gap:6px}
-.api .list button{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:5px;padding:9px 11px;display:flex;flex-direction:column;gap:2px}
-.api .list button.active{border-color:var(--cta);background:var(--cta-soft)}
-.api .list .m{font-family:var(--mono);font-size:11px;color:var(--green-ink);font-weight:500}
 pre.code{margin:0;background:var(--brand-navy);color:#E6E6F0;border-radius:6px;padding:12px 14px;font-family:var(--mono);font-size:11.5px;overflow:auto;line-height:1.5}
 /* toast */
 .toast{position:fixed;right:24px;bottom:24px;z-index:60;display:flex;flex-direction:column;gap:8px}
@@ -355,7 +350,7 @@ pre.code{margin:0;background:var(--brand-navy);color:#E6E6F0;border-radius:6px;p
   .app{grid-template-columns:1fr;grid-template-rows:56px auto 1fr auto}
   .nav{flex-direction:row;flex-wrap:wrap;padding:6px 8px;border-right:0;border-bottom:1px solid var(--line)}
   .nav .grp,.nav .foot{display:none}
-  .split,.jb,.api,.grid2{grid-template-columns:1fr}
+  .split,.jb,.grid2{grid-template-columns:1fr}
   .palette{border-right:0;border-bottom:1px solid var(--line);flex-direction:row;flex-wrap:wrap}
   .frow{grid-template-columns:120px 1fr 44px}
   .tright .avatar .n,.proto .pill:last-child{display:none}
@@ -542,11 +537,6 @@ pre.code{margin:0;background:var(--brand-navy);color:#E6E6F0;border-radius:6px;p
 .goalpop button:hover{background:var(--surface-2)}
 .goalpop button.on{background:var(--orange-soft);color:var(--orange-ink);font-weight:600}
 .goalpop button.on small{color:var(--orange-ink);font-weight:400}
-/* assistant */
-.assist{background:var(--orange-soft);border-radius:6px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
-.assist .row{display:flex;gap:6px}
-.assist input{flex:1;border:1px solid var(--sec-light);border-radius:4px;padding:7px 10px;font-size:12.5px;background:#fff}
-.assist small{color:var(--sec-ink);font-size:11px}
 /* readiness / progress layer */
 .ready{border:1px solid var(--line-2);border-radius:6px;padding:10px 12px;background:var(--surface-2);display:flex;flex-direction:column;gap:6px;min-width:230px}
 .ready .t{display:flex;align-items:center;gap:8px;font-weight:600;font-size:12.5px}
@@ -765,9 +755,6 @@ pre.code{margin:0;background:var(--brand-navy);color:#E6E6F0;border-radius:6px;p
 .pill.grey{background:var(--surface-2);color:var(--ink-3);border-color:transparent}
 /* segment editor: result panel only opens after Search; before that the form uses the page alone */
 /* segment workbench: definition left, audience (query + live insight) right */
-.nlrow{display:flex;align-items:center;gap:8px;border:1px solid var(--sec-light);background:var(--orange-soft);border-radius:8px;padding:6px 8px 6px 10px}
-.nlrow .nlk{color:var(--orange-ink);font-size:14px}
-.nlrow input{flex:1;border:0;background:none;font-size:12.5px;min-width:0;outline:0}
 .ins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .ins .tile{background:var(--surface-2);border-radius:6px;padding:9px 12px;min-width:0}
 .ins .tile .l{font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
@@ -1233,10 +1220,8 @@ i.pro,.tb .tc i.pro{background:var(--ok)} i.pas,.tb .tc i.pas{background:#9595B0
     <button data-view="reports" data-roles="marketer approver admin cmo" data-grp="ops"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l4-6 4 3 4-5"/></svg><span class="nl">Reports</span></button>
     <button data-view="opsan" data-roles="marketer approver admin" data-grp="ops"><svg viewBox="0 0 24 24"><path d="M4 6h12M4 11h7M4 16h5"/><circle cx="15.5" cy="14.5" r="3.5"/><path d="M18 17l3 3"/></svg><span class="nl">Operation analysis</span></button>
     <button data-view="monitor" data-roles="marketer approver admin cmo" data-grp="ops"><svg viewBox="0 0 24 24"><path d="M3 20h18M6 17V9M11 17V5M16 17v-7M21 17v-4"/></svg><span class="nl">Journey Monitor</span></button>
-    <button data-view="api" data-roles="admin" data-grp="ops"><svg viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 4l-4 16"/></svg><span class="nl">Decision API</span></button>
     <div class="grp" data-grp="admin">Administration</div>
     <button data-view="datamart" data-roles="admin" data-grp="admin"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 10h16M10 5v14"/></svg><span class="nl">Datamart</span></button>
-    <button data-view="content" data-roles="admin" data-grp="admin"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg><span class="nl">Templates (design)</span></button>
     <button data-view="parameters" data-roles="admin" data-grp="admin"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg><span class="nl">Parameters</span></button>
     <button data-view="about" data-roles="admin" data-grp="admin"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h0M12 11v6"/></svg><span class="nl">Release &amp; licences</span></button>
     <div class="foot" id="nav-foot">Role view hides the pages this role does not use. Admin sees everything.</div>
@@ -1346,7 +1331,7 @@ i.pro,.tb .tc i.pro{background:var(--ok)} i.pas,.tb .tc i.pas{background:#9595B0
               <dt>2. Step</dt><dd>Communication policy — may this outbound go out today, on this channel?</dd>
               <dt>3. Channel</dt><dd>Per-channel control group and region switch.</dd>
               <dt>4. Delivery</dt><dd>Existing ECM rules: consent, overlap, cooldown, pre-sent.</dd>
-              <dt>5. Priority</dt><dd>Customer-level priority rules with a time window, applied before the decision API answers.</dd>
+              <dt>5. Priority</dt><dd>Customer-level priority rules with a time window, applied before an offer is shown.</dd>
             </dl>
             <div class="note">An invitation policy removes the customer from the journey; a communication policy only skips the send and keeps the journey state.</div>
           </div>
@@ -1357,17 +1342,6 @@ i.pro,.tb .tc i.pro{background:var(--ok)} i.pas,.tb .tc i.pas{background:#9595B0
     <!-- CAMPAIGNS -->
     <section class="view" id="view-campaigns">
       <div class="card" id="camp-card" style="flex:1;display:flex;flex-direction:column;min-height:0;overflow:auto"></div>
-    </section>
-
-    <!-- CONTENT -->
-    <section class="view" id="view-content">
-      <div class="split" style="grid-template-columns:200px 1fr">
-        <div class="card" style="overflow:auto;display:flex;flex-direction:column">
-          <div class="card-h" style="padding-bottom:4px"><h2 style="font-size:15px">Templates</h2></div>
-          <div class="subnav" id="ct-subnav"></div>
-        </div>
-        <div class="card" id="ct-card" style="display:flex;flex-direction:column;min-height:0;overflow:auto"></div>
-      </div>
     </section>
 
     <!-- SEGMENTATION -->
@@ -1416,7 +1390,7 @@ i.pro,.tb .tc i.pro{background:var(--ok)} i.pas,.tb .tc i.pas{background:#9595B0
           <select id="seg-method" hidden><option>Dynamic query</option><option>Static (file upload)</option><option>SQL</option></select>
           <div style="flex:1;overflow:auto;padding:12px 20px 8px;display:flex;flex-direction:column;gap:12px">
             <div id="seg-src-query" style="display:flex;flex-direction:column;gap:10px">
-              <div class="row" style="display:flex;align-items:center;gap:10px"><span class="sec" style="margin:0">Filters</span><span style="font-size:11.5px;color:var(--ink-2)">column · operator · value</span><div class="grow" style="flex:1"></div><select id="seg-logic" hidden aria-hidden="true"><option>AND</option><option>OR</option></select><button class="btn sm outline" id="seg-nl-open" title="Concept — describe the audience in a sentence; the assistant proposes filters you then edit">✦ Assistant</button><button class="btn sm outline" id="seg-clear">Clear filters</button></div>
+              <div class="row" style="display:flex;align-items:center;gap:10px"><span class="sec" style="margin:0">Filters</span><span style="font-size:11.5px;color:var(--ink-2)">column · operator · value</span><div class="grow" style="flex:1"></div><select id="seg-logic" hidden aria-hidden="true"><option>AND</option><option>OR</option></select><button class="btn sm outline" id="seg-clear">Clear filters</button></div>
               <div id="seg-filters" style="display:flex;flex-direction:column;gap:6px"></div>
               <div style="display:flex;gap:8px"><button class="btn sm outline" id="seg-add">+ Add filter</button><button class="btn sm outline" id="seg-addgrp" title="A group is a set of filters with its own AND / OR and NOT — e.g. prepaid AND (Kyiv OR Odesa)">+ Add group</button></div>
             </div>
@@ -1481,18 +1455,6 @@ i.pro,.tb .tc i.pro{background:var(--ok)} i.pas,.tb .tc i.pas{background:#9595B0
       </div>
     </section>
 
-    <!-- API -->
-    <section class="view" id="view-api">
-      <div class="card" style="flex:1;display:flex;flex-direction:column;min-height:0">
-        <div class="card-h"><h2>Decision API</h2><p>Contract sketch for channels (app, web selfcare, CSR, USSD) to ask what to show a customer and to report what happened. Responses are generated from the current journey state.</p></div>
-        <div class="toolrow"><label for="api-cust" style="color:var(--ink-2)">Customer</label><select id="api-cust"></select><label for="api-chan" style="color:var(--ink-2)">Channel</label><select id="api-chan"><option>app</option><option>wsc</option><option>csr</option><option>ussd</option></select></div>
-        <div class="api" style="overflow:auto">
-          <div class="list" id="api-list"></div>
-          <pre class="code" id="api-out"></pre>
-        </div>
-      </div>
-    </section>
-
     <!-- REPORTS (concept: flexible dashboard, role based) -->
     <section class="view" id="view-reports"><div class="card" id="rp-card" style="display:flex;flex-direction:column;overflow:auto;flex:1;min-height:0"></div></section>
     <section class="view" id="view-surveys"><div id="srv-card" style="overflow:auto;flex:1;min-height:0"></div></section>
@@ -1503,18 +1465,32 @@ i.pro,.tb .tc i.pro{background:var(--ok)} i.pas,.tb .tc i.pas{background:#9595B0
       <div class="split" style="grid-template-columns:220px 1fr">
         <div class="card" style="overflow:auto;display:flex;flex-direction:column">
           <div class="card-h" style="padding-bottom:4px"><h2 style="font-size:15px">Parameters</h2></div>
-          <div class="subnav" id="par-subnav"><button class="on">Segment Groups</button><button>Execution configuration</button><button>Communication rules</button><button>Channels &amp; senders</button><button>Test users</button><button>Users &amp; roles</button></div>
+          <div class="subnav" id="par-subnav"><button data-sec="form" class="on">Campaign form</button><button data-sec="tpl">Templates</button><button data-sec="rules">Communication rules</button><button data-sec="chan">Channels &amp; senders</button><button data-sec="grp">Segment groups</button></div>
         </div>
         <div class="card" id="par-card" style="display:flex;flex-direction:column;min-height:0;overflow:auto">
-          <div class="card-h"><h2>Segment Groups</h2><div class="grow"></div><button class="btn primary sm" id="par-grp-new" style="white-space:nowrap">+ New group</button><p>Every segment belongs to one group. Groups are created where segments are built — <b>Segments › Groups</b> — and the same list is managed here.</p></div>
-          <div class="padx"><table class="tbl" id="par-grp-table"><thead><tr><th>Group</th><th>Description</th><th>Segments</th><th>Owner</th><th>Actions</th></tr></thead><tbody></tbody></table></div>
-          <div class="h4">Campaign form <span style="font-weight:400;color:var(--ink-2)">— optional Info-step fields, switched per customer / version</span></div>
-          <div class="padx" id="par-cfg" style="padding-top:0"></div>
-          <div class="h4">Communication rule defaults <span style="font-weight:400;color:var(--ink-2)">— applied to every campaign; a campaign only switches a rule on/off in its Communication rules step</span></div>
-          <div class="padx" id="par-rules" style="padding-top:0"></div>
-          <div class="h4">Channels &amp; senders <span style="font-weight:400;color:var(--ink-2)">— sender profile, gateway and receiver defaults live here, not in every campaign</span></div>
-          <div class="padx" style="padding-top:0"><table class="tbl" id="par-ch-table"><thead><tr><th>Channel</th><th>Sender profile</th><th>Gateway</th><th>Max volume / day</th><th>Receiver column</th></tr></thead><tbody></tbody></table>
-          <div class="note" style="margin-top:8px">Changing a sender or gateway here applies to every campaign and journey on that channel. Campaigns only pick the channel; they never ask for gateway or receiver settings again.</div></div>
+          <div class="par-sec" data-sec="form">
+            <div class="card-h"><h2>Campaign form</h2><p>Which optional fields a campaign asks for. Switched per customer; a field that is off is not shown in the form, the campaign list or its filters, and keeps its default value.</p></div>
+            <div class="padx" id="par-cfg" style="padding-top:0"></div>
+            <div id="par-cats"></div>
+          </div>
+          <div class="par-sec" data-sec="tpl" hidden>
+            <div class="card-h"><h2>Templates</h2><div class="grow"></div><select id="par-tpl-ch" aria-label="Channel" style="width:auto"></select><button class="btn primary sm" id="par-tpl-new" style="white-space:nowrap">+ New template</button></div>
+            <div class="hintline"><span class="pill">design only</span><span>A template is the design of a channel message: layout, brand blocks and the slots a campaign fills. Templates are created where they are needed — <b>Campaign › Channel &amp; content › + New template</b> — and all of them are listed here, with where each is used.</span></div>
+            <div class="padx" id="par-tpl" style="padding-top:0"></div>
+          </div>
+          <div class="par-sec" data-sec="rules" hidden>
+            <div class="card-h"><h2>Communication rules</h2><p>The defaults applied to every campaign; a campaign only chooses the standard rules or customises them in its Communication rules step.</p></div>
+            <div class="padx" id="par-rules" style="padding-top:0"></div>
+          </div>
+          <div class="par-sec" data-sec="chan" hidden>
+            <div class="card-h"><h2>Channels &amp; senders</h2><p>Sender profile, gateway and receiver defaults live here, not in every campaign.</p></div>
+            <div class="padx" style="padding-top:0"><table class="tbl" id="par-ch-table"><thead><tr><th>Channel</th><th>Sender profile</th><th>Gateway</th><th>Max volume / day</th><th>Receiver column</th></tr></thead><tbody></tbody></table>
+            <div class="note" style="margin-top:8px">Changing a sender or gateway here applies to every campaign and journey on that channel. Campaigns only pick the channel; they never ask for gateway or receiver settings again.</div></div>
+          </div>
+          <div class="par-sec" data-sec="grp" hidden>
+            <div class="card-h"><h2>Segment groups</h2><div class="grow"></div><button class="btn primary sm" id="par-grp-new" style="white-space:nowrap">+ New group</button><p>Every segment belongs to one group. Groups are created where segments are built — <b>Segments › Groups</b> — and the same list is managed here.</p></div>
+            <div class="padx"><table class="tbl" id="par-grp-table"><thead><tr><th>Group</th><th>Description</th><th>Segments</th><th>Owner</th><th>Actions</th></tr></thead><tbody></tbody></table></div>
+          </div>
         </div>
       </div>
     </section>
@@ -1543,7 +1519,7 @@ i.pro,.tb .tc i.pro{background:var(--ok)} i.pas,.tb .tc i.pas{background:#9595B0
             <dl class="kv">
               <dt>Marketer</dt><dd>Campaign, Journey Builder, Offers, Policies, Segments, Content, Journey Monitor</dd>
               <dt>Approver</dt><dd>Campaign and Journey Builder (approve &amp; activate), Offers, Journey Monitor</dd>
-              <dt>Admin</dt><dd>Everything, plus Datamart, Parameters, Decision API and this page</dd>
+              <dt>Admin</dt><dd>Everything, plus Datamart, Parameters and this page</dd>
               <dt>CMO / Executive</dt><dd>Dashboard, Operation Analysis, Journey Monitor</dd>
             </dl>
             <div class="note">Default presets ship with the product; the customer's admin adjusts them. A user should only see the pages their role uses.</div>
@@ -1594,7 +1570,7 @@ tooltips, so nothing becomes unidentifiable.
 | --- | --- |
 | Marketer | Dashboard, Getting started, Program, Campaign, Journey Builder, Segments, Surveys, Reports, Operation analysis, Journey Monitor |
 | Approver | Dashboard, Getting started, Program, Campaign, Journey Builder, Reports, Operation analysis, Journey Monitor — no Segments or Surveys — plus the approve / activate and pause / resume actions |
-| Admin | Everything the marketer sees, plus Decision API, Datamart, Templates (design), Parameters and Release & licences |
+| Admin | Everything the marketer sees, plus Datamart, Parameters and Release & licences |
 | CMO / Executive | Dashboard, Getting started, Program, Reports, Journey Monitor |
 
 If you switch to a role that may not see the open page, you are moved to the
@@ -1793,7 +1769,7 @@ A program is the business initiative campaigns and journeys belong to.
 ## Building a campaign
 
 **Campaign** in the menu opens the **Campaign List**: a search box, **Type**
-chips (All · Offer · Information · Loyalty · Universal), **Status** chips (All · Active · Draft · Pending
+chips (All · Offer · Information · Loyalty · Universal · Event · Survey), **Status** chips (All · Active · Draft · Pending
 approval · Waiting for start date · Stopped · Expired) and **Advanced filters** for category, tag, campaign brand (when
 the admin has turned it on), datamart, delivery status, created by and the
 start and end dates. Each row shows how ready the campaign is to submit as a
@@ -1820,14 +1796,13 @@ that day, then **Active**. **+ New campaign** starts a new one.
 2. **What is it for?** — optional. Pick one objective card: Acquisition, Upsell /
    Cross-sell, Retention, Winback or Informational; click it again to clear it.
    Without a goal the header reads **Set goal** until you pick one. The goal decides the
-   campaign type and category for you: Informational is an Information campaign
-   (no Offer step), the other four are Offer campaigns filed under their category.
-   You are not asked for type, category or sub-category again.
-3. **Campaign type** — optional. **Offer**, **Information**, **Loyalty** or
-   **Universal**. Picking a goal selects the type for you; click another card
-   if it should be different. Left empty, the campaign starts as an Offer
-   campaign. An Information campaign has no Offer step; a Universal campaign
-   has no Targeting step, because it is open to every customer.
+   campaign type and category for you: Informational is an Information campaign,
+   the other four are Offer campaigns filed under their category.
+3. **Campaign type** — optional. **Offer**, **Information**, **Loyalty**,
+   **Universal**, **Event** or **Survey**. Picking a goal selects the type for
+   you; click another card if it should be different. Left empty, the campaign
+   starts as an Offer campaign. Every type has all eight steps; the type only
+   changes what is required (see *The eight steps*).
 4. **How will it reach people?** — optional, and nothing is chosen for you.
    **We send it** (push: SMS, e-mail, WhatsApp, push), **The customer sees
    it when they come** (pull: telemarketing, in-app, self-care, chatbot), both, or neither.
@@ -1852,7 +1827,8 @@ Approval · Summary`
 stops you saving — parts get done by different people on different days.
 
 **Ready to submit** counts the six things you complete before an approver can
-look at the campaign — five for an Information campaign, which has no offer:
+look at the campaign — five when the campaign type makes the offer or the
+target optional:
 
 | Step | Done when |
 | --- | --- |
@@ -1884,14 +1860,22 @@ clear it. Empty required fields are marked in red once you have left the step
 (or tried to submit), never on first open. *Step n of 8 · Ready to submit: n of
 6* on the right says the same in words.
 
-An **Information** campaign has nothing to offer, so the Offer step leaves the
-path: the stepper shows seven steps and runs from Targeting straight to Channel
-& content, and *Ready to submit* counts five. A **Universal** campaign is open
-to every customer, so its Targeting step leaves the path the same way; global
-exclusion lists still apply.
+**Every campaign type shows all eight steps.** The type changes what a step
+needs:
 
-**The header** shows the status, the campaign type (**Offer**, **Information**,
-**Loyalty** or **Universal**) and the goal — **Goal: Retention**, for example.
+| Type | What is different |
+| --- | --- |
+| Offer, Loyalty | nothing — every step is required |
+| Information | the **Offer** step is optional |
+| Universal | **Targeting** is optional: without a segment it reaches every customer; a segment narrows it. Global exclusion lists always apply |
+| Event | the Offer step is optional, and Schedule has a third choice, **When an event happens**, with the event to pick |
+| Survey | the Offer step is optional, and at least one channel must have a survey attached |
+
+An optional step says so at its top and in its tooltip, is not counted in
+*Ready to submit* (which then reads *n of 5*), never turns amber, and turns
+green once you put something in it.
+
+**The header** shows the status, the campaign type and the goal — **Goal: Retention**, for example.
 Click the type chip to choose another type. Click the goal chip to change the
 goal; a campaign opened with *Skip* reads **Set goal** until you pick one.
 Changing the goal sets the type and category it suggests; the type can then be
@@ -1906,6 +1890,8 @@ them?*, *Set the ground rules*, *When will it go out?*, *Send it for approval*,
 
 Name (required — Next will refuse without it), start and end, control group,
 and program. The goal is not asked again here — it is the chip in the header.
+**Category** and **Sub Category** are filled from the goal and can be changed;
+they appear only if an admin has left them on in Parameters › Campaign form.
 
 **Channels** are in three groups:
 
@@ -1943,7 +1929,8 @@ in the list.
 
 Name the offers, or set the strategy to **NBO** and let Next Best Offer decide.
 The table shows each offer's **Benefit** — its discount, bonus or gift, as
-defined on the offer; you do not choose a benefit separately. Skipped for Information campaigns.
+defined on the offer; you do not choose a benefit separately. Optional for Information, Event and
+Survey campaigns.
 
 **Promo code** — with offers you picked yourself, turn the switch on to give
 the customer a code to claim the offer (with Next Best Offer there is none,
@@ -1967,7 +1954,9 @@ codes in the pool, is listed in *Before you can submit*.
 
 One card per channel you picked. For each:
 
-1. Choose a **template** (the design, with named slots).
+1. Choose a **template** (the design, with named slots), or press
+   **+ New template** beside the list to create one: name it, set its layout
+   and fixed blocks, **Save template**, and it is selected on the card.
 2. Fill the **slots** — subject, headline, body, CTA. The preview beside them
    renders as you type: a phone for SMS and push, a mail frame for e-mail.
 3. The placeholder chips (`{{FIRST_NAME}}` and the like) insert a
@@ -2004,7 +1993,7 @@ to one test recipient and shows what they receive, side by side:
 The surfaces fill one after another and each says when it was delivered and
 to which number, address or app. A channel the campaign does not use says so.
 An Offer campaign's offer always appears on the website, even when the
-campaign itself sends by SMS; an Information campaign shows nothing there.
+campaign itself sends by SMS; a campaign without an offer shows nothing there.
 
 Pick another **Test recipient** at the top to see the message with their name,
 plan and language — the personalised values are in bold. A recipient without
@@ -2029,7 +2018,9 @@ lists always apply.
 - **When should it go out?** — **Run now** (once, right after approval) or
   **Schedule**. Neither is preselected, so nothing goes out by accident; the
   step is done once you choose, and for *Schedule* once its date and time are
-  set.
+  set. An **Event** campaign has a third choice, **When an event happens**:
+  pick the event, and each customer in the target gets the message when the
+  event happens to them, between the campaign's start and end date.
 - **Recurrence** — Once, Daily, Weekly, Every 2 weeks or Monthly, with an end
   date or a number of sends, the time of day and, for weekly, the days.
 - **Send time optimization** — let each customer receive it at the hour they
@@ -2096,11 +2087,6 @@ marked as a category offers a value list.
 
 **Right — audience insight.** Counts and charts that update as you change
 filters: distribution by the columns you filtered, reachability per channel.
-
-**✦ Assistant** opens a dialog. Describe the audience in a sentence —
-*"prepaid customers in Kyiv or Odesa whose package expires in 2 days"* — and
-**Build filters** turns it into filters in the query builder, which you then
-review and edit. Close it with **Close** or **Esc**.
 
 **Preview rows** pulls the matching customer rows. Counts update without it;
 rows need it, because pulling rows on every keystroke would be slow.
@@ -2445,25 +2431,28 @@ branching rule skipped.
 
 ## Administration (admin role)
 
-- **Templates (design)** — the designs, per channel, with their named slots,
-  and where each template is used. Wording is *not* here; it is written inside
-  each delivery.
-- **Parameters** — one page, top to bottom:
-  - **Segment Groups** — the same list as **Segments › Groups**; **+ New group**,
-    edit, and delete when a group is empty.
-  - **Campaign form** — turn Objective, Description and Campaign Brand
-    (multi-brand) on or off for this customer. Hidden fields keep their default
-    value. Campaign Status and Budget are gone for good.
-  - **Communication rule defaults** — the **campaign pre-sent period** (moved
-    here from the campaign form), the campaign-type overlap and the channel
-    cooldowns every campaign starts with.
+- **Parameters** — a menu of five sections on the left, one shown at a time:
+  - **Campaign form** — turn Objective, Description, Campaign Brand
+    (multi-brand), **Category** and **Sub Category** on or off for this
+    customer. A field that is off is not shown in the campaign form, the
+    campaign list or its filters, and keeps its default value. Sub Category
+    needs Category. Below the switches, **Categories** lists each category
+    with its sub categories; add a category at the bottom, or type a sub
+    category in a row and press Enter.
+  - **Templates** — every template (the design of a channel message), with its
+    slots, where it is used and its status; filter by channel, **Edit**,
+    **Copy** or **+ New template**. Templates have no page of their own:
+    they are created in a campaign's **Channel & content** step and listed
+    here. Wording is *not* in a template; it is written inside each delivery.
+  - **Communication rules** — the **campaign pre-sent period**, the
+    campaign-type overlap and the channel cooldowns every campaign starts with.
   - **Channels & senders** — per channel the sender profile, gateway, maximum
     volume per day and receiver column.
+  - **Segment groups** — the same list as **Segments › Groups**; **+ New group**,
+    edit, and delete when a group is empty.
 - **Datamart** — the data catalogue. See **Datamarts (admin)** above.
 - **Release & licences** — version, environment and licence information, and
   the role and permission presets.
-- **Decision API** (under Operate) — the endpoints channels call, each with a
-  sample request and response for a chosen customer and channel.
 
 ---
 
@@ -2477,8 +2466,8 @@ branching rule skipped.
   campaigns are in the approval loop: **2004** is waiting for approval and
   **2613** was sent back by the approver, so the dashboard and the approver
   tour have something to show. Every name, number and address is made up.
-- **Esc** closes any dialog: the manual, the execution report, the segment
-  assistant and the Operation analysis side panel.
+- **Esc** closes any dialog: the manual, the execution report, the template
+  dialog and the Operation analysis side panel.
 - *Offers* and *Policies* are hidden from the menu for every role for now. The
   screens are still in the page and can be brought back without rework.
 - The product opens on the **Dashboard**.
@@ -2487,7 +2476,6 @@ branching rule skipped.
 <!-- MANUAL:END -->
   </script>
 
-  <div class="modal-bg" id="seg-nl-modal" hidden><div class="card modal" style="width:min(640px,92vw)"><div class="ph"><h3>Describe the audience</h3><span class="pill acc">concept</span><div class="grow" style="flex:1"></div><button class="btn sm outline" id="seg-nl-close">Close</button></div><div class="pb" style="padding:8px 20px 18px;display:flex;flex-direction:column;gap:10px"><div class="nlrow"><span class="nlk">✦</span><input id="seg-nl" placeholder="e.g. prepaid customers in Kyiv or Odesa whose package expires in 2 days"></div><small style="color:var(--ink-2)">The assistant turns the sentence into filters in the query builder. You still see and edit every filter; long lists (regions, plans…) become one <b>in</b> filter.</small><div style="display:flex;justify-content:flex-end;gap:8px"><button class="btn primary" id="seg-nl-go">Build filters</button></div></div></div></div>
 <div class="toast" id="toast"></div>
   <div class="modal-bg" id="rep-modal" hidden>
     <div class="modal card">
@@ -3055,8 +3043,8 @@ const CAMPAIGNS = [
   {id:'372',name:'High-Value Gamers Content Plus Value Pack',type:'Offer',status:'Active',category:'Upsell',sub:'Content',label:'ETIYA',program:'',createdBy:DEMO_USERS.analyst2,updatedBy:DEMO_USERS.analyst2,created:'2026-08-06',updated:'2026-08-06',start:'2026-08-10T00:00',end:'2026-10-31T23:59',datamart:'Main DataMart',cg:'No Control Group',presend:'7 days',priority:5,cbd:true,alarms:false,objective:'',desc:'',strategy:'Manual',lists:[{id:'ML-2402',mode:'Include'}],offers:['OFR-1043'],channels:['email'],contents:['EML-212'],sortCol:'',sortDir:''},
   {id:'365',name:'ecm_auto_Campaign20260807478',type:'Information',status:'Expired',category:'Test',sub:'Automation',label:'ETIYA',program:'',createdBy:DEMO_USERS.growth,updatedBy:'',created:'2026-08-07',updated:'2026-08-07',start:'2026-08-07T00:00',end:'2026-08-07T23:59',datamart:'Main DataMart',cg:'No Control Group',presend:'1 day',priority:1,cbd:true,alarms:false,objective:'',desc:'',strategy:'Manual',lists:[],offers:[],channels:['sms'],contents:['SMS-310'],sortCol:'',sortDir:''},
 ];
-const CAMP_TYPES=['Offer','Information','Loyalty','Universal'];
-/* What each campaign type is (decision C25). Only Information has no Offer step. */
+const CAMP_TYPES=['Offer','Information','Loyalty','Universal','Event','Survey'];
+/* What each campaign type is (decisions C25, C38). Every type has every step; a type only changes what is required. */
 /* Promo codes (C35). Three kinds: Personal = a pool of unique single-use codes, one per customer, addressed by its pool
    code; Generic = one code for the whole audience, with an optional usage limit; Hybrid = one campaign code backed by a
    pool of personal codes. The campaign picks one (c.promo = {on, kind, code, valid, qty}); generic codes are managed in a dialog. */
@@ -3099,11 +3087,15 @@ function promoManage(c,done){ let m=document.getElementById('promo-dlg'); if(m) 
       if(!code){ toast('Enter a promo code','The code is required.','bad'); q('#pm-code').focus(); return; } if(!d&&promoDef(code)){ toast('This code exists already',code,'bad'); return; }
       if(d) d.limit=limit; else PROMO_CODES.push({code,kind:'Generic',limit,used:0}); c.promo.code=code; toast('Code saved',code+' · '+(limit==null?'no usage limit':'usage limit '+fmtN(limit)),'ok'); close(); }; };
   document.body.appendChild(m); document.addEventListener('keydown',esc_); m.onclick=e=>{ if(e.target===m) close(); }; draw(); (m.querySelector('#pm-code:not([disabled])')||m.querySelector('#pm-limit')).focus(); }
-const CAMP_TYPE_INFO={Offer:'Carries an offer or a promo code',Information:'Tells customers something — no Offer step',Loyalty:'Rewards existing customers — points, tiers, gifts',Universal:'Open to every customer — no Targeting step'};
-const campOffers=c=>c.type!=='Information';
-/* A Universal campaign has no targeting: it is open to every customer (decision C26). */
+const CAMP_TYPE_INFO={Offer:'Carries an offer or a promo code',Information:'Tells customers something — an offer is optional',Loyalty:'Rewards existing customers — points, tiers, gifts',Universal:'Open to every customer — segments are optional',Event:'Goes out when a business event happens to a customer',Survey:'Asks for feedback — carries a survey'};
+/* campOffers / campTargets say whether the step is REQUIRED for the type (C38). The step itself is always
+   shown: an Information, Event or Survey campaign may carry an offer, a Universal one may be narrowed. */
+const campOffers=c=>!['Information','Event','Survey'].includes(c.type);
 const campTargets=c=>c.type!=='Universal';
-const campSkip=(c,i)=>(i===2&&!campOffers(c))||(i===1&&!campTargets(c));
+const campHasOffer=c=>c.strategy==='NBO'?campOffers(c):(c.offers||[]).length>0;
+const campHasTarget=c=>(c.lists||[]).some(l=>l.mode==='Include');
+const campSkip=(c,i)=>false;
+const a_an=w=>/^[AEIOU]/.test(w)?'An':'A';
 const campFixStep=c=>{ while(campSkip(c,campStep)) campStep++; };
 /* Approved campaigns are Active, or Waiting for start date until their start date comes (decision C27). */
 const campLive=c=>c.status==='Active'||c.status==='Waiting for start date';
@@ -3111,13 +3103,15 @@ const CAMP_TAG_MAX=10;
 const CAMP_CATS={Retention:['Package renewal','Top-up','Assisted','Streaming'],Upsell:['Data add-on','5G','Content'],Onboarding:['Welcome','App adoption'],'Win-back':['Discount'],Experience:['NPS'],Test:['Automation']};
 const CAMP_LABELS=['DEMO-TELCO','ETIYA','B2B','PARTNER'];
 /* meeting 3: optional Info fields are configuration (per customer / version); single-brand customers never see the brand field */
-const CAMP_CFG={objective:true,desc:false,multiBrand:false};
+const CAMP_CFG={objective:true,desc:false,multiBrand:false,category:true,subcategory:true};
+const cfgCat=()=>CAMP_CFG.category, cfgSub=()=>CAMP_CFG.category&&CAMP_CFG.subcategory;
+const catText=c=>cfgCat()?esc(c.category)+(cfgSub()?' › '+esc(c.sub):''):'';
 const CAMP_STATUS_CLS={Active:'ok','Waiting for start date':'acc',Draft:'grey','Pending approval':'warn',Paused:'warn',Expired:'bad',Stopped:'bad',Rejected:'bad',Ended:'grey'};
 const statusPill=st=>`<span class="pill ${CAMP_STATUS_CLS[st]||''}">${st}</span>`;
 const APPROVERS=[DEMO_USERS.approver,DEMO_USERS.approver2,'Marketing lead (any)'];
 /* tooltip helper — every field that needs explaining gets one (meeting 3) */
 const tip=t=>`<span class="tip" data-tip="${esc(t)}">i</span>`;
-const TIPS={goal:'What the campaign is for — chosen when it was created. It sets the campaign type and files it under a category: Informational is an Information campaign with no Offer step, the others are Offer campaigns.',converted:'Customers who took the action the campaign asked for — renewing a package, accepting an offer, buying an upsell. The action is defined per campaign and counted within 7 days of delivery.',name:'Shown in lists, reports and the approver\'s queue. Keep it searchable: what, for whom, when.',id:'Given by the system when the campaign is first saved. Used in reports and the Event DataMart.',type:'Offer = the customer gets an offer or promo code (Offer step). Info = a message only; the Offer step is skipped.',label:'Which brand sends the campaign. Only shown for multi-brand customers (Parameters › Campaign form).',category:'Reporting dimension. Categories are managed in Parameters.',sub:'Second reporting level under the category.',channels:'Pick the channels this campaign sends on. One content per channel is created in Channel & content; push channels share one schedule, pull channels are shown for the whole campaign period.',start:'From this moment the campaign may run. Nothing is sent before it.',end:'After this moment no send happens, even if a schedule is still open.',cg:'A random share of the target is held back and gets nothing, so the effect can be measured. Method and size come from Parameters.',presend:'Days between two sends of this same campaign to one customer.',program:'Optional grouping of campaigns that belong to one business programme.',cbd:'Customer based delivery: one customer gets one send per run, even if several rows match.',alarms:'Get an alarm when a run fails or delivers below the expected volume.',priority:'When several pull campaigns compete for the same slot (app card, WSC banner, chatbot) the higher priority wins. Not used for push sends.',objective:'What the campaign should achieve, in one or two sentences. Shown to the approver.',desc:'Long description for colleagues. Hidden by default (Parameters › Campaign form).',target:'Segments are applied top to bottom: includes add customers, excludes remove them. Global exclusion lists are always applied last.',sortCol:'When a channel has a daily capacity, customers are sent in this order.',template:'The design: layout, brand blocks, fixed elements. Made by the admin under Templates. You write the text into its slots below; the design stays untouched.',variants:'A/B: two texts, a share of the target gets B, the rest gets the winner. Dynamic: the template\'s language / segment variants are picked per customer from a DataMart column.',abSplit:'Share of the target that receives variant B during the test.',dyn:'DataMart column whose value picks the variant at send time.',text:'The message itself. Placeholders like {{FIRST_NAME}} resolve per customer at send time.',override:'Sends to everyone in the target and ignores cooldown, overlap and pre-sent rules. Only for regulatory or service messages.',trigger:'Run now = once, right after approval. Schedule = at the chosen times until the end date.',sto:'Send time optimisation: the AI picks each customer\'s best hour on the day; the time here is the earliest slot.',approver:'Who is asked to approve. The approver sees the summary and this note.',approvalNote:'Tell the approver what to look at: the audience size, the offer, anything unusual.',promo:'The code the customer quotes to claim the offer. Use {{PROMO_CODE}} in the content.'};
+const TIPS={goal:'What the campaign is for — chosen when it was created. It sets the campaign type and files it under a category: Informational is an Information campaign, the others are Offer campaigns.',converted:'Customers who took the action the campaign asked for — renewing a package, accepting an offer, buying an upsell. The action is defined per campaign and counted within 7 days of delivery.',name:'Shown in lists, reports and the approver\'s queue. Keep it searchable: what, for whom, when.',id:'Given by the system when the campaign is first saved. Used in reports and the Event DataMart.',type:'Offer = the customer gets an offer or promo code (Offer step). Info = a message only; the Offer step is skipped.',label:'Which brand sends the campaign. Only shown for multi-brand customers (Parameters › Campaign form).',category:'Reporting dimension, pre-filled from the goal. Categories are managed in Parameters › Campaign form.',sub:'Second reporting level under the category.',channels:'Pick the channels this campaign sends on. One content per channel is created in Channel & content; push channels share one schedule, pull channels are shown for the whole campaign period.',start:'From this moment the campaign may run. Nothing is sent before it.',end:'After this moment no send happens, even if a schedule is still open.',cg:'A random share of the target is held back and gets nothing, so the effect can be measured. Method and size come from Parameters.',presend:'Days between two sends of this same campaign to one customer.',program:'Optional grouping of campaigns that belong to one business programme.',cbd:'Customer based delivery: one customer gets one send per run, even if several rows match.',alarms:'Get an alarm when a run fails or delivers below the expected volume.',priority:'When several pull campaigns compete for the same slot (app card, WSC banner, chatbot) the higher priority wins. Not used for push sends.',objective:'What the campaign should achieve, in one or two sentences. Shown to the approver.',desc:'Long description for colleagues. Hidden by default (Parameters › Campaign form).',target:'Segments are applied top to bottom: includes add customers, excludes remove them. Global exclusion lists are always applied last.',sortCol:'When a channel has a daily capacity, customers are sent in this order.',template:'The design: layout, brand blocks, fixed elements. Pick one, or create one with + New template (all of them are listed in Parameters › Templates). You write the text into its slots below; the design stays untouched.',variants:'A/B: two texts, a share of the target gets B, the rest gets the winner. Dynamic: the template\'s language / segment variants are picked per customer from a DataMart column.',abSplit:'Share of the target that receives variant B during the test.',dyn:'DataMart column whose value picks the variant at send time.',text:'The message itself. Placeholders like {{FIRST_NAME}} resolve per customer at send time.',override:'Sends to everyone in the target and ignores cooldown, overlap and pre-sent rules. Only for regulatory or service messages.',trigger:'Run now = once, right after approval. Schedule = at the chosen times until the end date.',sto:'Send time optimisation: the AI picks each customer\'s best hour on the day; the time here is the earliest slot.',approver:'Who is asked to approve. The approver sees the summary and this note.',approvalNote:'Tell the approver what to look at: the audience size, the offer, anything unusual.',promo:'The code the customer quotes to claim the offer. Use {{PROMO_CODE}} in the content.'};
 /* ---------- PROGRAM = a business initiative: goal, period, owner, its campaigns and journeys, roll-up results. Not a folder of campaign IDs. ---------- */
 const PROGRAMS=[
   {id:'PRG-1',name:'Package renewal',desc:'Keep prepaid customers on a package: reminders before expiry, a renewal offer, a last-day nudge and the app follow-up.',owner:'Felix (CVM)',category:'Retention',start:'2026-09-01',end:'2026-12-31',goal:{metric:'Conversions',target:120},journeys:['JRN-07'],cap:{n:2,per:'week'},report:true,created:'2026-08-20',by:DEMO_USERS.me},
@@ -3132,7 +3126,7 @@ const CAMP_PRESEND=['1 day','3 days','7 days','30 days','60 days','90 days','365
 const RULE_DEFAULTS={presend:'1 day',cooldown:{sms:'1 day',isms:'1 day',mms:'1 day',email:'3 days',whatsapp:'1 day',order:'—',push:'1 day',webpush:'1 day',tm:'7 days',inapp:'—',wsc:'—',chatbot:'—'},overlap:'1 Information · 1 Offer / day'};
 function campAudience(c){
   if(c.eventDriven) return {count:null,inc:0,exc:0};
-  if(c.type==='Universal'){ const ex=new Set(excludedCids(c.channels)); const all=[...new Set(DATAMART_ROWS.map(r=>r.CUSTOMER_ID))]; return {count:all.filter(i=>!ex.has(i)).length,inc:all.length,exc:ex.size}; }
+  if(c.type==='Universal'&&!campHasTarget(c)){ const ex=new Set(excludedCids(c.channels)); const all=[...new Set(DATAMART_ROWS.map(r=>r.CUSTOMER_ID))]; return {count:all.filter(i=>!ex.has(i)).length,inc:all.length,exc:ex.size}; }
   const inc=new Set(), exc=new Set(excludedCids(c.channels));
   (c.lists||[]).forEach(l=>{ const m=MLS.find(x=>x.id===l.id); if(!m) return; const ids=evalML(m).ids; if(l.mode==='Include') ids.forEach(i=>inc.add(i)); else ids.forEach(i=>exc.add(i)); });
   let n=0; inc.forEach(i=>{ if(!exc.has(i)) n++; }); return {count:n,inc:inc.size,exc:exc.size};
@@ -3797,7 +3791,7 @@ function renderNodePanel(){
       +`<dl class="kv"><dt>Catalog</dt><dd class="mono">${esc(o.catalog||'')}</dd><dt>Priority</dt><dd>${o.priority}</dd><dt>Tags</dt><dd>${(o.tags||[]).join(' › ')}</dd><dt>Activation</dt><dd>${esc(o.activation||'')}</dd></dl>`
       +sel('priorityBoost','Priority rule (customer level)',PRIO)+(HIDDEN_VIEWS.has('offers')?'':`<button class="btn sm outline" id="goto-offer">Open offer</button>`); break; }
     case 'nbo': html+=sel('source','Decision source',NBO_SOURCES)+sel('scope','Candidate offers',NBO_SCOPES)+sel('min','Minimum score',NBO_MIN)+sel('fallback','Fallback offer',OFFERS.map(x=>x.id),id=>{ const x=OFFERS.find(y=>y.id===id); return x?`${x.id} · ${x.name}`:id; })
-      +`<div class="sec">How it decides</div><dl class="kv"><dt>Input</dt><dd>customer profile + candidate offers in scope</dd><dt>Decision</dt><dd>Digital Twin NBO score per offer; Business Assurance checks eligibility and conflicts against live BSS state</dd><dt>Output</dt><dd>journey variable <span class="mono">nbo.offer</span>, used by the next delivery and the Decision API</dd></dl><div class="note">Today: NBO and Business Assurance live in Digital Twin; ECM offers "AI recommended target list". Proposed: this step calls the Digital Twin decision API per customer inside the journey.</div>`; break;
+      +`<div class="sec">How it decides</div><dl class="kv"><dt>Input</dt><dd>customer profile + candidate offers in scope</dd><dt>Decision</dt><dd>Digital Twin NBO score per offer; Business Assurance checks eligibility and conflicts against live BSS state</dd><dt>Output</dt><dd>the offer chosen for the customer, used by the next delivery</dd></dl><div class="note">Today: NBO and Business Assurance live in Digital Twin; ECM offers "AI recommended target list". Proposed: this step asks Digital Twin for the decision per customer inside the journey.</div>`; break;
     case 'par': html+=f('branches','Branches',n.cfg.branches)+sel('join','Join rule',JOINS)+`<div class="note">All parallel branches are live for the customer at the same time; the join waits for all (or first) before continuing.</div>`; break;
     case 'exit': html+=sel('action','On exit',EXITS)+`<div class="note">Exit removes the customer from this journey immediately; downstream steps no longer target them. Today this is done with exclusion lists; the step automates it.</div>`; break;
     case 'call': html+=sel('journey','Journey to start',CALLS)+sel('mode','Mode',CALLMODES); break;
@@ -3915,30 +3909,6 @@ function renderMonitor(){
   document.getElementById('log').innerHTML=log.slice(-80).reverse().map(l=>`<div class="${l.cls}"><span class="t">d${String(l.d).padStart(2,'0')} ${l.t||''}</span>  ${esc(l.msg)}</div>`).join('');
 }
 
-/* ---------- API ---------- */
-const API=[
-  {m:'GET',p:'/decision/v1/customers/{id}/offers?channel={ch}',t:'What should this channel show now',
-   fn:(c,ch)=>{ const parts=[]; JOURNEYS.forEach(j=>{ const p=sim[j.id].parts[c.id]; if(p&&p.status==='active') parts.push({journey:j.id,step:p.pos}); });
-     const open=[...new Set(JOURNEYS.flatMap(j=>{ const p=sim[j.id].parts[c.id]; return p&&p.status==='active'?p.offers:[]; }))];
-     const offers=(open.length?open:['OFR-1043']).map(id=>OFFERS.find(o=>o.id===id)).filter(Boolean).map(o=>({offerId:o.id,name:o.name,priority:o.priority+(c.attrs.appInstalled&&ch==='app'?10:0),priorityReason:c.attrs.appInstalled&&ch==='app'?'rule: offer_liked +10 (30 min)':'default',tags:o.tags,stage:'presented',content:(o.content[ch]||o.content.app||o.content.sms||{}).en||'',catalogRef:o.catalog.split(' ·')[0],activation:{method:'POST /decision/v1/offers/'+o.id+'/accept'},expiresAt:'2026-09-17T23:59:59+03:00'})).sort((a,b)=>b.priority-a.priority);
-     return {customerId:c.id.replace(/ /g,''),channel:ch,evaluatedAt:'2026-09-10T09:14:02+03:00',policies:{invitation:'ok',communication:'ok',controlGroup:'not in CG'},journeys:parts,offers}; }},
-  {m:'POST',p:'/decision/v1/offers/{offerId}/accept',t:'Channel reports acceptance → BSS activation',
-   fn:(c,ch)=>({request:{customerId:c.id.replace(/ /g,''),channel:ch,offerId:'OFR-1042',interactionId:'INT-7f3a'},response:{status:'accepted',journeyEvent:'offer_accepted',journeyTransition:{journey:'JRN-07',from:'n4',to:'n9'},activation:{system:'BSS',api:'TMF622 productOrder',orderId:'ORD-2026-091412',state:'acknowledged'},stageContent:'Bonus active until 2026-09-17'}})},
-  {m:'POST',p:'/decision/v1/events',t:'Push a business event (BSS, app, partner)',
-   fn:(c)=>({request:{customerId:c.id.replace(/ /g,''),event:'balance_low',source:'BSS.charging',occurredAt:'2026-09-10T09:13:55+03:00',attributes:{balance:2.4,currency:'UAH'}},response:{accepted:true,matchedJourneys:['JRN-07'],action:'entry',latencyMs:41}})},
-  {m:'GET',p:'/decision/v1/priorities?scope=channel',t:'Default priorities + hierarchy shared with channels',
-   fn:()=>({hierarchy:[{level:1,name:'Mobile',children:[{level:2,name:'Prepaid',children:[{level:3,name:'Retention',offers:['OFR-1042','OFR-1060']},{level:3,name:'Upsell',offers:['OFR-1043']}]},{level:2,name:'Postpaid',children:[{level:3,name:'Upsell',offers:['OFR-1051']}]}]}],priorities:OFFERS.map(o=>({offerId:o.id,priority:o.priority})),journeys:JOURNEYS.map(j=>({journeyId:j.id,priority:j.id==='JRN-07'?20:10}))})},
-  {m:'GET',p:'/journeys/{id}/participants?at=2026-09-08T14:00',t:'Point-in-time participant list',
-   fn:()=>({journeyId:curJ,at:'2026-09-08T14:00:00+03:00',count:Object.keys(sim[curJ].parts).length,participants:Object.entries(sim[curJ].history[Math.max(0,sim[curJ].history.length-2)]).slice(0,3).map(([id,p])=>({customerId:id.replace(/ /g,''),step:p.pos,status:p.status,since:'day '+p.since})),export:'text/csv available'})},
-];
-let curApi=0;
-function renderApi(){
-  const l=document.getElementById('api-list'); l.innerHTML=API.map((a,i)=>`<button class="${i===curApi?'active':''}" data-i="${i}"><span class="m">${a.m} ${a.p}</span><span>${a.t}</span></button>`).join('');
-  l.querySelectorAll('button').forEach(b=>b.onclick=()=>{ curApi=+b.dataset.i; renderApi(); });
-  const c=CUSTOMERS.find(x=>x.id===document.getElementById('api-cust').value)||CUSTOMERS[0]; const ch=document.getElementById('api-chan').value;
-  document.getElementById('api-out').textContent=JSON.stringify(API[curApi].fn(c,ch),null,2);
-}
-
 /* ---------- VIEWS ---------- */
 /* breadcrumb = nav group › nav label (same words as the menu) › optional detail; the menu item stays highlighted */
 let curView='dashboard', jFitted=false;
@@ -3948,7 +3918,7 @@ function setCrumb(detail){ const c=document.getElementById('crumb'); const parts
 function showView(v){ curView=v; document.querySelectorAll('.view').forEach(s=>s.classList.toggle('active',s.id==='view-'+v)); document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===v)); setCrumb(); render(); if(typeof markSeen==='function') markSeen(v);
   /* The canvas can only be measured once it is on screen, so it is fitted when a
      journey is first opened (jOpen), not at boot and not on the list. */ }
-function render(){ renderCanvas(); renderNodePanel(); renderOffers(); renderPolicies(); renderMonitor(); renderApi(); renderSegmentation(); renderCampaigns(); renderContent(); renderParameters(); renderReports(); renderDashboard(); renderPrograms(); renderDatamart(); renderStart(); renderOpsan(); renderSurveys(); renderJourneysView(); }
+function render(){ renderCanvas(); renderNodePanel(); renderOffers(); renderPolicies(); renderMonitor(); renderSegmentation(); renderCampaigns(); renderParameters(); renderReports(); renderDashboard(); renderPrograms(); renderDatamart(); renderStart(); renderOpsan(); renderSurveys(); renderJourneysView(); }
 
 document.querySelectorAll('.nav button[data-view]').forEach(b=>b.onclick=()=>{ if(b.dataset.view==='journeys') jMode='list'; showView(b.dataset.view); });
 
@@ -3968,9 +3938,8 @@ document.getElementById('role-sel').onchange=e=>{ applyRole(e.target.value); if(
 /* main menu collapse: icons stay, labels move to tooltips */
 document.querySelectorAll('.nav button .nl').forEach(l=>l.parentElement.title=l.textContent.trim());
 document.getElementById('btn-nav').onclick=()=>{ const app=document.querySelector('.app'); const closed=app.classList.toggle('nav-closed'); const b=document.getElementById('btn-nav'); b.classList.toggle('on',closed); b.title=closed?'Expand menu':'Collapse menu'; setTimeout(()=>{ if(document.getElementById('view-journeys').classList.contains('active')) fitView(); },170); };
-const jsel=document.getElementById('jsel'), msel=document.getElementById('msel'), acust=document.getElementById('api-cust');
+const jsel=document.getElementById('jsel'), msel=document.getElementById('msel');
 JOURNEYS.forEach(j=>{ jsel.add(new Option(`${j.id} · ${j.name}`,j.id)); msel.add(new Option(`${j.id} · ${j.name}`,j.id)); });
-CUSTOMERS.forEach(c=>acust.add(new Option(`${c.id} · ${c.name}`,c.id)));
 jsel.onchange=()=>{ curJ=jsel.value; selNode=null; render(); fitView(); };
 const evName=document.getElementById('ev-name'), evCust=document.getElementById('ev-cust');
 BIZ_EVENTS.forEach(e=>evName.add(new Option(e,e))); CUSTOMERS.forEach(c=>evCust.add(new Option(`${c.id} · ${c.name} · ${c.seg} · churn ${c.attrs.churnRisk}`,c.id)));
@@ -3994,12 +3963,12 @@ document.getElementById('btn-report').onclick=()=>{ renderReport(); repModal.hid
 document.getElementById('btn-jtestsend').onclick=()=>{ if(curJ) tsOpen('journey',curJ); };
 document.getElementById('rep-close').onclick=document.getElementById('rep-close2').onclick=()=>{ repModal.hidden=true; };
 repModal.addEventListener('click',e=>{ if(e.target===repModal) repModal.hidden=true; });
-window.addEventListener('keydown',e=>{ if(e.key==='Escape'){ repModal.hidden=true; const nl=document.getElementById('seg-nl-modal'); if(nl) nl.hidden=true; } });
+window.addEventListener('keydown',e=>{ if(e.key==='Escape'){ repModal.hidden=true; } });
 document.getElementById('rep-csv').onclick=()=>toast('Export','CSV export is not enabled in this environment.','warn');
 document.getElementById('btn-pal').onclick=()=>{ document.getElementById('jb').classList.toggle('pal-closed'); setTimeout(renderCanvas,160); };
 document.getElementById('btn-info').onclick=()=>{ document.getElementById('jsplit').classList.toggle('info-closed'); setTimeout(renderCanvas,160); };
 window.addEventListener('resize',()=>{ if(document.getElementById('view-journeys').classList.contains('active')) renderCanvas(); });
-msel.onchange=renderMonitor; acust.onchange=renderApi; document.getElementById('api-chan').onchange=renderApi;
+msel.onchange=renderMonitor;
 document.getElementById('j-name').oninput=e=>{ JOURNEYS.find(x=>x.id===curJ).name=e.target.value; };
 document.getElementById('j-desc').oninput=e=>{ JOURNEYS.find(x=>x.id===curJ).desc=e.target.value; };
 document.getElementById('btn-tick').onclick=tick;
@@ -4231,7 +4200,7 @@ function renderCampCreate(card){ const c=campDraft; const ic=d=>`<svg viewBox="0
       <small>A campaign can send and be shown at the same time. You pick the exact channels in the next step.</small></div>
     <div class="cc-go"><button class="btn primary" id="cc-start">Start building</button><button class="cc-skip" id="cc-skip">Skip — go straight to the form</button></div>
     <div class="cc-tpl"><div class="cc-l">Start from a template <small>— a copy of a recent campaign</small></div>
-      <div class="cc-tpls">${recent.map(x=>`<button type="button" class="cc-t" data-cctpl="${x.id}"><b>${esc(x.name)}</b><span>${x.id} · ${esc(x.category)} · ${(x.channels||[]).map(chName).join(', ')||'no channel'}</span><em>Use a copy ›</em></button>`).join('')}</div></div>
+      <div class="cc-tpls">${recent.map(x=>`<button type="button" class="cc-t" data-cctpl="${x.id}"><b>${esc(x.name)}</b><span>${x.id} · ${cfgCat()?esc(x.category)+' · ':''}${(x.channels||[]).map(chName).join(', ')||'no channel'}</span><em>Use a copy ›</em></button>`).join('')}</div></div>
   </div>`;
   const nm=card.querySelector('#cc-name'); nm.oninput=()=>{ c.name=nm.value; }; nm.onkeydown=e=>{ if(e.key==='Enter') card.querySelector('#cc-start').click(); };
   if(document.activeElement===document.body||!card.contains(document.activeElement)) setTimeout(()=>{ if(campMode==='create'&&document.body.contains(nm)&&!document.querySelector('.tour-card')) nm.focus(); },0);
@@ -4253,8 +4222,8 @@ const CAMP_STEPS=['Info','Targeting','Offer','Channel & content','Communication 
 /* one marketing-toned heading per step (decision C10); the stepper labels above stay short and unchanged */
 const CAMP_STEP_H=['Tell us about your campaign','Who will you reach?','What will you offer?','How will you reach them?','Set the ground rules','When will it go out?','Send it for approval','Ready to launch'];
 const campStepsFor=c=>CAMP_STEPS.map((s,i)=>({i,s,skip:campSkip(c,i)}));
-/* Readiness = "ready to submit" (decision C17): six items the maker completes, five for an
-   Information campaign. Approval is the approver's action, so it is a state (campApproval), not an item.
+/* Readiness = "ready to submit" (decision C17): six items the maker completes, five when the
+   type makes the offer or the target optional (C38). Approval is the approver's action, so it is a state (campApproval), not an item.
    Each item carries what is missing, in plain words, with the step and field it lives in. */
 function campApproval(c){ if(c.status==='Pending approval') return 'Pending approval'; if(campLive(c)||c.status==='Expired'||c.status==='Stopped') return 'Approved';
   const last=[...(c.approvals||[])].reverse().find(h=>h.act==='Approved'||h.act==='Rejected'||h.act==='Submitted'); return last&&last.act==='Rejected'?'Rejected':'Not submitted'; }
@@ -4264,12 +4233,13 @@ function campReady(c){
   const tg=[]; if(!campTargets(c)){} else if(!(c.lists||[]).some(l=>l.mode==='Include')) tg.push({t:'Include at least one segment',step:1,sel:'.tg .box + .box'}); else if(a.count!==null&&a.count<1) tg.push({t:'The target has no customers left after exclusions',step:1,sel:'.tg .box + .box'});
   const of=[]; if(campOffers(c)&&c.strategy!=='NBO'&&!(c.offers||[]).length) of.push({t:'Add an offer, or choose Next Best Offer',step:2,sel:'.tcards'}); if(campOffers(c)&&promoMissing(c)) of.push({t:promoMissing(c),step:2,sel:'#promo-box'});
   const ct=[]; if(!chs.length) ct.push({t:'Pick a channel in Info, then write its content',step:3}); else chs.forEach(ch=>{ const i=(c.plans||[]).findIndex(p=>p.ch===ch); ct.push(...(i<0?planMissing(planBlank(c,ch),-1).map(m=>({t:m.t,step:3})):planMissing(c.plans[i],i))); });
+  if(c.type==='Survey'&&chs.length&&!(c.plans||[]).some(p=>p.survey&&chs.includes(p.ch))) ct.push({t:'Survey campaign: attach a survey to a channel',step:3,sel:'[data-pk="survey"]'});
   const ru=[]; if(!c.rulesMode) ru.push({t:'Choose how the rules apply',step:4,sel:'#camp-rmode'});
-  const sc=[]; if(!s.trigger) sc.push({t:'Choose Run now or Schedule',step:5,sel:'#camp-strig'}); else if(s.trigger==='Schedule'){ if(s.type==='Once'&&!s.date) sc.push({t:'Schedule: pick the date',step:5,sel:'[data-sk="date"]'}); if(!s.time) sc.push({t:'Schedule: set the time',step:5,sel:'[data-sk="time"]'}); if(s.type==='Weekly'&&!(s.days||[]).length) sc.push({t:'Schedule: pick at least one day',step:5,sel:'[data-day]'}); }
+  const sc=[]; if(!s.trigger) sc.push({t:c.type==='Event'?'Choose when it goes out':'Choose Run now or Schedule',step:5,sel:'#camp-strig'}); else if(s.trigger==='Event'){ if(!s.event) sc.push({t:'Pick the event that starts the send',step:5,sel:'[data-sk="event"]'}); } else if(s.trigger==='Schedule'){ if(s.type==='Once'&&!s.date) sc.push({t:'Schedule: pick the date',step:5,sel:'[data-sk="date"]'}); if(!s.time) sc.push({t:'Schedule: set the time',step:5,sel:'[data-sk="time"]'}); if(s.type==='Weekly'&&!(s.days||[]).length) sc.push({t:'Schedule: pick at least one day',step:5,sel:'[data-day]'}); }
   const items=[
     {k:'info',step:0,l:'Name, period and channels',miss:info},
-    {k:'target',step:1,l:campTargets(c)?'Target audience':'Target audience (Universal campaign — everyone)',miss:tg,na:!campTargets(c)},
-    {k:'offer',step:2,l:campOffers(c)?'Offer'+(promoOn(c)&&c.promo.code?' · promo code':''):'Offer (Information campaign — skipped)',miss:of,na:!campOffers(c)},
+    {k:'target',step:1,l:campTargets(c)?'Target audience':'Target audience (optional — a Universal campaign reaches everyone)',miss:tg,na:!campTargets(c),has:campHasTarget(c)},
+    {k:'offer',step:2,l:campOffers(c)?'Offer'+(promoOn(c)&&c.promo.code?' · promo code':''):`Offer (optional for ${c.type} campaigns)`,miss:of,na:!campOffers(c),has:campHasOffer(c)},
     {k:'content',step:3,l:'Content for every channel',miss:ct},
     {k:'rules',step:4,l:c.rulesMode==='standard'?'Rules chosen · standard':c.rulesMode==='custom'?'Rules chosen · customised':'Rules chosen',miss:ru},
     {k:'sched',step:5,l:s.trigger?'Schedule chosen · '+planSchedText(c):'Schedule chosen',miss:sc}
@@ -4278,11 +4248,12 @@ function campReady(c){
 }
 /* Stepper states follow campReady(), not clicks (decisions C16, C19): done = its readiness item is met
    (Summary: every item met; Approval: approved); todo = visited but not met; the current step keeps its
-   orange highlight. Approval shows the approval state. An Information campaign's Offer step stays in the
-   DOM but hidden, so the path reads seven steps. */
+   orange highlight. Approval shows the approval state. Every type shows all eight steps (C38); a step
+   that is optional for the type is never amber. */
 let campVisited=new Set(), campLeft=new Set(), campLastStep=null, campSubmitTried=false;
-function campStepDone(c,i,r){ r=r||campReady(c); if(i===7) return r.done===r.total; if(i===6) return r.approval==='Approved'; const it=r.items.find(x=>x.step===i); return !!(it&&!it.na&&it.ok); }
-function campStepTip(c,i,r){ if(i===6) return 'Approval: '+r.approval.toLowerCase(); const miss=i===7?r.missing:r.missing.filter(m=>m.step===i); return miss.length?'Still needed:\n'+miss.map(m=>'• '+m.t).join('\n'):(i===7?'Ready to submit':'Done'); }
+function campStepDone(c,i,r){ r=r||campReady(c); if(i===7) return r.done===r.total; if(i===6) return r.approval==='Approved'; const it=r.items.find(x=>x.step===i); return !!(it&&(it.na?it.has:it.ok)); }
+const campStepOpt=(i,r)=>!!((r.items.find(x=>x.step===i)||{}).na);
+function campStepTip(c,i,r){ if(i===6) return 'Approval: '+r.approval.toLowerCase(); const miss=i===7?r.missing:r.missing.filter(m=>m.step===i); if(i<6&&campStepOpt(i,r)) return i===1?'Optional — without a segment the campaign reaches every customer':'Optional for this campaign type'; return miss.length?'Still needed:\n'+miss.map(m=>'• '+m.t).join('\n'):(i===7?'Ready to submit':'Done'); }
 function campStepperHtml(c){ const steps=campStepsFor(c), r=campReady(c), visible=steps.filter(x=>!x.skip), pos=visible.findIndex(x=>x.i===campStep);
   let out='', prev=null;
   steps.forEach(st=>{
@@ -4291,7 +4262,7 @@ function campStepperHtml(c){ const steps=campStepsFor(c), r=campReady(c), visibl
     const done=campStepDone(c,st.i,r), cur=st.i===campStep, n=visible.findIndex(x=>x.i===st.i)+1;
     let cls, glyph=done?'✓':n;
     if(st.i===6){ cls=r.approval==='Approved'?'done':r.approval==='Pending approval'?'pend':r.approval==='Rejected'?'rej':''; glyph=r.approval==='Approved'?'✓':r.approval==='Rejected'?'✕':n; }
-    else cls=done?'done':(!cur&&campVisited.has(st.i)?'todo':'');
+    else cls=done?'done':(!cur&&campVisited.has(st.i)&&!campStepOpt(st.i,r)?'todo':'');
     out+=`<button class="${[cur?'on':'',cls].filter(Boolean).join(' ')}" data-step="${st.i}" title="${esc(campStepTip(c,st.i,r))}"><i>${glyph}</i>${st.s}</button>`;
     prev=st.i; });
   return out+`<span class="spos">Step ${pos+1} of ${visible.length} ·<br>Ready to submit: ${r.done} of ${r.total}</span>`; }
@@ -4327,7 +4298,7 @@ function campTypePop(card,chip){ const c=campDraft; let pop=document.getElementB
   pop=document.createElement('div'); pop.className='goalpop'; pop.id='camp-typepop'; pop.setAttribute('role','menu');
   pop.innerHTML=`<div class="gh">Campaign type. The goal suggests one; you can choose another.</div>`+CAMP_TYPES.map(t=>`<button type="button" role="menuitemradio" aria-checked="${c.type===t}" class="${c.type===t?'on':''}" data-ctype="${t}">${t}<small>${CAMP_TYPE_INFO[t]}</small></button>`).join('');
   document.body.appendChild(pop); const r=chip.getBoundingClientRect(); pop.style.top=(r.bottom+6)+'px'; pop.style.left=Math.max(8,Math.min(r.left,innerWidth-pop.offsetWidth-8))+'px'; chip.setAttribute('aria-expanded','true');
-  pop.querySelectorAll('[data-ctype]').forEach(b=>b.onclick=()=>{ c.type=b.dataset.ctype; pop.remove(); campFixStep(c); renderCampDetail(card); toast('Campaign type set',`${c.type} — ${CAMP_TYPE_INFO[c.type]}.`); });
+  pop.querySelectorAll('[data-ctype]').forEach(b=>b.onclick=()=>{ c.type=b.dataset.ctype; if(c.type!=='Event'&&c.sched&&c.sched.trigger==='Event') c.sched.trigger=''; pop.remove(); campFixStep(c); renderCampDetail(card); toast('Campaign type set',`${c.type} — ${CAMP_TYPE_INFO[c.type]}.`); });
   const close=e=>{ if(e.type==='keydown'&&e.key!=='Escape') return; if(e.type==='mousedown'&&(pop.contains(e.target)||chip.contains(e.target))) return; pop.remove(); chip.setAttribute('aria-expanded','false'); document.removeEventListener('mousedown',close,true); document.removeEventListener('keydown',close,true); };
   setTimeout(()=>{ document.addEventListener('mousedown',close,true); document.addEventListener('keydown',close,true); },0); }
 function readyHtml(c,compact){ const r=campReady(c); const pct=Math.round(100*r.done/r.total);
@@ -4374,7 +4345,7 @@ const tsCascade=cust=>cust.pref[0]||'sms';
 function tsFromCampaign(c,cust){ const out={msgs:[],offers:[],other:[]};
   (c.plans||[]).forEach(p=>{ const k=tsSurfOf(p.ch); if(!k){ out.other.push(p.ch==='order'?'Order (no message — the order is placed in BSS)':chName(p.ch)); return; }
     out.msgs.push({surf:k,ch:p.ch,label:chName(p.ch),item:planFilled(p)&&p.content?planItem(p,cust,'A'):null}); });
-  if(campOffers(c)) out.offers=c.strategy==='NBO'?[{o:tsNbo(cust),why:'Picked for you by Next Best Offer'}]:(c.offers||[]).map(id=>({o:OFFERS.find(x=>x.id===id),why:esc(c.name)})).filter(x=>x.o);
+  if(campHasOffer(c)||campOffers(c)) out.offers=c.strategy==='NBO'?[{o:tsNbo(cust),why:'Picked for you by Next Best Offer'}]:(c.offers||[]).map(id=>({o:OFFERS.find(x=>x.id===id),why:esc(c.name)})).filter(x=>x.o);
   return out; }
 function tsFromJourney(j,cust){ const out={msgs:[],offers:[],other:[]};
   j.nodes.forEach(n=>{
@@ -4415,7 +4386,7 @@ function tsRender(){ const st=tsState; if(!st) return; const cust=CUSTOMERS.find
   { const pulls=by('web').filter(m=>m.item), wp=pulls.filter(m=>m.ch==='webpush'), cards=pulls.filter(m=>m.ch!=='webpush'), offers=data.offers;
     const any=offers.length||pulls.length;
     const R=t=>resolveParams(t,cust,true);
-    surf.web={state:any?'ok':'none',why:any?`Visible when ${esc(cust.name)} signs in`:(isCamp?(campOffers(src)?'No offer picked yet — choose one in the Offer step':'An Information campaign shows nothing on the website'):'No offer or website step in this journey'),
+    surf.web={state:any?'ok':'none',why:any?`Visible when ${esc(cust.name)} signs in`:(isCamp?(campOffers(src)?'No offer picked yet — choose one in the Offer step':`This ${esc(src.type)} campaign has no offer, so it shows nothing on the website`):'No offer or website step in this journey'),
       html:any?`${wp.map(m=>`<div class="ts-wpush"><div class="app">www.example.com · now</div><b>${R(m.item.title)}</b>${R(m.item.variants.en||'')}</div>`).join('')}
         <div class="ts-site"><div class="ts-nav"><span class="lg"><i></i>Demo Telco</span><span>My plan</span><span>Offers</span></div>
         <div class="ts-hi">Hi ${esc(cust.name)}<small>${esc(r.PLAN||'')} plan</small></div>
@@ -4515,12 +4486,12 @@ function planMissing(p,i){ if(p.ch==='order') return ordMissing(p,i); const out=
 const planReady=p=>planMissing(p,0).length===0;
 /* keep one plan per selected channel */
 function syncPlans(c){ c.plans=(c.plans||[]).filter(p=>(c.channels||[]).includes(p.ch)); (c.channels||[]).forEach(ch=>{ if(!c.plans.some(p=>p.ch===ch)) c.plans.push(planBlank(c,ch)); }); c.contents=[...new Set(c.plans.flatMap(p=>[p.content,p.contentB].filter(Boolean)))]; }
-function planSchedText(c){ const s=c.sched||defaultSched(); if(!s.trigger) return 'Not chosen yet'; if(s.trigger==='Run now') return 'Run now · once'; if(s.type==='Once') return `Once · ${s.date} ${s.time}`; if(s.type==='Weekly') return `Weekly · ${s.days.join(', ')} · ${s.time}${s.count?' · '+s.count+' sends':''}`; return `${s.type} · ${s.time}${s.count?' · '+s.count+' sends':''}`; }
-function planNext(c){ const s=c.sched||defaultSched(); if(!s.trigger) return '—'; if(s.trigger==='Run now') return 'immediately'; return (s.type==='Once'?s.date:TODAY)+' '+s.time; }
+function planSchedText(c){ const s=c.sched||defaultSched(); if(!s.trigger) return 'Not chosen yet'; if(s.trigger==='Run now') return 'Run now · once'; if(s.trigger==='Event') return 'On event'+(s.event?' · '+s.event:''); if(s.type==='Once') return `Once · ${s.date} ${s.time}`; if(s.type==='Weekly') return `Weekly · ${s.days.join(', ')} · ${s.time}${s.count?' · '+s.count+' sends':''}`; return `${s.type} · ${s.time}${s.count?' · '+s.count+' sends':''}`; }
+function planNext(c){ const s=c.sched||defaultSched(); if(!s.trigger) return '—'; if(s.trigger==='Run now') return 'immediately'; if(s.trigger==='Event') return 'when the event happens'; return (s.type==='Once'?s.date:TODAY)+' '+s.time; }
 function rulesText(c){ if(c.override) return '<span class="pill bad">rules overridden</span>'; const r=c.rules||defaultRules(c); return PLAN_RULES.filter(([k])=>r[k].use).map(([k,l])=>`<span class="chip" title="${l}">${k==='cg'?'CG':k==='cooldown'?'cooldown':k==='type'?'overlap':'pre-sent'}${r[k].log?'':' · no log'}</span>`).join(' ')||'<span class="chip">none</span>'; }
 function campContentHtml(c){
   if(!(c.channels||[]).length) return `<div class="empty" style="padding:28px">No channel selected yet — pick the campaign's channels in the <b>Info</b> step, then write the content for each one here.</div>`;
-  return `<div class="hintline" style="padding-top:12px"><span class="pill">one content per channel</span><span><b>Template</b> = the design (layout, brand blocks, slots), made by the admin. <b>Content</b> = what you write into the slots here; it belongs to this campaign.</span></div>
+  return `<div class="hintline" style="padding-top:12px"><span class="pill">one content per channel</span><span><b>Template</b> = the design (layout, brand blocks, slots) — pick one or create one with <b>+ New template</b>. <b>Content</b> = what you write into the slots here; it belongs to this campaign.</span></div>
   ${c.plans.map((p,i)=>{ const chn=PLAN_CHANNELS.find(x=>x[0]===p.ch); p.slots=p.slots||slotsBlank(p.ch); p.slotsB=p.slotsB||slotsBlank(p.ch); const tpls=planContents(p.ch); const hid=tplHidden(p.ch); const t=tplOf(p.content); const cust=CUSTOMERS[0]; const defs=slotsFor(p.ch);
     if(p.ch==='order'){ const o=ordOf(p); return `<div class="padx" style="padding-bottom:10px"><div class="card" style="border:1px solid var(--line);box-shadow:none">
       <div class="card-h" style="padding-bottom:6px"><h2 style="font-size:15px">${chn[1]}</h2><span class="chip">action</span>${planReady(p)?`<span class="pill ok">order ready</span>`:`<span class="pill warn">${o.product?'discount incomplete':'no product'}</span>`}<div class="grow"></div><span class="mono" style="color:var(--ink-3)">${p.id}</span></div>
@@ -4536,8 +4507,8 @@ function campContentHtml(c){
     return `<div class="padx" style="padding-bottom:10px"><div class="card" style="border:1px solid var(--line);box-shadow:none">
       <div class="card-h" style="padding-bottom:6px"><h2 style="font-size:15px">${chn[1]}</h2><span class="chip">${CH_KIND[p.ch]}</span>${planReady(p)?`<span class="pill ok">content ready</span>`:`<span class="pill warn">no content</span>`}<div class="grow"></div>${others.length?`<select data-pi="${i}" data-copyfrom style="width:auto;font-size:12px;padding:4px 8px"><option value="">Copy content from campaign…</option>${others.map(x=>`<option value="${x.id}">${x.id} · ${esc(x.name)}</option>`).join('')}</select>`:''}<span class="mono" style="color:var(--ink-3)">${p.id}</span></div>
       <div class="form2" style="padding-top:0">
-        ${hid?`<div class="fld span2"><label>Template ${tip('This channel has no design to choose: the default template (sender, footer, counters) is applied automatically. Managed under Administration › Templates.')}</label><div style="font-size:12.5px;color:var(--ink-2);padding-top:4px"><b>${esc((t||{}).name||'Default')}</b> — ${esc((t||{}).desc||'')} <span class="pill">applied automatically</span></div></div>`
-        :`<div class="fld"><label class="req">Template (design) ${tip(TIPS.template)}</label><select data-pi="${i}" data-pk="content"><option value="">— pick a design</option>${tpls.map(x=>`<option value="${x.id}" ${x.id===p.content?'selected':''}>${esc(x.name)}${x.status==='Draft'?' (draft)':''}</option>`).join('')}</select>${t?`<small style="color:var(--ink-3)">${esc(t.desc)} · fixed: ${t.fixed.join(', ')}</small>`:`<small style="color:var(--ink-3)">Designs are managed by the admin (Administration › Templates).</small>`}</div>`}
+        ${hid?`<div class="fld span2"><label>Template ${tip('This channel has no design to choose: the default template (sender, footer, counters) is applied automatically. Listed in Parameters › Templates.')}</label><div style="font-size:12.5px;color:var(--ink-2);padding-top:4px"><b>${esc((t||{}).name||'Default')}</b> — ${esc((t||{}).desc||'')} <span class="pill">applied automatically</span></div></div>`
+        :`<div class="fld"><label class="req">Template (design) ${tip(TIPS.template)}</label><div style="display:flex;gap:6px"><select data-pi="${i}" data-pk="content" style="flex:1;min-width:0"><option value="">— pick a design</option>${tpls.map(x=>`<option value="${x.id}" ${x.id===p.content?'selected':''}>${esc(x.name)}${x.status==='Draft'?' (draft)':''}</option>`).join('')}</select><button type="button" class="btn sm outline" data-tplnew="${i}" style="white-space:nowrap" title="Create a new ${esc(chn[1])} design and use it here">+ New template</button></div>${t?`<small style="color:var(--ink-3)">${esc(t.desc)} · fixed: ${t.fixed.join(', ')}</small>`:`<small style="color:var(--ink-2)">Pick a design, or create one with + New template.</small>`}</div>`}
         <div class="fld"><label>Variants ${tip(TIPS.variants)}</label><div style="display:flex;gap:16px;flex-wrap:wrap;padding-top:6px"><label class="ck"><input type="checkbox" data-pi="${i}" data-pk="ab" ${p.ab?'checked':''}> A/B test</label><label class="ck"><input type="checkbox" data-pi="${i}" data-pk="dynOn" ${p.dynOn?'checked':''}> Dynamic by column</label></div></div>
         ${p.ch!=='tm'?`<div class="fld"><label>Attach survey ${tip('A survey is content: it goes out with this message. SMS, e-mail and push get a personal {{SURVEY_LINK}}; In-App, Web Self Care and Chatbot show the questions inside the card.')}</label><select data-pi="${i}" data-pk="survey" aria-label="Attach survey"><option value="">— no survey</option>${SURVEYS.filter(s=>s.status!=='Closed'||s.id===p.survey).map(s=>`<option value="${s.id}" ${p.survey===s.id?'selected':''}>${esc(s.name)}${s.status!=='Active'?' ('+s.status.toLowerCase()+')':''}</option>`).join('')}</select>${p.survey&&srvById(p.survey)?`<small style="color:var(--ink-2)">${CH_KIND[p.ch]==='pull'?'The survey renders inside the card, under your content — see the preview.':`Insert <span class="mono">{{SURVEY_LINK}}</span> where the link goes; each customer gets a personal link. <b id="srvnote-${i}" ${Object.values(p.slots).some(t=>String(t||'').includes('{{SURVEY_LINK}}'))?'hidden':''}>Not in the text yet.</b>`}</small>`:''}</div>`:''}
         ${p.ab?`<div class="fld"><label>Test share ${tip(TIPS.abSplit)}<span style="color:var(--ink-3)"> — rest gets the winner by open rate</span></label><div class="range"><input type="range" min="10" max="50" step="5" data-pi="${i}" data-pk="abSplit" value="${p.abSplit}"><output>${p.abSplit}%</output></div></div>`:''}
@@ -4575,6 +4546,7 @@ const CAL_DOW=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 let campCal={d:'',view:'month',ch:''};
 const calDow=d=>CAL_DOW[(new Date(d+'T00:00:00Z').getUTCDay()+6)%7];
 function schedDates(c,from,to){ const s=c.sched; if(!s||!s.trigger) return []; const st=(c.start||'').slice(0,10), en=(c.end||'').slice(0,10)||to;
+  if(s.trigger==='Event') return [];
   if(s.trigger==='Run now'){ const d=c.status==='Draft'||c.status==='Pending approval'?TODAY:st; return d>=from&&d<=to?[d]:[]; }
   if(s.type==='Once') return s.date&&s.date>=from&&s.date<=to?[s.date]:[];
   const out=[], max=parseInt(s.count)||1e9, base=st||from, dom=base.slice(8); let n=0;
@@ -4605,6 +4577,7 @@ function campSchedFormHtml(c){ const s=c.sched=c.sched||defaultSched();
     <div class="tcards" id="camp-strig" role="radiogroup" aria-label="When should it go out?">
       <button type="button" role="radio" aria-checked="${s.trigger==='Run now'}" class="tcard ${s.trigger==='Run now'?'on':''}" data-strig="Run now"><span class="ico">▶</span><span><b>Run now</b><small>Once, right after approval.</small></span>${s.trigger==='Run now'?'<span class="chk">✔</span>':''}</button>
       <button type="button" role="radio" aria-checked="${s.trigger==='Schedule'}" class="tcard ${s.trigger==='Schedule'?'on':''}" data-strig="Schedule"><span class="ico">◷</span><span><b>Schedule</b><small>A date and time, once or on repeat.</small></span>${s.trigger==='Schedule'?'<span class="chk">✔</span>':''}</button>
+      ${c.type==='Event'?`<button type="button" role="radio" aria-checked="${s.trigger==='Event'}" class="tcard ${s.trigger==='Event'?'on':''}" data-strig="Event"><span class="ico">⚡</span><span><b>When an event happens</b><small>Per customer, when the event arrives.</small></span>${s.trigger==='Event'?'<span class="chk">✔</span>':''}</button>`:''}
     </div>
     <div class="form2" style="padding-top:0">
     ${!s.trigger?`<div class="empty span2" style="padding:6px 0 0">Choose one to continue.</div>`:s.trigger==='Schedule'?`<div class="fld"><label>Recurrence</label><select data-sk="type">${['Once','Daily','Weekly','Every 2 weeks','Monthly'].map(x=>`<option ${s.type===x?'selected':''}>${x}</option>`).join('')}</select></div>
@@ -4612,13 +4585,16 @@ function campSchedFormHtml(c){ const s=c.sched=c.sched||defaultSched();
       <div class="fld"><label class="req">Time (local)</label><input type="time" data-sk="time" value="${s.time}"></div>
       ${s.type==='Weekly'?`<div class="fld span2"><label>Days <span style="color:var(--ink-3)">— up to the send count; cycles back to the first day</span></label><div class="chsel">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<button type="button" class="${s.days.includes(d)?'on':''}" data-day="${d}">${d}</button>`).join('')}</div></div>`:''}
       <div class="fld span2"><label class="ck"><input type="checkbox" data-sk="sto" ${s.sto?'checked':''}> Send time optimization ${tip(TIPS.sto)} <span style="color:var(--ink-3)">— AI picks each customer's best hour within the day; the time above is the earliest slot</span></label></div>`
+    :s.trigger==='Event'?`<div class="fld"><label class="req">Event ${tip('The business event that starts the send for one customer. Only customers in the target receive it.')}</label><select data-sk="event" aria-label="Event"><option value="">— choose an event</option>${BIZ_EVENTS.map(e=>`<option ${s.event===e?'selected':''}>${esc(e)}</option>`).join('')}</select></div><div class="note span2">Sent to a customer when the event happens to them, between the campaign's start and end date. Communication rules still apply.</div>`
     :`<div class="note span2">Runs once, right after approval. The target is evaluated at that moment.</div>`}
     <div class="note span2">${chNote}Journeys decide their own timing per step.</div>
   </div>`;
 }
 function bindDelivery(card,c,step){
   const rerender=()=>renderCampDetail(card);
+  card.querySelectorAll('[data-catk]').forEach(el=>el.onchange=()=>{ c[el.dataset.catk]=el.value; if(el.dataset.catk==='category'){ c.sub=(CAMP_CATS[c.category]||[''])[0]; rerender(); } });
   if(step===3){ let lastTa=null;
+    card.querySelectorAll('[data-tplnew]').forEach(b=>b.onclick=()=>{ const p=c.plans[+b.dataset.tplnew]; tplDlg(p.ch,null,id=>{ p.content=id; syncPlans(c); rerender(); }); });
     card.querySelectorAll('[data-pk]').forEach(el=>{ const h=()=>{ const i=+el.dataset.pi; const p=c.plans[i]; const k=el.dataset.pk; if(el.type==='range'){ p[k]=+el.value; el.parentElement.querySelector('output').textContent=el.value+'%'; return; } if(el.type==='checkbox'){ p[k]=el.checked; if(k==='ab'&&p.ab&&!(p.slotsB.body||'').trim()) p.slotsB=Object.assign({},p.slots); syncPlans(c); rerender(); return; } p[k]=el.value; if(k==='bodyAlt'){ const pv=card.querySelector('#pv-'+i); if(pv) pv.innerHTML=planPreviewHtml(p,CUSTOMERS[0],'A'); return; } syncPlans(c); rerender(); }; el.oninput=el.onchange=h; });
     card.querySelectorAll('[data-ord]').forEach(el=>{ el.onchange=()=>{ const o=ordOf(c.plans[+el.dataset.pi]); o[el.dataset.ord]=el.value; if(el.dataset.ord==='dtype'&&el.value==='none') o.dval=''; rerender(); }; if(el.dataset.ord==='dval') el.oninput=()=>{ const p=c.plans[+el.dataset.pi]; ordOf(p).dval=el.value; const pv=card.querySelector('#pv-'+el.dataset.pi); if(pv) pv.innerHTML=ordSummaryHtml(p); const pill=el.closest('.card').querySelector('.card-h .pill'); if(pill){ const ok=planReady(p); pill.className='pill '+(ok?'ok':'warn'); pill.textContent=ok?'order ready':'discount incomplete'; } }; });
     card.querySelectorAll('[data-slot]').forEach(el=>{ el.onfocus=()=>{ lastTa=el; }; el.oninput=()=>{ const i=+el.dataset.pi; const p=c.plans[i]; const tgt=el.dataset.v==='B'?p.slotsB:p.slots; tgt[el.dataset.slot]=el.value; if(el.dataset.slot==='body'&&el.dataset.v==='A') p.text=el.value; const pv=card.querySelector((el.dataset.v==='B'?'#pvb-':'#pv-')+i); if(pv) pv.innerHTML=planPreviewHtml(p,CUSTOMERS[0],el.dataset.v); const pill=el.closest('.card').querySelector('.card-h .pill'); if(pill){ const ok=planReady(p); pill.className='pill '+(ok?'ok':'warn'); pill.textContent=ok?'content ready':'no content'; } const sn=card.querySelector('#srvnote-'+i); if(sn) sn.hidden=Object.values(p.slots).some(t=>String(t||'').includes('{{SURVEY_LINK}}')); }; });
@@ -4632,7 +4608,7 @@ function bindDelivery(card,c,step){
     card.querySelectorAll('[data-ck]').forEach(el=>el.onchange=()=>{ c[el.dataset.ck]=el.checked; rerender(); }); }
   if(step===5){
     card.querySelectorAll('[data-strig]').forEach(b=>b.onclick=()=>{ c.sched.trigger=b.dataset.strig; rerender(); });
-    card.querySelectorAll('[data-sk]').forEach(el=>{ const h=()=>{ const k=el.dataset.sk; c.sched[k]=el.type==='checkbox'?el.checked:el.value; if(k==='trigger'||k==='type') rerender(); }; el.oninput=el.onchange=h; });
+    card.querySelectorAll('[data-sk]').forEach(el=>{ const h=()=>{ const k=el.dataset.sk; c.sched[k]=el.type==='checkbox'?el.checked:el.value; if(k==='trigger'||k==='type'||k==='event') rerender(); }; el.oninput=el.onchange=h; });
     const cal=campCal, wk=cal.view==='week', shift=n=>{ if(wk) cal.d=dAdd(cal.d,7*n); else { const t=new Date(cal.d.slice(0,8)+'01T00:00:00Z'); t.setUTCMonth(t.getUTCMonth()+n); cal.d=t.toISOString().slice(0,10); } rerender(); };
     const cg=id=>card.querySelector('#'+id); if(cg('cal-prev')){ cg('cal-prev').onclick=()=>shift(-1); cg('cal-next').onclick=()=>shift(1); cg('cal-today').onclick=()=>{ cal.d=TODAY; rerender(); }; }
     card.querySelectorAll('[data-calview]').forEach(b=>b.onclick=()=>{ cal.view=b.dataset.calview; rerender(); }); card.querySelectorAll('[data-calch]').forEach(b=>b.onclick=()=>{ cal.ch=b.dataset.calch; rerender(); });
@@ -4642,12 +4618,12 @@ function bindDelivery(card,c,step){
 }
 /* seed: derive channels, plans, rules and schedule for the demo campaigns */
 const CAMP_TAG_SEED={'3310':['Prepaid','Top-up'],'3312':['Retention','Q4'],'2003':['5G','Q4'],'2004':['5G'],'2613':['Win-back','Q4'],'2001':['Onboarding']};
-CAMPAIGNS.forEach(c=>{ c.tags=c.tags||CAMP_TAG_SEED[c.id]||[]; if(c.type==='Event'||c.type==='Survey') c.type='Information'; c.eventDriven=false; if(!c.plans){ c.plans=[]; (c.channels||[]).forEach(ch=>{ const cid=(c.contents||[]).find(id=>{ const it=CONTENT_ITEMS.find(x=>x.id===id); return it&&(it.ch===ch||(ch==='sms'&&it.ch==='isms')); })||''; const it=CONTENT_ITEMS.find(x=>x.id===cid); const sl=slotsBlank(ch); if(it){ if(ch==='email'){ Object.assign(sl,{subject:(it.subject||{}).A||'',preheader:it.preheader||'',headline:it.hero||'',lead:it.lead||'',body:it.body||'',cta:it.cta||''}); } else { sl.body=Object.values(it.variants||{})[0]||''; if('title' in sl) sl.title=it.title||''; if('cta' in sl) sl.cta=it.cta||''; } } const slB=Object.assign({},sl,it&&it.subject&&it.subject.B?{subject:it.subject.B}:{}); c.plans.push({id:`DP-${c.id}-${ch.toUpperCase()}`,ch,content:tplDefault(ch),slots:sl,slotsB:slB,bodyAlt:it&&it.variants&&it.variants.uk||'',text:sl.body,ab:!!(it&&it.subject&&it.subject.B),dynOn:!!(it&&it.dyn),contentB:tplDefault(ch),abSplit:20,dyn:it?it.dyn||'LANGUAGE':'LANGUAGE',tests:[DEMO_USERS.me.split(' ')[0]+' (test MSISDN)'],status:c.status==='Active'?'Running':c.status==='Expired'?'Completed':'Draft'}); }); }
+CAMPAIGNS.forEach(c=>{ c.tags=c.tags||CAMP_TAG_SEED[c.id]||[]; c.eventDriven=false; if(!c.plans){ c.plans=[]; (c.channels||[]).forEach(ch=>{ const cid=(c.contents||[]).find(id=>{ const it=CONTENT_ITEMS.find(x=>x.id===id); return it&&(it.ch===ch||(ch==='sms'&&it.ch==='isms')); })||''; const it=CONTENT_ITEMS.find(x=>x.id===cid); const sl=slotsBlank(ch); if(it){ if(ch==='email'){ Object.assign(sl,{subject:(it.subject||{}).A||'',preheader:it.preheader||'',headline:it.hero||'',lead:it.lead||'',body:it.body||'',cta:it.cta||''}); } else { sl.body=Object.values(it.variants||{})[0]||''; if('title' in sl) sl.title=it.title||''; if('cta' in sl) sl.cta=it.cta||''; } } const slB=Object.assign({},sl,it&&it.subject&&it.subject.B?{subject:it.subject.B}:{}); c.plans.push({id:`DP-${c.id}-${ch.toUpperCase()}`,ch,content:tplDefault(ch),slots:sl,slotsB:slB,bodyAlt:it&&it.variants&&it.variants.uk||'',text:sl.body,ab:!!(it&&it.subject&&it.subject.B),dynOn:!!(it&&it.dyn),contentB:tplDefault(ch),abSplit:20,dyn:it?it.dyn||'LANGUAGE':'LANGUAGE',tests:[DEMO_USERS.me.split(' ')[0]+' (test MSISDN)'],status:c.status==='Active'?'Running':c.status==='Expired'?'Completed':'Draft'}); }); }
   c.rules=c.rules||defaultRules(c); const chosen=c.status!=='Draft'||(c.approvals||[]).length>0; /* submitted at least once: its rules and schedule were chosen then */
   c.sched=c.sched||Object.assign(defaultSched(),{trigger:chosen?'Schedule':'',date:c.start.slice(0,10),sto:(c.channels||[]).includes('push')},chosen?[{type:'Daily',time:'10:00'},{type:'Weekly',days:['Mon','Thu'],time:'09:00'},{type:'Weekly',days:['Tue','Fri'],time:'12:30'},{type:'Every 2 weeks',time:'17:00'},{type:'Weekly',days:['Wed','Sat'],time:'11:00'}][(parseInt(c.id)||0)%5]:{type:'Daily'}); c.rulesMode=c.rulesMode||(chosen?'standard':''); c.promo=c.promo||{code:'',kind:'Single code',valid:''}; c.approver=c.approver||''; c.approvalNote=c.approvalNote||''; c.approvals=c.approvals||(c.status==='Active'||c.status==='Expired'?[{at:c.created+' 09:40',who:c.createdBy,act:'Submitted',note:'Ready for review.'},{at:c.created+' 11:05',who:DEMO_USERS.approver,act:'Approved',note:'OK — audience and offer checked.'}]:[]); });
 function renderCampList(card){
   const f=campFilter; const q=f.q.toLowerCase();
-  const rows=CAMPAIGNS.filter(c=>(f.type==='All'||c.type===f.type)&&(f.status==='All'||c.status===f.status)&&(!f.category||c.category===f.category)&&(!f.label||c.label===f.label)&&(!f.datamart||c.datamart===f.datamart)&&(!f.tag||(c.tags||[]).includes(f.tag))&&(!f.createdBy||c.createdBy.toLowerCase().includes(f.createdBy.toLowerCase()))&&(!q||c.name.toLowerCase().includes(q)||c.id.includes(q)));
+  const rows=CAMPAIGNS.filter(c=>(f.type==='All'||c.type===f.type)&&(f.status==='All'||c.status===f.status)&&(!cfgCat()||!f.category||c.category===f.category)&&(!f.label||c.label===f.label)&&(!f.datamart||c.datamart===f.datamart)&&(!f.tag||(c.tags||[]).includes(f.tag))&&(!f.createdBy||c.createdBy.toLowerCase().includes(f.createdBy.toLowerCase()))&&(!q||c.name.toLowerCase().includes(q)||c.id.includes(q)));
   const per=8, pages=Math.max(1,Math.ceil(rows.length/per)); if(campPage>pages) campPage=pages; const page=rows.slice((campPage-1)*per,campPage*per);
   const chip=(k,v,l)=>`<button class="fchip ${f[k]===v?'on':''}" data-f="${k}" data-v="${v}">${l||v}</button>`;
   card.innerHTML=`<div class="card-h"><h2>Campaign List</h2><div class="grow"></div><button class="btn primary sm" id="camp-new" style="white-space:nowrap">+ New campaign</button>
@@ -4660,7 +4636,7 @@ function renderCampList(card){
       <span class="kpi"><b>${rows.length}</b> campaigns</span>
     </div>
     ${campAdv?`<div class="adv">
-      <div class="fld"><label>Category</label><select data-f="category"><option value="">Any</option>${Object.keys(CAMP_CATS).map(c=>`<option ${f.category===c?'selected':''}>${c}</option>`).join('')}</select></div>
+      ${cfgCat()?`<div class="fld"><label>Category</label><select data-f="category"><option value="">Any</option>${Object.keys(CAMP_CATS).map(c=>`<option ${f.category===c?'selected':''}>${c}</option>`).join('')}</select></div>`:''}
       ${CAMP_CFG.multiBrand?`<div class="fld"><label>Campaign Brand</label><select data-f="label"><option value="">Any</option>${CAMP_LABELS.map(c=>`<option ${f.label===c?'selected':''}>${c}</option>`).join('')}</select></div>`:''}
       <div class="fld"><label>Datamart</label><select data-f="datamart"><option value="">Any</option><option ${f.datamart==='Main DataMart'?'selected':''}>Main DataMart</option><option ${f.datamart==='Event DataMart'?'selected':''}>Event DataMart</option></select></div>
       <div class="fld"><label>Tag</label><select data-f="tag"><option value="">Any</option>${[...new Set(CAMPAIGNS.flatMap(c=>c.tags||[]))].sort().map(t=>`<option ${f.tag===t?'selected':''}>${esc(t)}</option>`).join('')}</select></div>
@@ -4671,7 +4647,7 @@ function renderCampList(card){
     </div>`:''}
     <div class="padx" style="overflow:auto">
     <table class="tbl" id="camp-table"><thead><tr><th>Name</th><th>ID</th><th>Type</th><th>Status</th><th>Readiness</th><th>Target</th><th>Channels</th><th>Period</th><th>Journeys</th><th>Updated</th><th>Actions</th></tr></thead>
-    <tbody>${page.map(c=>{ const a=campAudience(c); const u=campUsedBy(c.id); return `<tr class="row" data-id="${c.id}"><td><span class="lnk">${esc(c.name)}</span>${CAMP_CFG.multiBrand?`<span class="lbl-chip">${esc(c.label)}</span>`:''}<br><span style="color:var(--ink-3);font-size:11px">${esc(c.category)} › ${esc(c.sub)}${c.program&&c.program!=='— none'?' · <span class="chip" style="font-size:10.5px;padding:0 5px">'+esc(c.program)+'</span>':''}</span></td><td class="mono">${c.id}</td><td><span class="typechip ${c.type}">${c.type}</span></td><td><span class="pill ${CAMP_STATUS_CLS[c.status]||''}">${c.status}</span></td><td>${readyHtml(c,true)}</td><td class="num">${a.count===null?'<span class="chip">event-driven</span>':a.count+' <span style="color:var(--ink-3)">cust.</span>'}</td><td>${(c.channels||[]).map(ch=>`<span class="chip">${(PLAN_CHANNELS.find(x=>x[0]===ch)||[ch,ch])[1]}</span>`).join(' ')||'—'}</td><td class="num" style="white-space:nowrap">${c.start.slice(0,10)}<br><span style="color:var(--ink-3)">→ ${c.end.slice(0,10)}</span></td><td>${u.map(j=>`<span class="chip">${j}</span>`).join(' ')||'—'}</td><td class="num">${c.updated}<br><span style="color:var(--ink-3)">${esc(c.createdBy)}</span></td><td><span class="act"><button class="btn sm outline" data-open="${c.id}">${c.status==='Draft'?'Continue':'Open'}</button>${c.status!=='Draft'&&c.status!=='Pending approval'&&c.status!=='Waiting for start date'?`<button class="btn sm outline" data-results="${c.id}" title="Deliveries, eliminations, promotions and survey responses of this campaign">Results</button>`:''}<span class="dm-menu"><button class="btn sm outline" data-cmore="${c.id}" aria-haspopup="true" title="More actions">More ▾</button>
+    <tbody>${page.map(c=>{ const a=campAudience(c); const u=campUsedBy(c.id); return `<tr class="row" data-id="${c.id}"><td><span class="lnk">${esc(c.name)}</span>${CAMP_CFG.multiBrand?`<span class="lbl-chip">${esc(c.label)}</span>`:''}<br><span style="color:var(--ink-3);font-size:11px">${catText(c)}${c.program&&c.program!=='— none'?(cfgCat()?' · ':'')+'<span class="chip" style="font-size:10.5px;padding:0 5px">'+esc(c.program)+'</span>':''}</span></td><td class="mono">${c.id}</td><td><span class="typechip ${c.type}">${c.type}</span></td><td><span class="pill ${CAMP_STATUS_CLS[c.status]||''}">${c.status}</span></td><td>${readyHtml(c,true)}</td><td class="num">${a.count===null?'<span class="chip">event-driven</span>':a.count+' <span style="color:var(--ink-3)">cust.</span>'}</td><td>${(c.channels||[]).map(ch=>`<span class="chip">${(PLAN_CHANNELS.find(x=>x[0]===ch)||[ch,ch])[1]}</span>`).join(' ')||'—'}</td><td class="num" style="white-space:nowrap">${c.start.slice(0,10)}<br><span style="color:var(--ink-3)">→ ${c.end.slice(0,10)}</span></td><td>${u.map(j=>`<span class="chip">${j}</span>`).join(' ')||'—'}</td><td class="num">${c.updated}<br><span style="color:var(--ink-3)">${esc(c.createdBy)}</span></td><td><span class="act"><button class="btn sm outline" data-open="${c.id}">${c.status==='Draft'?'Continue':'Open'}</button>${c.status!=='Draft'&&c.status!=='Pending approval'&&c.status!=='Waiting for start date'?`<button class="btn sm outline" data-results="${c.id}" title="Deliveries, eliminations, promotions and survey responses of this campaign">Results</button>`:''}<span class="dm-menu"><button class="btn sm outline" data-cmore="${c.id}" aria-haspopup="true" title="More actions">More ▾</button>
           <div class="pop" hidden><button data-dup="${c.id}">Copy</button>${campLive(c)?`<hr><button data-cstop="${c.id}" ${jCanAct()?'':'disabled title="Only an approver or an admin can stop a campaign"'}>Stop campaign</button>`:''}${c.status==='Draft'?`<hr><button data-cdel="${c.id}" ${u.length?`disabled title="Used by ${u.join(', ')} — remove it from the journey first"`:''}>Delete campaign</button>`:''}</div></span></span></td></tr>`; }).join('')||'<tr><td colspan="11" class="empty">No campaigns match that. Clear the filters, or start a new one — it takes about two minutes.<div style="margin-top:10px;display:flex;gap:8px;justify-content:center"><button class="btn sm outline" id="camp-clear">Clear filters</button><button class="btn sm primary" id="camp-new2">+ New campaign</button></div></td></tr>'}</tbody></table></div>
     <div class="pager">${Array.from({length:pages},(_,i)=>`<button class="${i+1===campPage?'on':''}" data-p="${i+1}">${i+1}</button>`).join('')}</div>`;
   card.querySelector('#camp-q').oninput=e=>{ campFilter.q=e.target.value; campPage=1; const v=e.target.value; renderCampList(card); const i=card.querySelector('#camp-q'); i.focus(); i.setSelectionRange(v.length,v.length); };
@@ -4713,6 +4689,8 @@ function renderCampDetail(card){
       <div class="fld"><label class="req">Name ${tip(TIPS.name)}</label><input data-k="name" maxlength="100" value="${esc(c.name)}" placeholder="Campaign name"><div class="cnt">${c.name.length}/100</div></div>
       ${inp('id','Campaign ID',false,'text',true)}
       ${CAMP_CFG.multiBrand?sel('label','Campaign Brand',CAMP_LABELS,true):''}
+      ${cfgCat()?`<div class="fld"><label>Category ${tip(TIPS.category)}</label><select data-catk="category" aria-label="Category">${Object.keys(CAMP_CATS).map(o=>`<option ${c.category===o?'selected':''}>${esc(o)}</option>`).join('')}</select></div>`:''}
+      ${cfgSub()?`<div class="fld"><label>Sub Category ${tip(TIPS.sub)}</label><select data-catk="sub" aria-label="Sub Category">${(CAMP_CATS[c.category]||[]).map(o=>`<option ${c.sub===o?'selected':''}>${esc(o)}</option>`).join('')}</select></div>`:''}
       <div class="fld span2"><label class="req">Channels ${tip(TIPS.channels)}</label>
         <div class="chgrp ${campHas(c,'push')?'push-on':''} ${campHas(c,'pull')?'pull-on':''}"><div class="push"><div class="gh">Push — we send to the customer ${tip('Outbound sends: SMS, MMS, e-mail, WhatsApp, mobile / web push. One schedule for all of them.')}</div><div class="chsel">${PLAN_CHANNELS.filter(([k])=>CH_KIND[k]==='push').map(chBtn).join('')}</div></div><div class="pull"><div class="gh">Pull — shown when the customer comes ${tip('In-app card, web self-care banner, chatbot answer, telemarketing script for the agent. Nothing is sent; the campaign is offered when the customer opens the channel. Priority decides which campaign wins the slot.')}</div><div class="chsel">${PLAN_CHANNELS.filter(([k])=>CH_KIND[k]==='pull').map(chBtn).join('')}</div></div><div class="actn"><div class="gh">Action — done for the customer, no message ${tip('Order: the campaign places an order for a product, with or without a discount. Nothing is written or sent; add a sending channel if the customer should be told.')}</div><div class="chsel">${PLAN_CHANNELS.filter(([k])=>CH_KIND[k]==='action').map(chBtn).join('')}</div></div></div>
         <small style="color:var(--ink-3)">Pick from any group. Push channels go out on the schedule; pull channels are shown for the whole campaign period.</small></div>
@@ -4775,7 +4753,7 @@ ${c.strategy==='NBO'?'':promoBoxHtml(c)}`; }
   else { const u=campUsedBy(c.id); const rs=campReady(c); body=`<div class="b4sub${rs.missing.length?'':' ok'}" id="camp-b4sub">${rs.missing.length?`<h3>Before you can submit <span class="pill warn">${rs.missing.length} to do</span></h3>${campMissingList(rs)}`:`<h3><span class="pill ok">✓</span> Ready to submit</h3><small>Every part a marketer completes is done. Approval: ${rs.approval.toLowerCase()}.</small>`}</div>
     <div class="form2" style="padding-top:14px">
       <dl class="kv"><dt>Campaign</dt><dd><b>${c.id}</b> · ${esc(c.name)||'<i>unnamed</i>'}</dd><dt>Type</dt><dd><span class="typechip ${c.type}">${c.type}</span> ${CAMP_CFG.multiBrand?`<span class="lbl-chip">${c.label}</span>`:''}</dd><dt>Goal</dt><dd>${esc(campGoal(c)||c.category)}</dd><dt>Period</dt><dd>${c.start.replace('T',' ')} → ${c.end.replace('T',' ')}</dd><dt>Control group</dt><dd>${c.cg}</dd><dt>Pre-sent</dt><dd>${RULE_DEFAULTS.presend} <span style="color:var(--ink-3)">(Parameters)</span></dd><dt>Priority</dt><dd>${c.priority} / 20</dd></dl>
-      <dl class="kv"><dt>Target</dt><dd><b>${a.count}</b> customers · ${!campTargets(c)?'everyone — Universal campaign, no targeting':c.lists.map(l=>`${l.id} (${l.mode})`).join(', ')||'no segment'}</dd><dt>Tags</dt><dd>${(c.tags||[]).map(t=>`<span class="chip">${esc(t)}</span>`).join(' ')||'—'}</dd><dt>Offer</dt><dd>${!campOffers(c)?'—':c.strategy==='NBO'?'Next Best Offer (Digital Twin)':(c.offers.join(', ')||'no offer')}${promoOn(c)&&c.promo.code?' · promo '+esc(c.promo.code)+' ('+esc(c.promo.kind.toLowerCase())+(c.promo.kind==='Generic'&&promoQty(c)?', quantity '+fmtN(promoQty(c)):'')+')':''}</dd><dt>Content</dt><dd>${c.plans.map(p=>p.ch==='order'?`<div>Order · ${ordOf(p).product?esc(ordOf(p).product)+' · '+esc(ordDiscText(ordOf(p))):'<i>no product</i>'}</div>`:`<div>${chName(p.ch)} · ${planFilled(p)?esc((p.slots.subject||p.slots.title||p.slots.body||'').slice(0,60))+(tplHidden(p.ch)?'':' <span style="color:var(--ink-3)">· '+esc((tplOf(p.content)||{}).name||'')+'</span>'):'<i>no content</i>'}${planModeText(p)!=='Single'?' · '+planModeText(p):''}</div>`).join('')||'—'}</dd><dt>Rules</dt><dd>${rulesText(c)}</dd><dt>Schedule</dt><dd>${esc(planSchedText(c))}${(c.sched||{}).sto?' · STO':''} · next ${planNext(c)}</dd><dt>Journeys</dt><dd>${u.join(', ')||'not referenced'}</dd></dl>
+      <dl class="kv"><dt>Target</dt><dd><b>${a.count}</b> customers · ${!campTargets(c)&&!campHasTarget(c)?'everyone — Universal campaign, no segment':c.lists.map(l=>`${l.id} (${l.mode})`).join(', ')||'no segment'}</dd><dt>Tags</dt><dd>${(c.tags||[]).map(t=>`<span class="chip">${esc(t)}</span>`).join(' ')||'—'}</dd><dt>Offer</dt><dd>${!campOffers(c)?'—':c.strategy==='NBO'?'Next Best Offer (Digital Twin)':(c.offers.join(', ')||'no offer')}${promoOn(c)&&c.promo.code?' · promo '+esc(c.promo.code)+' ('+esc(c.promo.kind.toLowerCase())+(c.promo.kind==='Generic'&&promoQty(c)?', quantity '+fmtN(promoQty(c)):'')+')':''}</dd><dt>Content</dt><dd>${c.plans.map(p=>p.ch==='order'?`<div>Order · ${ordOf(p).product?esc(ordOf(p).product)+' · '+esc(ordDiscText(ordOf(p))):'<i>no product</i>'}</div>`:`<div>${chName(p.ch)} · ${planFilled(p)?esc((p.slots.subject||p.slots.title||p.slots.body||'').slice(0,60))+(tplHidden(p.ch)?'':' <span style="color:var(--ink-3)">· '+esc((tplOf(p.content)||{}).name||'')+'</span>'):'<i>no content</i>'}${planModeText(p)!=='Single'?' · '+planModeText(p):''}</div>`).join('')||'—'}</dd><dt>Rules</dt><dd>${rulesText(c)}</dd><dt>Schedule</dt><dd>${esc(planSchedText(c))}${(c.sched||{}).sto?' · STO':''} · next ${planNext(c)}</dd><dt>Journeys</dt><dd>${u.join(', ')||'not referenced'}</dd></dl>
       <div class="note span2">Read-only overview of the whole campaign. Submitting and approving happen in the <b>Approval</b> step. No messages are sent from this environment.</div>
       <div class="span2"><button class="btn outline sm" id="camp-pdf" title="Opens the print dialog with this summary — choose Save as PDF">Export PDF</button></div></div>`; }
   const rd=campReady(c);
@@ -4783,7 +4761,7 @@ ${c.strategy==='NBO'?'':promoBoxHtml(c)}`; }
   const cur=steps.find(x=>x.i===campStep); const visible=steps.filter(x=>!x.skip); const pos=visible.findIndex(x=>x.i===campStep);
   card.innerHTML=`<div class="card-h"><button class="btn sm outline" id="camp-back">‹ Campaign list</button><h2 style="font-size:16px">${campSel?`Campaign ${c.id}`:'New campaign'}</h2>${statusPill(c.status)}<button type="button" class="typechip ${c.type}" id="camp-typechip" aria-haspopup="true" aria-expanded="false" title="Campaign type — click to change it">${c.type}</button><button type="button" class="goalchip${campGoal(c)?'':' unset'}" id="camp-goalchip" aria-haspopup="true" aria-expanded="false" title="${campGoal(c)?'The goal chosen when the campaign was created — click to change it':'No goal yet — click to choose what the campaign is for'}">${campGoal(c)?'Goal: '+esc(campGoal(c)):'Set goal'} ▾</button>${campSavedAt?`<span class="savebar">✓ Saved ${campSavedAt}</span>`:''}<div class="grow"></div><span style="color:var(--ink-3);font-size:11.5px">Created by ${esc(c.createdBy)} · ${c.created}</span><button class="btn sm outline" id="camp-testsend" title="Send this campaign to a test recipient and see it on the phone, in the mailbox and on the website">Send test</button>${campSel?`<button class="btn sm outline" id="camp-results" title="Operation analysis for this campaign: deliveries, eliminations, promotions, survey responses">Results</button>`:''}</div>
     <div class="stepper">${campStepperHtml(c)}</div>
-    <div style="flex:1;overflow:auto;padding-right:20px"><div style="min-width:0"><h1 class="step-h">${CAMP_STEP_H[campStep]}</h1>${body}</div></div>
+    <div style="flex:1;overflow:auto;padding-right:20px"><div style="min-width:0"><h1 class="step-h">${CAMP_STEP_H[campStep]}</h1>${campStep===2&&!campOffers(c)?`<div class="hintline" id="camp-optnote"><span class="pill">optional</span><span>${a_an(c.type)} ${c.type} campaign does not need an offer. Add one if the message carries it.</span></div>`:campStep===1&&!campTargets(c)?`<div class="hintline" id="camp-optnote"><span class="pill">optional</span><span>A Universal campaign reaches every customer. Include a segment only to narrow it; global exclusion lists always apply.</span></div>`:''}${body}</div></div>
     <div class="toolrow" style="border-top:1px solid var(--line-2);justify-content:flex-end;padding:12px 20px"><button class="btn dark" id="camp-prev" ${pos===0?'disabled':''}>Back</button><button class="btn grey" id="camp-save">Save</button><button class="btn outline" id="camp-saveclose">Save &amp; close</button>${campStep===6?`<button class="btn primary" id="camp-activate" ${finalDis?'disabled':''}>${finalBtn}</button>`:''}${pos<visible.length-1?`<button class="btn ${campStep===6?'outline':'primary'}" id="camp-next">${campStep===6?'Summary ›':'Next'}</button>`:''}</div>`;
   const g=id=>card.querySelector('#'+id);
   g('camp-back').onclick=()=>{ campMode='list'; renderCampaigns(); };
@@ -4834,34 +4812,20 @@ ${c.strategy==='NBO'?'':promoBoxHtml(c)}`; }
 /* ---------- CONTENT ---------- */
 let ctCh='email', ctSel='TPL-EML-1', ctMode='list', ctDraft=null, ctDevice='desktop', ctCode=false, ctLang='en', ctVar='A', ctCust=CUSTOMERS[0].id;
 const ctSw={gmail:false,utm:true,opens:true,clicks:true};
-let ctSavedAt='', ctQ='';
-function ctOpen(id){ ctMode='editor'; ctSel=id; ctSavedAt=''; const it=id?tplOf(id):null; ctDraft=it?JSON.parse(JSON.stringify(it)):ctBlank(); renderContent(); }
+let ctSavedAt='', ctDone=null;
+/* Templates have no page of their own: a template is created where it is needed, in the campaign's
+   Channel & content step (+ New template), and the whole list is in Parameters › Templates. */
+function tplDlg(ch,id,done){ tplDlgClose(); ctCh=ch; ctSavedAt=''; const it=id?tplOf(id):null; ctDraft=it?JSON.parse(JSON.stringify(it)):Object.assign(ctBlank(),{status:'Active'}); ctDone=done||null;
+  const m=document.createElement('div'); m.className='modal-bg'; m.id='tpl-dlg'; m.innerHTML=`<div class="card modal" id="ct-card" role="dialog" aria-modal="true" aria-label="Template" style="overflow:auto"></div>`; document.body.appendChild(m);
+  m._esc=e=>{ if(e.key==='Escape') tplDlgClose(); }; document.addEventListener('keydown',m._esc); m.onclick=e=>{ if(e.target===m) tplDlgClose(); };
+  renderCtEditor(m.firstChild); const n=m.querySelector('[data-k="name"]'); if(n) n.focus(); }
+function tplDlgClose(){ const m=document.getElementById('tpl-dlg'); if(!m) return; document.removeEventListener('keydown',m._esc); m.remove(); ctDone=null; }
 function ctBlank(){ const pre={sms:'SMS',email:'EML',push:'PSH',webpush:'WPN',inapp:'INA',chatbot:'BOT',wsc:'WSC',banner:'BAN',tm:'TM',survey:'SRV',isms:'ISMS',mms:'MMS',whatsapp:'WA'}[ctCh]; const n=tplFor(ctCh).length+1; return {id:`TPL-${pre}-${n}`,ch:ctCh,name:'',desc:'',layout:ctCh==='email'?'hero':'',status:'Draft',updated:TODAY,by:DEMO_USERS.me,fixed:[],dflt:false,hidden:false}; }
 function smsSegs(t){ const uni=/[^\x00-\x7F]/.test(t); const per=uni?70:160; return {len:t.length,segs:Math.max(1,Math.ceil(t.length/per)),enc:uni?'UCS-2 (70/segment)':'GSM-7 (160/segment)'}; }
 function tplUsedBy(id){ return CAMPAIGNS.filter(c=>(c.plans||[]).some(p=>p.content===id||p.contentB===id)).map(c=>c.id).concat(JOURNEYS.filter(j=>j.nodes.some(n=>n.type==='delivery'&&String(n.cfg.content||'').startsWith(id))).map(j=>j.id)); }
-function renderContent(){
-  const nav=document.getElementById('ct-subnav'), card=document.getElementById('ct-card'); if(!nav||!card) return;
-  nav.innerHTML=CONTENT_CHANNELS.filter(ch=>ch.k!=='survey').map(ch=>`<button class="${ch.k===ctCh?'on':''}" data-ch="${ch.k}"><svg viewBox="0 0 24 24"><path d="${ch.ic}"/></svg>${ch.n}<span class="n">${tplFor(ch.k).length}</span></button>`).join('');
-  nav.querySelectorAll('button').forEach(b=>b.onclick=()=>{ ctCh=b.dataset.ch; ctMode='list'; renderContent(); });
-  if(curView==='content'){ const chn=CONTENT_CHANNELS.find(x=>x.k===ctCh); setCrumb(ctMode==='list'?chn.n+' templates':`${chn.n} › ${ctDraft&&tplOf(ctDraft.id)?ctDraft.id:'New'}`); }
-  if(ctMode==='list') renderCtList(card); else renderCtEditor(card);
-}
 /* which exclusion segments touch this channel — shown on the content pages so the marketer keeps the segment decision in view */
 function exclForChannel(ch){ const k=ch==='isms'?'sms':ch; return MLS.filter(m=>m.excl&&(!(m.exclCh&&m.exclCh.length)||m.exclCh.includes(k))); }
 function exclHint(ch){ const ex=exclForChannel(ch); const chn=CONTENT_CHANNELS.find(x=>x.k===ch); if(!ex.length) return `<div class="hintline"><span class="pill">no exclusion list on ${chn.n}</span><span>Exclusions are applied at delivery time, so this content stays reusable in any campaign.</span></div>`; return `<div class="hintline"><span class="pill warn">${ex.length} exclusion list${ex.length>1?'s':''} on ${chn.n}</span><span>${ex.map(m=>`<b>${m.id}</b> ${esc(m.name)} (${evalML(m).count})`).join(' · ')} — removed at delivery time; content stays reusable.</span></div>`; }
-function renderCtList(card){
-  const chn=CONTENT_CHANNELS.find(x=>x.k===ctCh); const items=tplFor(ctCh);
-  const tq=(ctQ||'').toLowerCase(); const shown=items.filter(i=>!tq||i.name.toLowerCase().includes(tq)||i.id.toLowerCase().includes(tq)||(i.desc||'').toLowerCase().includes(tq));
-  card.innerHTML=`<div class="card-h"><h2>${chn.n} templates</h2><div class="grow"></div><button class="btn primary sm" id="ct-new" style="white-space:nowrap">+ New ${chn.n.toLowerCase()} template</button><p>A template is the <b>design</b> of a channel message: layout, brand blocks, fixed elements and the slots the marketer fills. It carries no campaign text. The <b>content</b> — the filled slots, placeholders, language variants, A/B — is written inside a campaign or journey delivery and belongs to that delivery.${tplHidden(ctCh)?` <b>${chn.n}</b> has no design to choose, so its default template is applied automatically and marketers never see it.`:''}</p></div>
-    <div class="toolrow" style="gap:8px"><div class="search-in"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="ct-q" placeholder="Search ${chn.n.toLowerCase()} templates by name or ID" value="${esc(ctQ||'')}"></div><span class="kpi"><b>${shown.length}</b> of ${items.length} templates</span></div>
-    <div class="padx" style="padding-top:0"><table class="tbl" style="table-layout:fixed"><thead><tr><th style="width:30%">Template</th><th style="width:20%">Slots the marketer fills</th><th style="width:17%">Fixed blocks</th><th style="width:11%">Used in deliveries</th><th style="width:7%">Status</th><th style="width:9%">Updated</th><th>Actions</th></tr></thead><tbody>
-    ${shown.map(i=>{ const u=tplUsedBy(i.id); return `<tr class="row" data-id="${i.id}"><td><span class="lnk">${esc(i.name)}</span> <span class="mono" style="color:var(--ink-3)">${i.id}</span>${i.dflt?' <span class="pill acc">default</span>':''}${i.hidden?' <span class="pill" title="Applied automatically; marketers never pick it">auto</span>':''}<br><span style="color:var(--ink-3);font-size:11px">${esc(i.desc||'')}</span></td><td>${slotsFor(i.ch).map(([k,l])=>`<span class="chip">${l}</span>`).join(' ')}</td><td>${(i.fixed||[]).map(f=>`<span class="chip" style="background:var(--green-soft);border-color:transparent">${esc(f)}</span>`).join(' ')||'—'}</td><td>${u.map(x=>`<span class="chip">${x}</span>`).join(' ')||'—'}</td><td><span class="pill ${i.status==='Active'?'ok':'warn'}">${i.status}</span></td><td class="num" style="white-space:nowrap">${i.updated}<br><span style="color:var(--ink-3)">${esc(i.by)}</span></td><td><span class="act" style="display:flex;flex-wrap:wrap"><button class="btn sm outline" data-edit="${i.id}">Edit</button><button class="btn sm outline" data-copy="${i.id}">Copy</button></span></td></tr>`; }).join('')||`<tr><td colspan="7" class="empty">No ${chn.n} template yet.</td></tr>`}</tbody></table></div>`;
-  card.querySelector('#ct-new').onclick=()=>ctOpen(null);
-  card.querySelector('#ct-q').oninput=e=>{ ctQ=e.target.value; const v=ctQ; renderCtList(card); const i=card.querySelector('#ct-q'); i.focus(); i.setSelectionRange(v.length,v.length); };
-  card.querySelectorAll('tr.row').forEach(tr=>tr.onclick=e=>{ if(e.target.tagName==='BUTTON') return; ctOpen(tr.dataset.id); });
-  card.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>ctOpen(b.dataset.edit));
-  card.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{ const src=tplOf(b.dataset.copy); ctOpen(null); const id=ctDraft.id; Object.assign(ctDraft,JSON.parse(JSON.stringify(src)),{id,name:src.name+' (copy)',status:'Draft',dflt:false}); renderContent(); toast('Template copied',`${src.id} copied into ${id} — rename and save.`); });
-}
 function ctPreviewHtml(d,cust){
   const R=t=>resolveParams(t,cust,true); const lang=pickVariant(d,cust); const txt=d.variants[lang]||'';
   if(d.ch==='email'){ const subj=R((d.subject||{})[ctVar]||(d.subject||{}).A||''); const lay=d.layout||'hero'; return `<div class="mail ${ctDevice==='mobile'?'m':''}"><div style="padding:10px 14px;border-bottom:1px solid var(--line-2);font-size:12px;color:var(--ink-2)"><b style="color:var(--ink)">Subject:</b> ${subj||'<i>(no subject)</i>'}<br><span style="color:var(--ink-3)">${R(d.preheader||'')||'&nbsp;'}</span></div><div class="hd"><i></i>Demo Telco</div>${lay==='promo'?`<div style="height:120px;background:linear-gradient(135deg,var(--green-soft),var(--orange-soft));display:grid;place-items:center;color:var(--ink-3);font-size:11px">product image slot</div>`:''}${lay==='plain'?`<div class="bd" style="padding-bottom:0"><h1 style="font-size:18px;margin:0 0 4px">${R(d.hero)||'<i>Headline</i>'}</h1><p style="margin:0;color:var(--ink-2)">${R(d.lead)}</p></div>`:`<div class="hero"><h1>${R(d.hero)||'<i>Headline</i>'}</h1><p>${R(d.lead)}</p></div>`}<div class="bd">${R(d.body)||'<i>Body text…</i>'}${lay==='promo'?`<div style="display:flex;gap:8px;margin-top:10px">${['Benefit 1','Benefit 2','Benefit 3'].map(b=>`<span class="chip" style="flex:1;text-align:center">${b}</span>`).join('')}</div>`:''}<br><span class="cta">${esc(d.cta||'Open')}</span></div><div class="ft">You receive this because you are a Demo Telco customer · Unsubscribe · ${ctSw.utm?'utm_campaign=433_renewal':''}</div></div>`; }
@@ -4877,12 +4841,12 @@ function ctPreviewHtml(d,cust){
 function renderCtEditor(card){
   const d=ctDraft; const chn=CONTENT_CHANNELS.find(x=>x.k===d.ch); const cust=CUSTOMERS.find(c=>c.id===ctCust)||CUSTOMERS[0]; const g=id=>card.querySelector('#'+id);
   const sample=slotsFor(d.ch).reduce((o,[k])=>{ o[k]=SAMPLE_SLOTS[k]||k; return o; },{}); const prevItem=contentToItem(d.ch,d.id,sample,{layout:d.layout}); const used=tplUsedBy(d.id);
-  card.innerHTML=`<div class="card-h"><button class="btn sm outline" id="ct-back">‹ ${chn.n} templates</button><h2 style="font-size:16px">${chn.n} template · ${d.id}</h2><span class="pill ${d.status==='Active'?'ok':'warn'}">${d.status}</span>${ctSavedAt?`<span class="savebar">✓ Saved ${ctSavedAt}</span>`:''}<div class="grow"></div><span style="color:var(--ink-3);font-size:11.5px">Updated ${d.updated} · ${esc(d.by)}</span></div>
+  card.innerHTML=`<div class="card-h"><h2 style="font-size:16px">${tplOf(d.id)?'Edit':'New'} ${chn.n} template · ${d.id}</h2><span class="pill ${d.status==='Active'?'ok':'warn'}">${d.status}</span>${ctSavedAt?`<span class="savebar">✓ Saved ${ctSavedAt}</span>`:''}<div class="grow"></div><span style="color:var(--ink-2);font-size:11.5px">Updated ${d.updated} · ${esc(d.by)}</span><button class="btn sm outline" id="ct-back">Cancel</button></div>
     <div class="hintline"><span class="pill">design only</span><span>What you set here is the same for every campaign that uses this template. The text goes into the slots when a marketer writes the content of a delivery.</span></div>
     <div class="split" style="grid-template-columns:1fr 360px;padding:0 20px 16px;flex:1;min-height:0">
       <div style="display:flex;flex-direction:column;min-width:0;gap:10px">
         <div class="form2" style="padding:0;gap:10px 14px">
-          <div class="fld"><label class="req">Template name ${tip('How marketers see it in the design dropdown of the content step.')}</label><input data-k="name" value="${esc(d.name)}" placeholder="${chn.n} design name"></div>
+          <div class="fld"><label class="req">Template name ${tip('How marketers see it in the design dropdown of the content step.')}</label><input id="ct-name-in" data-k="name" value="${esc(d.name)}" placeholder="${chn.n} design name"></div>
           <div class="fld"><label>Status</label><select data-k="status"><option ${d.status==='Draft'?'selected':''}>Draft</option><option ${d.status==='Active'?'selected':''}>Active</option></select></div>
           <div class="fld span2"><label>Description ${tip('One line on when to use this design.')}</label><input data-k="desc" value="${esc(d.desc||'')}"></div>
           ${d.ch==='email'?`<div class="fld"><label>Layout ${tip('The block structure of the mail. The Stripo editor opens here in the product.')}</label><select data-k="layout"><option value="hero" ${d.layout==='hero'?'selected':''}>Hero block + button</option><option value="plain" ${d.layout==='plain'?'selected':''}>Plain letter (no hero)</option><option value="promo" ${d.layout==='promo'?'selected':''}>Promo — image + benefits</option></select></div><div class="fld"><label>Editor</label><button class="btn sm outline" disabled title="Concept — opens the block editor">Open in block editor (Stripo)</button></div>`:''}
@@ -4900,15 +4864,14 @@ function renderCtEditor(card){
           ${used.length?'<div class="note">Changing a fixed block or the layout changes every delivery on this template. Copy it instead for a new design.</div>':''}
           <div class="sec">Where the text comes from</div><div style="font-size:12px;color:var(--ink-2)">Campaign › Channel &amp; content, or a journey Delivery step. Each delivery owns its content; the template stays untouched.</div>
           <div class="sec">Channel defaults</div><div style="font-size:12px;color:var(--ink-2)">Sender <b>${esc((CH_DEFAULTS[d.ch]||['—'])[0])}</b> · gateway ${esc((CH_DEFAULTS[d.ch]||['','—'])[1])} — Parameters › Channels &amp; senders.</div>
-          <div class="fld" style="margin-top:8px"><div class="row"><button class="btn grey" id="ct-save">Save</button><button class="btn primary" id="ct-saveclose">Save &amp; close</button></div></div>
+          <div class="fld" style="margin-top:8px"><div class="row"><button class="btn primary" id="ct-save">Save template</button></div></div>
         </div>
       </aside>
     </div>`;
-  g('ct-back').onclick=()=>{ ctMode='list'; renderContent(); };
+  g('ct-back').onclick=tplDlgClose;
   card.querySelectorAll('[data-dev]').forEach(b=>b.onclick=()=>{ ctDevice=b.dataset.dev; renderCtEditor(card); });
   card.querySelectorAll('[data-k]').forEach(el=>{ el.oninput=el.onchange=()=>{ const k=el.dataset.k; if(el.type==='checkbox') d[k]=el.checked; else if(k==='fixed') d.fixed=el.value.split(',').map(x=>x.trim()).filter(Boolean); else d[k]=el.value; if(k==='layout'||k==='status') renderCtEditor(card); else if(k==='fixed'){} }; });
-  g('ct-save').onclick=()=>{ if(!d.name.trim()){ toast('Template name is required','','bad'); return; } d.updated=TODAY; d.by=DEMO_USERS.me; if(d.dflt) tplFor(d.ch).forEach(t=>{ if(t.id!==d.id) t.dflt=false; }); const i=TEMPLATES.findIndex(x=>x.id===d.id); if(i>=0) TEMPLATES[i]=JSON.parse(JSON.stringify(d)); else TEMPLATES.push(JSON.parse(JSON.stringify(d))); ['sms','email','push','webpush','wsc','chatbot','tm'].forEach(ch=>{ CONTENTS[ch]=tplFor(ch).map(t=>`${t.id} · ${t.name}`); }); CONTENTS.whatsapp=tplFor('chatbot').map(t=>`${t.id} · ${t.name}`); ctSavedAt=new Date().toTimeString().slice(0,5); toast(`Saved · ${d.id}`,`${d.name} — available as a design when a marketer writes ${chn.n} content.`); renderCtEditor(card); };
-  g('ct-saveclose').onclick=()=>{ if(!d.name.trim()){ toast('Template name is required','','bad'); return; } g('ct-save').onclick(); ctMode='list'; renderContent(); };
+  g('ct-save').onclick=()=>{ if(!d.name.trim()){ toast('Template name is required','Give the design a name.','bad'); g('ct-name-in')&&g('ct-name-in').focus(); return; } d.updated=TODAY; d.by=DEMO_USERS.me; if(d.dflt) tplFor(d.ch).forEach(t=>{ if(t.id!==d.id) t.dflt=false; }); const i=TEMPLATES.findIndex(x=>x.id===d.id); if(i>=0) TEMPLATES[i]=JSON.parse(JSON.stringify(d)); else TEMPLATES.push(JSON.parse(JSON.stringify(d))); ['sms','email','push','webpush','wsc','chatbot','tm'].forEach(ch=>{ CONTENTS[ch]=tplFor(ch).map(t=>`${t.id} · ${t.name}`); }); CONTENTS.whatsapp=tplFor('chatbot').map(t=>`${t.id} · ${t.name}`); const done=ctDone; tplDlgClose(); toast(`Saved · ${d.id}`,`${d.name} — available as a design for ${chn.n} content.`); if(done) done(d.id); if(curView==='parameters') renderParameters(); };
 }
 
 /* ---------- SEGMENTATION (segment builder) ---------- */
@@ -5061,24 +5024,6 @@ function renderSegForm(){
   const ub=g('seg-usedby'); if(ub){ const u=segEdit?JOURNEYS.filter(j=>String(j.nodes[0].cfg.segment).startsWith(segEdit)).map(j=>j.id).concat(CAMPAIGNS.filter(c=>(c.lists||[]).some(l=>l.id===segEdit)).map(c=>'Campaign '+c.id)):[]; ub.innerHTML=u.map(x=>`<span class="chip">${x}</span>`).join('')||'<span style="color:var(--ink-3);font-size:12px">not used yet</span>'; }
   renderSegInsight();
 }
-/* concept: natural-language → filters (rule-based stand-in for the assistant) */
-function segFromText(t){
-  const s=t.toLowerCase(); const out=[]; let m;
-  if(/\bprepaid\b/.test(s)) out.push({col:'CUSTOMER_TYPE',op:'equals',val:'prepaid'}); else if(/\bpostpaid\b/.test(s)) out.push({col:'CUSTOMER_TYPE',op:'equals',val:'postpaid'});
-  if((m=s.match(/expir\w*\s+(?:in|within)\s+(?:the\s+)?(?:next\s+)?(\d+)\s+day/))) out.push({col:'PACKAGE_EXPIRY_DATE',op:'in next days',val:m[1]});
-  else if((m=s.match(/(\d+)\s+days?\s+(?:before|until)\s+(?:package\s+)?expir/))) out.push({col:'PACKAGE_EXPIRY_DATE',op:'in next days',val:m[1]});
-  if((m=s.match(/churn\s*(?:risk)?\s*(?:above|over|>|at least|≥)\s*(0?\.\d+|\d+%?)/))) { let v=m[1].replace('%',''); if(+v>1) v=String(+v/100); out.push({col:'CHURN_RISK',op:'greater and equal',val:v}); }
-  if((m=s.match(/\b(?:in|from|region[s]?)\s+((?:[a-zçğıöşü]+)(?:\s*(?:,|or|and)\s*[a-zçğıöşü]+)+)/))) { const regs=m[1].split(/\s*(?:,|or|and)\s*/).map(x=>x.trim()).filter(x=>x&&!['the','next','last'].includes(x)); if(regs.length>1) out.push({col:'REGION',op:'in',val:regs.map(r=>r[0].toUpperCase()+r.slice(1)).join(', ')}); }
-  else if((m=s.match(/\bin\s+(kyiv|odesa|lviv|kharkiv|dnipro)\b/))) out.push({col:'REGION',op:'equals',val:m[1][0].toUpperCase()+m[1].slice(1)});
-  if(/\b5g\b/.test(s)) out.push({col:'DEVICE_5G',op:'equals',val:'Y'});
-  if(/\bno\s+unlimited\b|\bnot\s+(?:on\s+)?unlimited\b/.test(s)) out.push({col:'PLAN',op:'not equals',val:'Unlimited'}); else if(/\bunlimited\b/.test(s)) out.push({col:'PLAN',op:'equals',val:'Unlimited'});
-  if((m=s.match(/(?:new|joined|tenure)\D{0,25}?(\d+)\s+day/))) out.push({col:'TENURE_DAYS',op:'lower and equal',val:m[1]});
-  if(/\bapp\b/.test(s)&&/\b(?:without|no|not)\b/.test(s)) out.push({col:'APP_INSTALLED',op:'equals',val:'N'}); else if(/\bapp\s+(?:installed|users?)\b/.test(s)) out.push({col:'APP_INSTALLED',op:'equals',val:'Y'});
-  if((m=s.match(/balance\s*(?:below|under|<|less than)\s*(\d+)/))) out.push({col:'BALANCE_UAH',op:'lower',val:m[1]});
-  if(/\b(?:opened|clicked)\b/.test(s)) { out.push({col:/clicked/.test(s)?'CLICKED':'OPENED',op:'equals',val:'Y'}); if((m=s.match(/campaign\s*(\d+)/))) out.push({col:'CAMPAIGN_ID',op:'equals',val:m[1]}); }
-  if(/\btest\b/.test(s)&&/\b(?:exclude|without|no)\b/.test(s)) out.push({col:'IS_TEST_CUSTOMER',op:'equals',val:'N'});
-  return out;
-}
 /* live audience insight: count, reachability, breakdowns — recomputed on every filter edit (single-hue bars = magnitude; orange = the highlighted bucket) */
 function renderSegInsight(){
   const box=document.getElementById('seg-insight'); if(!box) return; const m=segDraft; const res=evalML(m); const rows=res.rows; const n=res.count; const total=(m.dm==='Event'?EVENT_ROWS:DATAMART_ROWS).length; const pct=(a,b)=>b?Math.round(100*a/b):0;
@@ -5132,9 +5077,25 @@ function renderSegList(){
   document.querySelectorAll('#seg-table [data-del]').forEach(b=>b.onclick=()=>{ const i=MLS.findIndex(x=>x.id===b.dataset.del); if(i<0) return; const m=MLS[i]; if(used(m.id).length){ toast('Cannot delete',`${m.id} is the target audience of ${used(m.id).join(', ')}.`,'bad'); return; } MLS.splice(i,1); MLISTS=MLISTS_get(); if(segEdit===m.id) segLoad(null); toast('Deleted',`${m.id} · ${m.name} removed.`,'warn'); renderSegList(); });
 }
 const SEG_GROUPS=[{n:'Package renewal',d:'Expiry and renewal audiences',o:'Marketing ops'},{n:'Retention',d:'Churn-risk and save lists',o:'CVM'},{n:'Onboarding',d:'New subscriber lifecycle',o:'Marketing ops'},{n:'Upsell',d:'Cross-sell / upsell candidates',o:'CVM'},{n:'Exclusions',d:'Regulatory and do-not-contact lists',o:'Admin'},{n:'Ad-hoc',d:'One-off lists',o:'—'}];
-const CH_DEFAULTS={sms:['DEMO-TELCO','SMSC-1 (SMPP)','200,000','MSISDN'],isms:['DEMO-TELCO','SMSC-1 (SMPP, MO enabled)','50,000','MSISDN'],mms:['DEMO-TELCO','MMSC (MM7)','20,000','MSISDN'],email:['offers@example.com','SES relay','500,000','EMAIL'],whatsapp:['Demo Telco (business account)','WhatsApp Business API','100,000','MSISDN'],order:['—','BSS order management (TMF622)','50,000','CUSTOMER_ID'],push:['Demo Telco app','FCM / APNs','1,000,000','DEVICE_TOKEN'],webpush:['www.example.com','Web push service','300,000','BROWSER_ID'],tm:['Contact centre','Dialer export (CSV)','5,000','MSISDN'],inapp:['—','Decision API (pull)','—','CUSTOMER_ID'],wsc:['—','Decision API (pull)','—','CUSTOMER_ID'],chatbot:['—','Decision API (pull)','—','CUSTOMER_ID']};
+const CH_DEFAULTS={sms:['DEMO-TELCO','SMSC-1 (SMPP)','200,000','MSISDN'],isms:['DEMO-TELCO','SMSC-1 (SMPP, MO enabled)','50,000','MSISDN'],mms:['DEMO-TELCO','MMSC (MM7)','20,000','MSISDN'],email:['offers@example.com','SES relay','500,000','EMAIL'],whatsapp:['Demo Telco (business account)','WhatsApp Business API','100,000','MSISDN'],order:['—','BSS order management (TMF622)','50,000','CUSTOMER_ID'],push:['Demo Telco app','FCM / APNs','1,000,000','DEVICE_TOKEN'],webpush:['www.example.com','Web push service','300,000','BROWSER_ID'],tm:['Contact centre','Dialer export (CSV)','5,000','MSISDN'],inapp:['—','Shown on request (pull)','—','CUSTOMER_ID'],wsc:['—','Shown on request (pull)','—','CUSTOMER_ID'],chatbot:['—','Shown on request (pull)','—','CUSTOMER_ID']};
+let parSec='form', parTplCh='';
+const parSeen={};
+function parGo(sec){ parSec=sec; renderParameters(); }
 function renderParamsExtra(){
-  const cfg=document.getElementById('par-cfg'); if(cfg){ cfg.innerHTML=[['objective','Objective','one or two sentences on what the campaign should achieve; shown to the approver'],['desc','Description','long free text at the bottom of the Info step — off by default to keep the form simple'],['multiBrand','Multi-brand — show "Campaign Brand"','single-brand customers never see the field; the brand is fixed to '+CAMP_LABELS[0]]].map(([k,l,d])=>`<label class="ck" style="display:flex;gap:8px;padding:4px 0;align-items:flex-start"><input type="checkbox" data-cfg="${k}" ${CAMP_CFG[k]?'checked':''} style="margin-top:2px"> <span><b>${l}</b> <span style="color:var(--ink-3)">— ${d}</span></span></label>`).join('')+`<div class="note" style="margin-top:8px">Per customer / version. Campaign Status and Budget fields are gone for good (unused for years). Hidden fields keep their default value.</div>`; cfg.querySelectorAll('[data-cfg]').forEach(el=>el.onchange=()=>{ CAMP_CFG[el.dataset.cfg]=el.checked; toast('Campaign form updated',`${el.checked?'Showing':'Hiding'} ${el.dataset.cfg==='multiBrand'?'Campaign Brand':el.dataset.cfg==='desc'?'Description':'Objective'} in the Info step.`); }); }
+  const CFG_ROWS=[['objective','Objective','one or two sentences on what the campaign should achieve; shown to the approver'],['desc','Description','long free text at the bottom of the Info step — off by default to keep the form simple'],['multiBrand','Multi-brand — show "Campaign Brand"','single-brand customers never see the field; the brand is fixed to '+CAMP_LABELS[0]],['category','Category','reporting dimension, pre-filled from the goal; shown in the Info step, the campaign list and its filters'],['subcategory','Sub Category','second level under the category; needs Category']];
+  const cfg=document.getElementById('par-cfg'); if(cfg){ cfg.innerHTML=CFG_ROWS.map(([k,l,d])=>`<label class="ck" style="display:flex;gap:8px;padding:4px 0;align-items:flex-start"><input type="checkbox" data-cfg="${k}" ${CAMP_CFG[k]&&(k!=='subcategory'||CAMP_CFG.category)?'checked':''} ${k==='subcategory'&&!CAMP_CFG.category?'disabled':''} style="margin-top:2px"> <span><b>${l}</b> <span style="color:var(--ink-2)">— ${d}</span></span></label>`).join('')+`<div class="note" style="margin-top:8px">Per customer / version. Campaign Status and Budget fields are gone for good (unused for years). Hidden fields keep their default value.</div>`; cfg.querySelectorAll('[data-cfg]').forEach(el=>el.onchange=()=>{ const k=el.dataset.cfg; CAMP_CFG[k]=el.checked; if(k==='category'&&!el.checked) campFilter.category=''; toast('Campaign form updated',`${el.checked?'Showing':'Hiding'} ${k==='multiBrand'?'Campaign Brand':CFG_ROWS.find(r=>r[0]===k)[1]}${k==='category'||k==='subcategory'?' in the Info step, the campaign list and its filters.':' in the Info step.'}`); renderParamsExtra(); }); }
+  const pc=document.getElementById('par-cats'); if(pc){ const sub=cfgSub(); pc.innerHTML=!cfgCat()?'':`<div class="h4">Categories <span style="font-weight:400;color:var(--ink-2)">— the list a campaign's Category${sub?' and Sub Category':''} choose from</span></div><div class="padx" style="padding-top:0"><table class="tbl"><thead><tr><th style="width:22%">Category</th>${sub?'<th>Sub categories</th>':''}<th style="width:110px">Campaigns</th></tr></thead><tbody>${Object.keys(CAMP_CATS).map(k=>`<tr><td><b>${esc(k)}</b></td>${sub?`<td><span class="chips" style="align-items:center">${CAMP_CATS[k].map(x=>`<span class="chip">${esc(x)}</span>`).join('')}<input data-subadd="${esc(k)}" maxlength="40" placeholder="+ Sub category, Enter" aria-label="Add a sub category to ${esc(k)}" style="width:170px;padding:3px 8px;font-size:12px"></span></td>`:''}<td class="num">${CAMPAIGNS.filter(c=>c.category===k).length}</td></tr>`).join('')}</tbody></table><div style="display:flex;gap:8px;margin-top:10px"><input id="par-cat-name" maxlength="40" placeholder="New category name" aria-label="New category name" style="max-width:240px"><button class="btn sm outline" id="par-cat-add">+ Add category</button></div></div>`;
+    const add=pc.querySelector('#par-cat-add'); if(add){ const inp=pc.querySelector('#par-cat-name'); const go=()=>{ const n=inp.value.trim(); if(!n){ inp.focus(); return; } if(Object.keys(CAMP_CATS).some(x=>x.toLowerCase()===n.toLowerCase())){ toast('This category exists already',n,'bad'); return; } CAMP_CATS[n]=['General']; toast('Category added',n,'ok'); renderParamsExtra(); }; add.onclick=go; inp.onkeydown=e=>{ if(e.key==='Enter') go(); }; }
+    pc.querySelectorAll('[data-subadd]').forEach(inp=>inp.onkeydown=e=>{ if(e.key!=='Enter') return; const n=inp.value.trim(), k=inp.dataset.subadd; if(!n) return; if(CAMP_CATS[k].some(x=>x.toLowerCase()===n.toLowerCase())){ toast('This sub category exists already',n,'bad'); return; } CAMP_CATS[k].push(n); toast('Sub category added',`${k} › ${n}`,'ok'); renderParamsExtra(); }); }
+  const pt=document.getElementById('par-tpl'); if(pt){ const chs=CONTENT_CHANNELS.filter(ch=>ch.k!=='survey'&&ch.k!=='banner'||tplFor(ch.k).length).filter(ch=>ch.k!=='survey'); const csel=document.getElementById('par-tpl-ch'); csel.innerHTML=`<option value="">All channels</option>`+chs.map(ch=>`<option value="${ch.k}" ${parTplCh===ch.k?'selected':''}>${ch.n}</option>`).join(''); csel.onchange=()=>{ parTplCh=csel.value; renderParamsExtra(); };
+    const items=TEMPLATES.filter(t=>!parTplCh||t.ch===parTplCh); const chN=k=>(CONTENT_CHANNELS.find(x=>x.k===k)||{n:k}).n;
+    pt.innerHTML=`<table class="tbl" style="table-layout:fixed"><thead><tr><th style="width:29%">Template</th><th style="width:11%">Channel</th><th style="width:17%" title="The slots a campaign fills">Slots</th><th style="width:17%">Used in</th><th style="width:9%">Status</th><th>Actions</th></tr></thead><tbody>${items.map(t=>{ const u=tplUsedBy(t.id); return `<tr data-id="${t.id}"><td><b style="font-weight:500">${esc(t.name)}</b> <span class="mono" style="color:var(--ink-2)">${t.id}</span>${t.dflt?' <span class="pill acc">default</span>':''}${t.hidden?' <span class="pill" title="Applied automatically; nobody picks it">auto</span>':''}<br><span style="color:var(--ink-2);font-size:11px">${esc(t.desc||'')}</span></td><td>${esc(chN(t.ch))}</td><td>${slotsFor(t.ch).map(([k,l])=>`<span class="chip">${l}</span>`).join(' ')}</td><td>${u.map(x=>`<span class="chip">${x}</span>`).join(' ')||'—'}</td><td><span class="pill ${t.status==='Active'?'ok':'warn'}">${t.status}</span></td><td><span class="act" style="display:flex;gap:4px"><button class="btn sm outline" data-tedit="${t.id}">Edit</button><button class="btn sm outline" data-tcopy="${t.id}">Copy</button></span></td></tr>`; }).join('')||'<tr><td colspan="6" class="empty">No template for this channel yet.</td></tr>'}</tbody></table>`;
+    pt.querySelectorAll('[data-tedit]').forEach(b=>b.onclick=()=>tplDlg(tplOf(b.dataset.tedit).ch,b.dataset.tedit));
+    pt.querySelectorAll('[data-tcopy]').forEach(b=>b.onclick=()=>{ const src=tplOf(b.dataset.tcopy); tplDlg(src.ch,null); const id=ctDraft.id; Object.assign(ctDraft,JSON.parse(JSON.stringify(src)),{id,name:src.name+' (copy)',status:'Draft',dflt:false}); renderCtEditor(document.getElementById('ct-card')); });
+    document.getElementById('par-tpl-new').onclick=()=>tplDlg(parTplCh||'email',null); }
+  document.querySelectorAll('#par-subnav button').forEach(b=>{ b.classList.toggle('on',b.dataset.sec===parSec); b.onclick=()=>parGo(b.dataset.sec); });
+  document.querySelectorAll('#par-card .par-sec').forEach(d=>{ d.hidden=d.dataset.sec!==parSec; });
+  if(curView==='parameters'){ parSeen[parSec]=true; setCrumb(document.querySelector(`#par-subnav button[data-sec="${parSec}"]`).textContent); }
   const pr=document.getElementById('par-rules'); if(pr){ pr.innerHTML=`<div class="form2" style="padding:0;gap:10px 16px;grid-template-columns:1fr 1fr 1fr"><div class="fld"><label>Campaign pre-sent period ${tip('Days between two sends of the same campaign to one customer. Was a per-campaign field; now one default for all campaigns.')}</label><select id="par-presend">${CAMP_PRESEND.map(x=>`<option ${RULE_DEFAULTS.presend===x?'selected':''}>${x}</option>`).join('')}</select></div><div class="fld"><label>Campaign Type overlap ${tip('Max. sends per customer per day, per campaign type.')}</label><input value="${RULE_DEFAULTS.overlap}" readonly></div><div class="fld"><label>Channel cooldown ${tip('Days between two sends on the same channel, any campaign.')}</label><div class="chips" style="padding-top:6px">${PLAN_CHANNELS.filter(([k])=>CH_KIND[k]==='push').map(([k,n])=>`<span class="chip">${n} · ${RULE_DEFAULTS.cooldown[k]}</span>`).join('')}</div></div></div>`; pr.querySelector('#par-presend').onchange=e=>{ RULE_DEFAULTS.presend=e.target.value; toast('Pre-sent period updated',`${e.target.value} between two sends of the same campaign — applies to every campaign.`); }; }
   const cht=document.querySelector('#par-ch-table tbody'); if(cht) cht.innerHTML=PLAN_CHANNELS.map(([k,n])=>{ const d=CH_DEFAULTS[k]||['—','—','—','—']; return `<tr><td><b>${n}</b> <span class="chip">${CH_KIND[k]}</span></td><td>${esc(d[0])}</td><td>${esc(d[1])}</td><td class="num">${d[2]}</td><td class="mono">${d[3]}</td></tr>`; }).join('');
 }
@@ -5266,7 +5227,7 @@ function renderDashboard(){ const staleDms=dmStale(); const card=document.getEle
   const noContent=drafts.filter(c=>!rejected.includes(c)&&(c.channels||[]).length&&(c.plans||[]).some(p=>!planFilled(p)));
   const oldestWait=pending.length?Math.max(0,...pending.map(c=>Math.round((new Date(TODAY)-new Date(c.updated))/864e5))):0;
   const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-  const weekSends=active.map(c=>{ const s=c.sched||defaultSched(); if(s.trigger==='Run now') return null; const end=(c.end||'').slice(0,10); let n=0, first=null;
+  const weekSends=active.map(c=>{ const s=c.sched||defaultSched(); if(s.trigger==='Run now'||s.trigger==='Event') return null; const end=(c.end||'').slice(0,10); let n=0, first=null;
     for(let i=0;i<7;i++){ const d=dAdd(TODAY,i); if(end&&d>end) break; const hit=s.type==='Once'?s.date===d:s.type==='Weekly'?s.days.includes(DOW[new Date(d+'T00:00:00Z').getUTCDay()]):s.type==='Daily'?true:i===0; if(hit){ n++; if(!first) first=d+' '+s.time; } }
     return n?{c,n,first}:null; }).filter(Boolean).sort((a,b)=>a.first.localeCompare(b.first));
   const weekN=weekSends.reduce((t,x)=>t+x.n,0), firstSend=weekSends[0];
@@ -5304,7 +5265,7 @@ function renderDashboard(){ const staleDms=dmStale(); const card=document.getEle
     <small style="color:var(--ink-3)">Opened and clicked rates are of delivered. Revenue · BSS feed. Click a campaign for its funnel, channels and control-group uplift.</small>`;
   const detailBody=r=>{ const c=r.c, h=[...c.id].reduce((t,ch)=>t+ch.charCodeAt(0),0); const f=[['Targeted',r.targeted],['Eligible after rules',r.sent],['Delivered',r.del],['Opened',r.opened],['Clicked',r.clicked],['Converted',r.conv]];
     const chs=c.channels&&c.channels.length?c.channels:['sms']; const w=chs.map((k,i)=>1+((h+i*7)%5)/4), wt=w.reduce((t,x)=>t+x,0); const cr=chs.map((k,i)=>({n:chName(k),kind:CH_KIND[k],del:Math.round(r.del*w[i]/wt),conv:Math.round(r.conv*w[i]/wt)}));
-    return `<div class="dbd-h"><div class="grow"><b>${esc(c.name)}</b> <span class="mono" style="color:var(--ink-3)">${c.id}</span> ${statusPill(c.status)}<br><small style="color:var(--ink-3)">${esc(c.category)} › ${esc(c.sub)} · ${chs.map(chName).join(', ')} · ${c.start.slice(0,10)} → ${(c.end||'').slice(0,10)}</small></div>
+    return `<div class="dbd-h"><div class="grow"><b>${esc(c.name)}</b> <span class="mono" style="color:var(--ink-3)">${c.id}</span> ${statusPill(c.status)}<br><small style="color:var(--ink-3)">${cfgCat()?catText(c)+' · ':''}${chs.map(chName).join(', ')} · ${c.start.slice(0,10)} → ${(c.end||'').slice(0,10)}</small></div>
       <button class="btn sm outline" data-go="campaigns:${c.id}">Open campaign ›</button><button class="btn sm outline dbd-x" data-dbclose title="Close — back to the table" aria-label="Close campaign detail">×</button></div>
     <div class="dbd"><div><div class="sec">Funnel</div><div class="fun">${f.map(([l,v])=>`<div class="r"><span>${l}</span><span class="b"><i style="width:${Math.round(100*v/Math.max(1,f[0][1]))}%"></i></span><span class="n">${fmt(v)}</span></div>`).join('')}</div>
       <div class="sec" style="padding-top:8px">Removed by communication rules <small style="font-weight:400;color:var(--ink-2)">— ${fmt(r.elim)} · ${pct(r.elim,r.targeted)} of the target</small></div>
@@ -5891,11 +5852,6 @@ function renderSegmentation(){ renderSegList(); if(curView==='segmentation') set
   g('seg-add').onclick=()=>{ pull(); segDraft.filters.push(qbNewCond()); renderSegForm(); };
   g('seg-addgrp').onclick=()=>{ pull(); segDraft.filters.push({items:[qbNewCond()],logic:segDraft.logic==='OR'?'AND':'OR',not:false}); renderSegForm(); };
   g('seg-group-new').onclick=()=>{ pull(); segGroupDlg(null,n=>{ segDraft.group=n; g('seg-group').value=n; }); };
-  g('seg-nl-go').onclick=()=>{ pull(); const t=g('seg-nl').value.trim(); if(!t){ toast('Describe the audience','Type a sentence such as "prepaid customers in Kyiv or Odesa whose package expires in 2 days".','warn'); return; } const fs=segFromText(t); if(!fs.length){ toast('Nothing recognised','Try plan type, region, churn risk, package expiry, 5G device, app installed, tenure.','warn'); return; } segDraft.filters=fs; segDraft.logic='AND'; segDraft.not=false; if(!segDraft.name) segDraft.name=t[0].toUpperCase()+t.slice(1); g('seg-nl-modal').hidden=true; renderSegForm(); toast('Filters built',`${fs.length} filter(s) added from your description — review them, then Search.`); };
-  g('seg-nl').onkeydown=e=>{ if(e.key==='Enter') g('seg-nl-go').click(); };
-  g('seg-nl-open').onclick=()=>{ g('seg-nl-modal').hidden=false; g('seg-nl').focus(); };
-  g('seg-nl-close').onclick=()=>{ g('seg-nl-modal').hidden=true; };
-  g('seg-nl-modal').onclick=e=>{ if(e.target===g('seg-nl-modal')) g('seg-nl-modal').hidden=true; };
   g('seg-q').oninput=e=>{ segQ=e.target.value; renderSegList(); };
   g('seg-search').onclick=()=>{ pull(); renderSegInsight(); const d=g('seg-prevwrap'); d.open=true; d.scrollIntoView({behavior:'smooth',block:'nearest'}); };
   g('seg-clear').onclick=()=>{ pull(); segDraft.filters=[]; segDraft.not=false; segResult=null; renderSegForm(); };
@@ -6563,7 +6519,7 @@ const TOURS={
     title:'Pick the DataMart', body:'<b>Main</b> holds customers and their attributes. <b>Event</b> holds delivery feedback — opened, clicked, bounced — so you can segment on what happened to earlier sends.',
     advance:'next'},
    {id:'filters', view:'segmentation', target:'#seg-filters', placement:'right',
-    title:'Add a filter', body:'Each filter is <i>column · operator · value</i>, combined with AND or OR. Or press <b>✦ Assistant</b> and describe the audience in a sentence — it proposes filters you can still see and edit.',
+    title:'Add a filter', body:'Each filter is <i>column · operator · value</i>, combined with AND or OR.',
     advance:{until:()=>segDraft&&fltFlat(segDraft.filters).length>0},
     sample:()=>{ const f=segDraft.filters; if(!f.length){ document.getElementById('seg-add').click(); } }},
    {id:'insight', view:'segmentation', target:'#seg-insight', placement:'left',
@@ -6629,21 +6585,20 @@ const TOURS={
   name:'Admin setup', mins:2, roles:['admin'],
   blurb:'The five Parameters screens that shape what marketers see.',
   steps:[
-   {id:'grp', view:'parameters', target:'#par-subnav', placement:'right',
-    before:()=>{ const b=document.querySelector('#par-subnav button'); if(b&&!b.classList.contains('on')) b.click(); },
+   {id:'grp', view:'parameters', target:'#par-grp-table', placement:'top', before:()=>parGo('grp'),
     title:'Segment Groups', body:'The groups every segment is filed under. Keeping this list short is what keeps the campaign targeting picker usable.',
     advance:'next'},
-   {id:'cfg', view:'parameters', target:'#par-cfg', placement:'top',
-    title:'Campaign form', body:'Turn Objective, Description and Campaign Brand on or off for this customer. A single-brand operator never sees a brand picker. Hidden fields keep their default value.',
+   {id:'cfg', view:'parameters', target:'#par-cfg', placement:'bottom', before:()=>parGo('form'),
+    title:'Campaign form', body:'Turn Objective, Description, Campaign Brand, Category and Sub Category on or off for this customer. A single-brand operator never sees a brand picker. Hidden fields keep their default value.',
     advance:'next'},
-   {id:'rules', view:'parameters', target:'#par-rules', placement:'top',
+   {id:'rules', view:'parameters', target:'#par-rules', placement:'bottom', before:()=>parGo('rules'),
     title:'Communication rule defaults', body:'The caps and quiet hours every new campaign starts with. Change them here rather than asking marketers to set them each time.',
     advance:'next'},
-   {id:'chan', view:'parameters', target:'#par-ch-table', placement:'top',
+   {id:'chan', view:'parameters', target:'#par-ch-table', placement:'top', before:()=>parGo('chan'),
     title:'Channels & senders', body:'Which channels exist and which sender IDs they go out with. A channel switched off here disappears from the campaign Info step.',
     advance:'next'},
-   {id:'tpl', target:'.nav button[data-view="content"]', placement:'right',
-    title:'Templates are designs', body:'Templates live under Administration because they are design, not copy. A template is a layout with named slots; the words that go in the slots are written inside each campaign or journey delivery.',
+   {id:'tpl', view:'parameters', target:'#par-tpl', placement:'top', before:()=>parGo('tpl'),
+    title:'Templates are designs', body:'A template is a layout with named slots; the words that go in the slots are written inside each campaign or journey delivery. Templates are created in a campaign\'s Channel & content step with <b>+ New template</b>; this list shows them all and where each is used.',
     advance:'next'}
   ]},
 
@@ -7045,10 +7000,10 @@ const START_CHECKS={
   'reports':()=>visited('reports'),
   'programs':()=>visited('programs'),
   'seg-groups':()=>visited('parameters'),
-  'camp-form':()=>CAMP_CFG.objective!==true||CAMP_CFG.desc!==false||CAMP_CFG.multiBrand!==false,
+  'camp-form':()=>CAMP_CFG.objective!==true||CAMP_CFG.desc!==false||CAMP_CFG.multiBrand!==false||!CAMP_CFG.category||!CAMP_CFG.subcategory,
   'rule-defaults':()=>!!tourFlags.rulesTouched,
   'channels':()=>!!tourFlags.channelsTouched,
-  'templates':()=>visited('content'),
+  'templates':()=>!!parSeen.tpl,
   'users-roles':()=>false,
   'build-journey':()=>newJourneys().some(j=>j.nodes.some(n=>n.type==='delivery')&&(r=>r.done===r.total)(jValidate(j))),
   'group-program':()=>newPrograms().some(p=>prgMembers(p)>0),
@@ -7078,9 +7033,9 @@ const START_LISTS={
   admin:[
    ['Audience & content',[
     ['seg-groups','Segment Groups','The groups every segment is filed under.','admin-setup','parameters'],
-    ['templates','Templates (design)','Layouts with named slots; the words live in campaigns.','admin-setup','content']]],
+    ['templates','Templates','Layouts with named slots; the words live in campaigns.','admin-setup','parameters']]],
    ['Campaign defaults',[
-    ['camp-form','Campaign form settings','Show or hide Objective, Description and Brand.','admin-setup','parameters'],
+    ['camp-form','Campaign form settings','Show or hide Objective, Description, Brand, Category and Sub Category.','admin-setup','parameters'],
     ['rule-defaults','Communication rule defaults','The caps new campaigns start with.','admin-setup','parameters'],
     ['channels','Channels & senders','Which channels exist and who they send as.','admin-setup','parameters']]],
    ['Access',[
