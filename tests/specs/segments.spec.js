@@ -39,36 +39,14 @@ test.describe('segment workbench', () => {
     await expect(app.locator('#seg-prevwrap')).toHaveAttribute('open', '');
   });
 
-  test('the natural-language assistant lives in a dialog, not the form', async ({ app }) => {
+  test('the segment editor has no assistant (S7)', async ({ app }) => {
     await openSegments(app);
     await app.locator('#seg-new').click();
-
-    await expect(app.locator('#seg-nl-modal')).toBeHidden();
-    await app.locator('#seg-nl-open').click();
-    await expect(app.locator('#seg-nl-modal')).toBeVisible();
-    await expect(app.locator('#seg-nl')).toBeFocused();
-
-    await app.locator('#seg-nl-close').click();
-    await expect(app.locator('#seg-nl-modal')).toBeHidden();
-
-    // Escape closes it too, like every other dialog in the prototype.
-    await app.locator('#seg-nl-open').click();
-    await expect(app.locator('#seg-nl-modal')).toBeVisible();
-    await app.keyboard.press('Escape');
-    await expect(app.locator('#seg-nl-modal')).toBeHidden();
-  });
-
-  test('the assistant turns a sentence into filters the user can still edit', async ({ app }) => {
-    await openSegments(app);
-    await app.locator('#seg-new').click();
-    await app.locator('#seg-nl-open').click();
-
-    await app.locator('#seg-nl').fill('prepaid customers in Kyiv with high churn risk');
-    await app.locator('#seg-nl-go').click();
-
-    await expect(app.locator('#seg-nl-modal')).toBeHidden();
-    expect(await app.locator('#seg-filters [data-k="col"]').count()).toBeGreaterThan(0);
-    await expect(app.locator('#toast div').first()).toContainText('Filters built');
+    await expect(app.locator('#seg-nl-open, #seg-nl-modal, #seg-nl')).toHaveCount(0);
+    await expect(app.locator('#view-segmentation')).not.toContainText('Assistant');
+    // The query builder is the one way to describe the audience.
+    await expect(app.locator('#seg-add')).toBeVisible();
+    await expect(app.locator('#seg-clear')).toBeVisible();
   });
 
   test('segment groups are created in Segments (S6)', async ({ app }) => {

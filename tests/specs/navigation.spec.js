@@ -49,6 +49,22 @@ test.describe('navigation', () => {
     }
   });
 
+  test('Decision API and Templates are not pages any more (X13, T4)', async ({ app }) => {
+    await app.selectOption('#role-sel', 'admin');
+    await expect(app.locator('.nav button[data-view="api"], #view-api, .nav button[data-view="content"], #view-content')).toHaveCount(0);
+    await expect(app.locator('.nav')).not.toContainText('Decision API');
+    // Parameters is one section at a time, from its own menu.
+    await app.locator('.nav button[data-view="parameters"]').click();
+    await expect(app.locator('#par-subnav button')).toHaveText(['Campaign form', 'Templates', 'Communication rules', 'Channels & senders', 'Segment groups']);
+    for (const sec of ['tpl', 'rules', 'chan', 'grp', 'form']) {
+      await app.locator(`#par-subnav button[data-sec="${sec}"]`).click();
+      await expect(app.locator('#par-card .par-sec:visible')).toHaveCount(1);
+      await expect(app.locator(`#par-card .par-sec[data-sec="${sec}"]`)).toBeVisible();
+    }
+    await app.locator('#par-subnav button[data-sec="chan"]').click();
+    await expect(app.locator('#par-ch-table')).not.toContainText('Decision API');
+  });
+
   test('the burger collapses the menu to an icon rail and back', async ({ app }) => {
     const shell = app.locator('.app');
     await expect(shell).not.toHaveClass(/nav-closed/);

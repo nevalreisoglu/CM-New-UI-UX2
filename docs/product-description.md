@@ -79,12 +79,15 @@ the campaign type, category and sub-category with it: Acquisition, Upsell /
 Cross-sell, Retention and Winback are Offer campaigns filed under Onboarding,
 Upsell, Retention and Win-back; Informational is an Information campaign. The
 campaign types are **Offer**, **Information** (not "Info", which is the name of
-the first step), **Loyalty** and **Universal**. The goal suggests the type; the
-creation screen also has an optional **Campaign type** row, and the type chip
-in the editor header opens the four types, so a marketer coming from the
-current ECM finds the field they know. Survey and Event are not campaign types
-here: a survey is content attached to a channel, and an event starts a journey.
-A Universal campaign is open to every customer, so it has no Targeting step.
+the first step), **Loyalty**, **Universal**, **Event** and **Survey** — the
+current ECM's list. The goal suggests the type; the creation screen also has an
+optional **Campaign type** row, and the type chip in the editor header opens
+the six types, so a marketer coming from the current ECM finds the field they
+know. Every type has all eight steps; the type changes what is required: the
+offer is optional for Information, Event and Survey campaigns, the target is
+optional for a Universal campaign (without a segment it reaches every
+customer), an Event campaign can go out *when an event happens*, and a Survey
+campaign must have a survey attached to a channel.
 The campaign list's **More** menu holds Copy, **Stop campaign** (approvers and
 admins, with a confirmation) and **Delete campaign** (drafts only); a campaign
 approved before its start date is **Waiting for start date** until that day.
@@ -105,8 +108,8 @@ and nothing blocks saving: parts of a campaign are done by different people on
 different days.
 
 **Readiness means "ready to submit", and counts only what the maker does.** Six
-items — name, period and channels; a target with customers in it; an offer (not
-for Information campaigns, which count five); content for every required slot
+items — name, period and channels; a target with customers in it; an offer (optional
+for Information, Event and Survey campaigns, which count five); content for every required slot
 of every channel, variant B included; an explicit rules choice; an explicit
 schedule choice. Approval is not an item — the marketer cannot complete it — so
 the Approval step shows a **state**: not submitted, pending, approved or
@@ -134,9 +137,10 @@ amber outline and dot; the rest are grey. Approval is grey, amber, green or red
 with the approval state. The colours follow `campReady()`, not clicks, update
 as you type, and never block moving between steps.
 
-**Steps that do not apply leave the path.** An Information campaign has no
-offer, so the stepper shows seven steps and runs from Targeting straight to
-Channel & content, and *Ready to submit* counts five.
+**Every type shows every step.** A step the type does not need — the Offer
+step of an Information campaign, Targeting on a Universal one — stays on the
+path, says it is optional, is not counted in *Ready to submit* and never turns
+amber; it turns green when something is put in it.
 
 Step by step:
 
@@ -160,7 +164,7 @@ Step by step:
    manually chosen offers only: a switch, then Personal (a pool of unique
    codes), Generic (one code, with a usage limit and the quantity this campaign may use) or Hybrid, picked from
    defined codes rather than typed.
-   Skipped for Information campaigns.
+   Optional for Information, Event and Survey campaigns.
 4. **Channel & content** — one content block per channel, written into the
    slots of a chosen template, with a live render (phone frame for SMS/push,
    mail frame for e-mail). A/B and dynamic content are two independent
@@ -196,8 +200,9 @@ test**, sending every delivery step in order (decisions C21, J3, C22).
 The decision that removed the most duplication.
 
 - A **template** is a design: a layout with named slots, per channel. Templates
-  are **administration**, not campaign work, so they live under Administration
-  and only an admin edits them.
+  have no page of their own: a template is created where it is needed, with
+  **+ New template** in the campaign's Channel & content step, and the whole
+  list — with where each is used — is in Parameters › Templates.
 - **Content** is what goes in the slots, and it is written **inside a delivery**
   — in the campaign step or the journey step that sends it, with the render
   updating as you type.
@@ -221,11 +226,8 @@ The segment editor is two columns:
   counts, distribution charts, reachability by channel. Result rows are pulled
   on demand with **Search**, not on every keystroke.
 
-The **natural-language assistant** ("prepaid customers in Kyiv whose package
-expires in 2 days") sits in a dialog, not in the form. It proposes filters into
-the query builder; you see and edit every one. It is a starting point, never a
-black box — a long list such as regions becomes a single `in` filter you can
-read.
+The query builder is the one way to describe the audience; the
+natural-language assistant was removed (decision S7).
 
 ---
 
@@ -357,8 +359,8 @@ them more than a slideshow:
   flashes the control instead. The primary button is never a no-op: a button
   whose only effect is a subtle highlight reads as broken.
 - They follow the **real editor**. The campaign tour moves through the actual
-  eight steps and honours their rules — on an Information campaign the Offer step is
-  skipped, exactly as the editor skips it.
+  eight steps and honours their rules — on an Information campaign the tour passes
+  over the Offer step, which is optional there.
 
 Eight tours ship: *Create your first campaign* (the important one — seventeen
 steps ending with a real campaign submitted for approval), *Create a segment*,

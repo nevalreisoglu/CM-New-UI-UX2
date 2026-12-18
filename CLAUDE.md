@@ -38,8 +38,9 @@ Olgay Bey, then the customer.
 ## Architecture in one page
 
 - **Views** are switched by `data-view` on the left nav: `dashboard`, `programs`,
-  `campaigns`, `journeys`, `monitor`, `segmentation`, `surveys`, `offers`, `content`, `reports`,
-  `opsan` (Operation analysis), `policies`, `parameters`, `api`, `about`. Each has a `render<View>()` function.
+  `campaigns`, `journeys`, `monitor`, `segmentation`, `surveys`, `offers`, `reports`,
+  `opsan` (Operation analysis), `policies`, `parameters`, `about`. There is no Decision API page and no Templates page (X13, T4).
+  Parameters is five sections, one shown at a time (`parSec`, `parGo`, `#par-subnav [data-sec]`, P3); Category and Sub Category are `CAMP_CFG` switches (`cfgCat`, `cfgSub`, C39). Each has a `render<View>()` function.
 - **Roles** — `marketer`, `approver`, `admin`, `cmo` — are applied by `applyRole()`
   reading `data-roles` attributes. Every new screen or control must declare its roles.
 - **Campaign editor** is a stepper:
@@ -47,20 +48,20 @@ Olgay Bey, then the customer.
   filtered per campaign by `campStepsFor()`. Readiness is computed by `campReady()` and is
   **advisory** — it never blocks navigation between steps. The stepper's colours come from
   `campReady()` (`campStepperHtml`, refreshed in place by `campStepSync`). Campaign types are
-  `Offer`, `Information` (never "Info" — that is the step), `Loyalty` and `Universal` (C25: the goal
-  pre-fills the type, `#camp-typechip` changes it, only Information skips Offer — `campOffers`; Universal skips Targeting — `campSkip`, C26); a campaign may mix push and pull
+  `Offer`, `Information` (never "Info" — that is the step), `Loyalty`, `Universal`, `Event` and `Survey` (C25, C38: the goal
+  pre-fills the type, `#camp-typechip` changes it; every type shows all eight steps — `campOffers` / `campTargets` say whether Offer / Targeting is *required*, an optional step is not counted; Event adds the `sched.trigger==='Event'` choice, Survey needs a survey on a channel); a campaign may mix push and pull
   channels (C23), and the Order channel is a third kind, `action`, with a product and a discount instead of content (`ordOf`, C31); on the creation screen only the name is required (C24); the goal is a header chip
   (`#camp-goalchip`), not a form field.
-  Readiness is "ready to submit" (six items, five for Information); approval is a state
+  Readiness is "ready to submit" (six items, five when the type makes the offer or the target optional); approval is a state
   (`campApproval`), not an item. Rules and Schedule need an explicit choice (`rulesMode`,
   `sched.trigger`), never a default. There is no readiness side panel.
-- **Templates vs content**: `SLOT_DEFS` / `TEMPLATES` define the *design* (admin-owned,
-  slot structure per channel). `CONTENT_ITEMS` and the per-delivery slot values are the
+- **Templates vs content**: `SLOT_DEFS` / `TEMPLATES` define the *design* (slot structure per channel; no page of its own — created with
+  `tplDlg` from *+ New template* in Channel & content, listed in Parameters › Templates, T4). `CONTENT_ITEMS` and the per-delivery slot values are the
   *text*. `tplFor` / `slotsFor` / `planPreviewHtml` bind them.
 - **Segments** live inside segment groups (created in Segments › Groups, `segGroupDlg`, S6); the query builder nests
   groups with NOT / AND / OR (`isGrp`, `evalGroup`, paths like `1.0` in `data-i`, S5); the create screen is a workbench
-  (`#segsplit`) with live result charts (`renderSegInsight()`). The natural-language
-  assistant is a modal (`#seg-nl-modal`), never an input embedded in the audience column.
+  (`#segsplit`) with live result charts (`renderSegInsight()`). There is no
+  natural-language assistant (removed, S7).
 - **Exclusions are channel-scoped** (`exclApplies`, `excludedCids`).
 - **Operation analysis** (`renderOpsan`) is the row-level view: one scope bar, four tabs, one
   grid (`OPS_COLS`, `opsGridHtml`). Its rows come from `opsData()`, a seeded 90-day history.

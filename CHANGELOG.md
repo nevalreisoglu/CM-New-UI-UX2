@@ -2,6 +2,18 @@
 
 Version numbers follow the published artifact versions.
 
+## v77 — 18 Dec 2026
+**Net changes after the customer review** (decisions X13, S7, T4, C39, P3, C38).
+- **Decision API removed**: the page, its menu entry and its mentions on the pull channels and the journey NBO step.
+- **Segments: no Assistant** — the button, the dialog and its section of the manual are gone.
+- **Templates have no page**: *+ New template* in a campaign's Channel & content step opens the template dialog and selects the new design; the full list is in Parameters › Templates.
+- **Category and Sub Category are optional**: two switches in Parameters › Campaign form; on, they are in the Info step, the list and the filters; off, in none of them. The category list is managed under the switches.
+- **Parameters rebuilt** as five sections with a working menu: Campaign form · Templates · Communication rules · Channels & senders · Segment groups.
+- **Campaign types**: Event and Survey are types again (six in all) and every type shows all eight steps; a type only makes a step optional. Event campaigns can go out *when an event happens*; Survey campaigns need a survey on a channel.
+- Tests: new specs for the template dialog, the category switches, the types and the Parameters sections; the assistant specs are replaced; the brand audit drops the two removed pages.
+- **Release & licences stays** in every release (X14); its third-party components table and the Stripo editor button are removed.
+- Not built, waiting for a decision: the Journey Builder / Monitor changes, and the UX approach for Segmentation, Survey, Getting started and the User manual.
+
 ## v76 — 11 Dec 2026
 **Segment groups in Segments; a richer query builder** (decisions S5, S6).
 - **Segments › Groups**: a second tab on the Segments list with every group, **+ New group** (name and description), Edit and Delete (when empty). **+ New** beside the *Segment Group* field creates one from the editor. Parameters shows the same list.
