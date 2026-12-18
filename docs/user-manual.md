@@ -408,7 +408,9 @@ codes in the pool, is listed in *Before you can submit*.
 
 #### 4 · Channel & content
 
-One card per channel you picked. For each:
+One tab per channel you picked (a single channel has no tab bar); the dot on
+a tab turns green when that channel's content is ready. For each channel
+except e-mail:
 
 1. Choose a **template** (the design, with named slots), or press
    **+ New template** beside the list to create one: name it, set its layout
@@ -429,8 +431,10 @@ One card per channel you picked. For each:
 
 #### The email designer
 
-On the e-mail card, **Open email designer** opens the e-mail editor full
-screen. **←** goes back to the campaign (it asks if something is not saved).
+The **Email** tab is the e-mail editor itself. There is no template list and
+no separate Save here: what you build is the campaign's e-mail at once, and
+the campaign's **Save** keeps it. A new e-mail starts empty — drag a block
+in, or **Choose template**.
 
 1. **Subject** (aim for 60 characters) and **Preheader** (100) — the counters
    and the inbox line on the right show how the mail looks before it is
@@ -455,10 +459,9 @@ screen. **←** goes back to the campaign (it asks if something is not saved).
 6. **Brand kit** tab — a Brand kit is a header and footer pair; **Edit** or
    **+ New Brand kit** sets the logo text, the footer line, the unsubscribe
    label, background and alignment.
-7. **Save** (or Ctrl + S). **Send test** saves and opens the test send.
+7. **Send test** opens the test send; the last button of the toolbar shows
+   the designer **full screen** (Esc leaves it).
 
-Texts marked *slot* in the designer — headline, lead, body, button — are the
-same fields the channel card shows, so they can be edited in either place.
 Keys: Ctrl + Z / Ctrl + Y undo and redo, Ctrl + D duplicate, Del delete, Esc
 deselect.
 
