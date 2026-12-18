@@ -168,7 +168,10 @@ Step by step:
 4. **Channel & content** — one content block per channel, written into the
    slots of a chosen template, with a live render (phone frame for SMS/push,
    mail frame for e-mail). A/B and dynamic content are two independent
-   switches. Content can be copied from another campaign. The **Order**
+   switches. Content can be copied from another campaign. The e-mail card
+   also opens the **email designer** — the current ECM's block editor with
+   Design, Code and Preview, a template gallery and Brand kits (header and
+   footer); its text blocks are the same slots the card shows. The **Order**
    channel is the exception: it is an *action*, not a message — its card asks
    for a product and a discount instead of content, and the order is placed on
    the campaign's schedule.
@@ -199,10 +202,11 @@ test**, sending every delivery step in order (decisions C21, J3, C22).
 
 The decision that removed the most duplication.
 
-- A **template** is a design: a layout with named slots, per channel. Templates
-  have no page of their own: a template is created where it is needed, with
-  **+ New template** in the campaign's Channel & content step, and the whole
-  list — with where each is used — is in Parameters › Templates.
+- A **template** is a design: a layout with named slots, per channel. A
+  template is created where it is needed, with **+ New template** in the
+  campaign's Channel & content step; **Edit** beside the list changes the
+  chosen one and shows where else it is used. There is no Templates page —
+  all content is created inside the campaign.
 - **Content** is what goes in the slots, and it is written **inside a delivery**
   — in the campaign step or the journey step that sends it, with the render
   updating as you type.
@@ -338,7 +342,7 @@ Escape are on every step.
 
 **Getting started** is a checklist per role — the marketer's runs from the
 dashboard through a first campaign; the approver's is about the queue; the
-admin's is the five Parameters screens; the executive's is reading results.
+admin's is the Parameters screens; the executive's is reading results.
 Items tick themselves off **from real application state wherever that can be
 observed** — a segment that was actually saved, a campaign that actually reached
 *Pending approval* — rather than from having sat through a tour. Watching a tour

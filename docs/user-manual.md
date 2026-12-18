@@ -106,7 +106,7 @@ leave the tour (it asks first).
 | Create a segment | Marketer | The workbench: name, group, DataMart, filters, the live audience insight, exclusion lists, save. |
 | Review and approve a campaign | Approver | From "Needs attention" to the approval step and the decision. |
 | Read the dashboard | Everyone | Period, headline KPIs, Live now, Needs attention, funnel and eliminations, control-group uplift. |
-| Admin setup | Admin | The five Parameters screens. |
+| Admin setup | Admin | The Parameters screens. |
 | Build your first journey | Marketer, Admin | Fifteen steps: a balance-low journey from *Create your journey* to the canvas — an SMS delivery, a Wait for event with an *accepted* branch to the goal and a *timeout* branch to a push reminder — then Validate, Activate, a test event from the event strip and Journey Monitor. |
 | Group work in a program | Marketer, Admin | Nine steps: a *Q4 Retention push* program with its owner, period, a goal (5,000 conversions) and a contact cap; save it, add members, read the timeline and the goal progress. |
 | Follow a program | CMO / Executive, Approver | Four read-only steps: the dashboard, the program list, a program's goal progress and its timeline. Nothing to edit. |
@@ -413,6 +413,9 @@ One card per channel you picked. For each:
 1. Choose a **template** (the design, with named slots), or press
    **+ New template** beside the list to create one: name it, set its layout
    and fixed blocks, **Save template**, and it is selected on the card.
+   **Edit** beside the list opens the chosen design in the same dialog, which
+   shows where else it is used. Templates have no page of their own: they
+   are created and changed here, inside the campaign.
 2. Fill the **slots** — subject, headline, body, CTA. The preview beside them
    renders as you type: a phone for SMS and push, a mail frame for e-mail.
 3. The placeholder chips (`{{FIRST_NAME}}` and the like) insert a
@@ -423,6 +426,41 @@ One card per channel you picked. For each:
    *Surveys* below.
 6. **Send test** on the card opens the test send with this channel's surface
    highlighted — see **Send a test** below.
+
+#### The email designer
+
+On the e-mail card, **Open email designer** opens the e-mail editor full
+screen. **←** goes back to the campaign (it asks if something is not saved).
+
+1. **Subject** (aim for 60 characters) and **Preheader** (100) — the counters
+   and the inbox line on the right show how the mail looks before it is
+   opened. **{ }** inserts a parameter.
+2. **Design** — drag a block from the left onto the canvas, or click it:
+   **Layouts** (1, 2 or 3 columns, 1/3 + 2/3, 2/3 + 1/3), **Basic** (Text,
+   Image, Button, Divider, Spacer), **Rich content** (Image + text, Hero,
+   Video, Social links, Menu, Custom HTML) and your **Saved blocks**. Click a
+   block to change it on the right; double-click a text to type in place. The
+   small bar on a selected block moves, duplicates or deletes it. With nothing
+   selected the right side is **Email settings**: Brand kit, background, font
+   and content width.
+3. **Code** — the design as **JSON** (editable; *Valid* turns to *Invalid*
+   while it cannot be read), **MJML** and **HTML**, beside a live preview.
+4. **Preview** — the mail at a screen size: pick a phone, tablet, laptop or
+   desktop in the toolbar, rotate it, set the zoom. Values in bold are a
+   sample customer's.
+5. **Templates** tab — every e-mail template and the starters; **Use
+   template** replaces the design and keeps your texts where the template has
+   a place for them. **Save as template** keeps the current design, without
+   its text, as a template.
+6. **Brand kit** tab — a Brand kit is a header and footer pair; **Edit** or
+   **+ New Brand kit** sets the logo text, the footer line, the unsubscribe
+   label, background and alignment.
+7. **Save** (or Ctrl + S). **Send test** saves and opens the test send.
+
+Texts marked *slot* in the designer — headline, lead, body, button — are the
+same fields the channel card shows, so they can be edited in either place.
+Keys: Ctrl + Z / Ctrl + Y undo and redo, Ctrl + D duplicate, Del delete, Esc
+deselect.
 
 The **Order** card is different: it has no template, no text and no preview
 of a message. Choose the **Product** (required) and the **Discount** — *No
@@ -887,7 +925,7 @@ branching rule skipped.
 
 ## Administration (admin role)
 
-- **Parameters** — a menu of five sections on the left, one shown at a time:
+- **Parameters** — a menu of four sections on the left, one shown at a time:
   - **Campaign form** — turn Objective, Description, Campaign Brand
     (multi-brand), **Category** and **Sub Category** on or off for this
     customer. A field that is off is not shown in the campaign form, the
@@ -895,11 +933,6 @@ branching rule skipped.
     needs Category. Below the switches, **Categories** lists each category
     with its sub categories; add a category at the bottom, or type a sub
     category in a row and press Enter.
-  - **Templates** — every template (the design of a channel message), with its
-    slots, where it is used and its status; filter by channel, **Edit**,
-    **Copy** or **+ New template**. Templates have no page of their own:
-    they are created in a campaign's **Channel & content** step and listed
-    here. Wording is *not* in a template; it is written inside each delivery.
   - **Communication rules** — the **campaign pre-sent period**, the
     campaign-type overlap and the channel cooldowns every campaign starts with.
   - **Channels & senders** — per channel the sender profile, gateway, maximum

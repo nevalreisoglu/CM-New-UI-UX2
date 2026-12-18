@@ -39,8 +39,8 @@ Olgay Bey, then the customer.
 
 - **Views** are switched by `data-view` on the left nav: `dashboard`, `programs`,
   `campaigns`, `journeys`, `monitor`, `segmentation`, `surveys`, `offers`, `reports`,
-  `opsan` (Operation analysis), `policies`, `parameters`, `about`. There is no Decision API page and no Templates page (X13, T4).
-  Parameters is five sections, one shown at a time (`parSec`, `parGo`, `#par-subnav [data-sec]`, P3); Category and Sub Category are `CAMP_CFG` switches (`cfgCat`, `cfgSub`, C39). Each has a `render<View>()` function.
+  `opsan` (Operation analysis), `policies`, `parameters`, `about`. There is no Decision API page (X13); there is no Templates page either (T6): templates are created and edited inside the campaign.
+  Parameters is four sections, one shown at a time (`parSec`, `parGo`, `#par-subnav [data-sec]`, P3); Category and Sub Category are `CAMP_CFG` switches (`cfgCat`, `cfgSub`, C39). Each has a `render<View>()` function.
 - **Roles** — `marketer`, `approver`, `admin`, `cmo` — are applied by `applyRole()`
   reading `data-roles` attributes. Every new screen or control must declare its roles.
 - **Campaign editor** is a stepper:
@@ -55,9 +55,12 @@ Olgay Bey, then the customer.
   Readiness is "ready to submit" (six items, five when the type makes the offer or the target optional); approval is a state
   (`campApproval`), not an item. Rules and Schedule need an explicit choice (`rulesMode`,
   `sched.trigger`), never a default. There is no readiness side panel.
-- **Templates vs content**: `SLOT_DEFS` / `TEMPLATES` define the *design* (slot structure per channel; no page of its own — created with
-  `tplDlg` from *+ New template* in Channel & content, listed in Parameters › Templates, T4). `CONTENT_ITEMS` and the per-delivery slot values are the
+- **Templates vs content**: `SLOT_DEFS` / `TEMPLATES` define the *design* (slot structure per channel; created with
+  `tplDlg` from *+ New template* in Channel & content and *Edit* beside the list, T4, T6). `CONTENT_ITEMS` and the per-delivery slot values are the
   *text*. `tplFor` / `slotsFor` / `planPreviewHtml` bind them.
+- **Email designer** (`emlOpen`, `#eml-dlg`, state `EM`, classes `emx-*`, E1): opened from the e-mail card of Channel & content
+  (`[data-emldes]`); a saved design is `plan.design` (rows › cells › blocks, `emlBodyHtml` renders it everywhere); a block's `bind`
+  ties a text to a slot. `EML_KITS` are Brand kits, `EML_STARTERS` the starter templates. No Email menu entry.
 - **Segments** live inside segment groups (created in Segments › Groups, `segGroupDlg`, S6); the query builder nests
   groups with NOT / AND / OR (`isGrp`, `evalGroup`, paths like `1.0` in `data-i`, S5); the create screen is a workbench
   (`#segsplit`) with live result charts (`renderSegInsight()`). There is no
