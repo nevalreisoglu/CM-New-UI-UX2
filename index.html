@@ -1216,6 +1216,7 @@ i.pro,.tb .tc i.pro{background:var(--ok)} i.pas,.tb .tc i.pas{background:#9595B0
     <div class="grp" data-grp="aud">Audience &amp; content</div>
     <button data-view="segmentation" data-roles="marketer admin" data-grp="aud"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 4a3 3 0 0 1 0 6M21 20a6 6 0 0 0-5-6"/></svg><span class="nl">Segments</span></button>
     <button data-view="surveys" data-roles="marketer admin" data-grp="aud"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4v2.5h6V4M8.5 11h7M8.5 14.5h7M8.5 18h4"/></svg><span class="nl">Surveys</span></button>
+    <button data-view="templates" data-roles="marketer admin" data-grp="aud"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M10 9v11"/></svg><span class="nl">Templates</span></button>
     <div class="grp" data-grp="ops">Operate</div>
     <button data-view="reports" data-roles="marketer approver admin cmo" data-grp="ops"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l4-6 4 3 4-5"/></svg><span class="nl">Reports</span></button>
     <button data-view="opsan" data-roles="marketer approver admin" data-grp="ops"><svg viewBox="0 0 24 24"><path d="M4 6h12M4 11h7M4 16h5"/><circle cx="15.5" cy="14.5" r="3.5"/><path d="M18 17l3 3"/></svg><span class="nl">Operation analysis</span></button>
@@ -1461,22 +1462,24 @@ i.pro,.tb .tc i.pro{background:var(--ok)} i.pas,.tb .tc i.pas{background:#9595B0
     <section class="view" id="view-opsan"><div class="card" id="ops-card" style="display:flex;flex-direction:column;overflow:auto;flex:1;min-height:0;padding-bottom:12px"></div><div class="dm-drawer" id="ops-drawer" hidden></div></section>
 
     <!-- PARAMETERS (admin only) -->
+    <section class="view" id="view-templates">
+      <div class="card" id="tpl-card" style="display:flex;flex-direction:column;min-height:0;overflow:auto;flex:1">
+        <div class="card-h"><h2>Templates</h2><div class="grow"></div><select id="par-tpl-ch" aria-label="Channel" style="width:auto"></select><button class="btn primary sm" id="par-tpl-new" style="white-space:nowrap">+ New template</button></div>
+        <div class="hintline"><span class="pill">design only</span><span>A template is the design of a channel message: layout, brand blocks and the slots a campaign fills. Create one here, or without leaving a campaign — <b>Campaign › Channel &amp; content › + New template</b>. The wording is written in each campaign or journey delivery.</span></div>
+        <div class="padx" id="par-tpl" style="padding-top:0"></div>
+      </div>
+    </section>
     <section class="view" id="view-parameters">
       <div class="split" style="grid-template-columns:220px 1fr">
         <div class="card" style="overflow:auto;display:flex;flex-direction:column">
           <div class="card-h" style="padding-bottom:4px"><h2 style="font-size:15px">Parameters</h2></div>
-          <div class="subnav" id="par-subnav"><button data-sec="form" class="on">Campaign form</button><button data-sec="tpl">Templates</button><button data-sec="rules">Communication rules</button><button data-sec="chan">Channels &amp; senders</button><button data-sec="grp">Segment groups</button></div>
+          <div class="subnav" id="par-subnav"><button data-sec="form" class="on">Campaign form</button><button data-sec="rules">Communication rules</button><button data-sec="chan">Channels &amp; senders</button><button data-sec="grp">Segment groups</button></div>
         </div>
         <div class="card" id="par-card" style="display:flex;flex-direction:column;min-height:0;overflow:auto">
           <div class="par-sec" data-sec="form">
             <div class="card-h"><h2>Campaign form</h2><p>Which optional fields a campaign asks for. Switched per customer; a field that is off is not shown in the form, the campaign list or its filters, and keeps its default value.</p></div>
             <div class="padx" id="par-cfg" style="padding-top:0"></div>
             <div id="par-cats"></div>
-          </div>
-          <div class="par-sec" data-sec="tpl" hidden>
-            <div class="card-h"><h2>Templates</h2><div class="grow"></div><select id="par-tpl-ch" aria-label="Channel" style="width:auto"></select><button class="btn primary sm" id="par-tpl-new" style="white-space:nowrap">+ New template</button></div>
-            <div class="hintline"><span class="pill">design only</span><span>A template is the design of a channel message: layout, brand blocks and the slots a campaign fills. Templates are created where they are needed — <b>Campaign › Channel &amp; content › + New template</b> — and all of them are listed here, with where each is used.</span></div>
-            <div class="padx" id="par-tpl" style="padding-top:0"></div>
           </div>
           <div class="par-sec" data-sec="rules" hidden>
             <div class="card-h"><h2>Communication rules</h2><p>The defaults applied to every campaign; a campaign only chooses the standard rules or customises them in its Communication rules step.</p></div>
@@ -1562,8 +1565,8 @@ tooltips, so nothing becomes unidentifiable.
 
 | Role | Sees |
 | --- | --- |
-| Marketer | Dashboard, Getting started, Program, Campaign, Journey Builder, Segments, Surveys, Reports, Operation analysis, Journey Monitor |
-| Approver | Dashboard, Getting started, Program, Campaign, Journey Builder, Reports, Operation analysis, Journey Monitor — no Segments or Surveys — plus the approve / activate and pause / resume actions |
+| Marketer | Dashboard, Getting started, Program, Campaign, Journey Builder, Segments, Surveys, Templates, Reports, Operation analysis, Journey Monitor |
+| Approver | Dashboard, Getting started, Program, Campaign, Journey Builder, Reports, Operation analysis, Journey Monitor — no Segments, Surveys or Templates — plus the approve / activate and pause / resume actions |
 | Admin | Everything the marketer sees, plus Datamart, Parameters and Release & licences |
 | CMO / Executive | Dashboard, Getting started, Program, Reports, Journey Monitor |
 
@@ -1644,7 +1647,7 @@ leave the tour (it asks first).
 | Create a segment | Marketer | The workbench: name, group, DataMart, filters, the live audience insight, exclusion lists, save. |
 | Review and approve a campaign | Approver | From "Needs attention" to the approval step and the decision. |
 | Read the dashboard | Everyone | Period, headline KPIs, Live now, Needs attention, funnel and eliminations, control-group uplift. |
-| Admin setup | Admin | The five Parameters screens. |
+| Admin setup | Admin | The Parameters screens and the template list. |
 | Build your first journey | Marketer, Admin | Fifteen steps: a balance-low journey from *Create your journey* to the canvas — an SMS delivery, a Wait for event with an *accepted* branch to the goal and a *timeout* branch to a push reminder — then Validate, Activate, a test event from the event strip and Journey Monitor. |
 | Group work in a program | Marketer, Admin | Nine steps: a *Q4 Retention push* program with its owner, period, a goal (5,000 conversions) and a contact cap; save it, add members, read the timeline and the goal progress. |
 | Follow a program | CMO / Executive, Approver | Four read-only steps: the dashboard, the program list, a program's goal progress and its timeline. Nothing to edit. |
@@ -2147,6 +2150,18 @@ count their own sample responses, so their totals differ.
 
 ---
 
+## Templates
+
+**Templates** in the menu (Audience & content), for marketers and admins.
+Every template — the design of a channel message — with its slots, where it
+is used and its status. Filter by channel; **Edit**, **Copy** or
+**+ New template** open the template dialog. The same dialog opens from
+**+ New template** in a campaign's **Channel & content** step, so a design can
+be created without leaving the campaign. Wording is *not* in a template; it is
+written inside each delivery.
+
+---
+
 ## Journeys
 
 ### Find a journey
@@ -2425,7 +2440,7 @@ branching rule skipped.
 
 ## Administration (admin role)
 
-- **Parameters** — a menu of five sections on the left, one shown at a time:
+- **Parameters** — a menu of four sections on the left, one shown at a time:
   - **Campaign form** — turn Objective, Description, Campaign Brand
     (multi-brand), **Category** and **Sub Category** on or off for this
     customer. A field that is off is not shown in the campaign form, the
@@ -2433,11 +2448,6 @@ branching rule skipped.
     needs Category. Below the switches, **Categories** lists each category
     with its sub categories; add a category at the bottom, or type a sub
     category in a row and press Enter.
-  - **Templates** — every template (the design of a channel message), with its
-    slots, where it is used and its status; filter by channel, **Edit**,
-    **Copy** or **+ New template**. Templates have no page of their own:
-    they are created in a campaign's **Channel & content** step and listed
-    here. Wording is *not* in a template; it is written inside each delivery.
   - **Communication rules** — the **campaign pre-sent period**, the
     campaign-type overlap and the channel cooldowns every campaign starts with.
   - **Channels & senders** — per channel the sender profile, gateway, maximum
@@ -3912,7 +3922,7 @@ function setCrumb(detail){ const c=document.getElementById('crumb'); const parts
 function showView(v){ curView=v; document.querySelectorAll('.view').forEach(s=>s.classList.toggle('active',s.id==='view-'+v)); document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===v)); setCrumb(); render(); if(typeof markSeen==='function') markSeen(v);
   /* The canvas can only be measured once it is on screen, so it is fitted when a
      journey is first opened (jOpen), not at boot and not on the list. */ }
-function render(){ renderCanvas(); renderNodePanel(); renderOffers(); renderPolicies(); renderMonitor(); renderSegmentation(); renderCampaigns(); renderParameters(); renderReports(); renderDashboard(); renderPrograms(); renderDatamart(); renderStart(); renderOpsan(); renderSurveys(); renderJourneysView(); }
+function render(){ renderCanvas(); renderNodePanel(); renderOffers(); renderPolicies(); renderMonitor(); renderSegmentation(); renderCampaigns(); renderParameters(); renderTemplates(); renderReports(); renderDashboard(); renderPrograms(); renderDatamart(); renderStart(); renderOpsan(); renderSurveys(); renderJourneysView(); }
 
 document.querySelectorAll('.nav button[data-view]').forEach(b=>b.onclick=()=>{ if(b.dataset.view==='journeys') jMode='list'; showView(b.dataset.view); });
 
@@ -4501,7 +4511,7 @@ function campContentHtml(c){
     return `<div class="padx" style="padding-bottom:10px"><div class="card" style="border:1px solid var(--line);box-shadow:none">
       <div class="card-h" style="padding-bottom:6px"><h2 style="font-size:15px">${chn[1]}</h2><span class="chip">${CH_KIND[p.ch]}</span>${planReady(p)?`<span class="pill ok">content ready</span>`:`<span class="pill warn">no content</span>`}<div class="grow"></div>${others.length?`<select data-pi="${i}" data-copyfrom style="width:auto;font-size:12px;padding:4px 8px"><option value="">Copy content from campaign…</option>${others.map(x=>`<option value="${x.id}">${x.id} · ${esc(x.name)}</option>`).join('')}</select>`:''}<span class="mono" style="color:var(--ink-3)">${p.id}</span></div>
       <div class="form2" style="padding-top:0">
-        ${hid?`<div class="fld span2"><label>Template ${tip('This channel has no design to choose: the default template (sender, footer, counters) is applied automatically. Listed in Parameters › Templates.')}</label><div style="font-size:12.5px;color:var(--ink-2);padding-top:4px"><b>${esc((t||{}).name||'Default')}</b> — ${esc((t||{}).desc||'')} <span class="pill">applied automatically</span></div></div>`
+        ${hid?`<div class="fld span2"><label>Template ${tip('This channel has no design to choose: the default template (sender, footer, counters) is applied automatically. Listed in Templates.')}</label><div style="font-size:12.5px;color:var(--ink-2);padding-top:4px"><b>${esc((t||{}).name||'Default')}</b> — ${esc((t||{}).desc||'')} <span class="pill">applied automatically</span></div></div>`
         :`<div class="fld"><label class="req">Template (design) ${tip(TIPS.template)}</label><div style="display:flex;gap:6px"><select data-pi="${i}" data-pk="content" style="flex:1;min-width:0"><option value="">— pick a design</option>${tpls.map(x=>`<option value="${x.id}" ${x.id===p.content?'selected':''}>${esc(x.name)}${x.status==='Draft'?' (draft)':''}</option>`).join('')}</select><button type="button" class="btn sm outline" data-tplnew="${i}" style="white-space:nowrap" title="Create a new ${esc(chn[1])} design and use it here">+ New template</button></div>${t?`<small style="color:var(--ink-3)">${esc(t.desc)} · fixed: ${t.fixed.join(', ')}</small>`:`<small style="color:var(--ink-2)">Pick a design, or create one with + New template.</small>`}</div>`}
         <div class="fld"><label>Variants ${tip(TIPS.variants)}</label><div style="display:flex;gap:16px;flex-wrap:wrap;padding-top:6px"><label class="ck"><input type="checkbox" data-pi="${i}" data-pk="ab" ${p.ab?'checked':''}> A/B test</label><label class="ck"><input type="checkbox" data-pi="${i}" data-pk="dynOn" ${p.dynOn?'checked':''}> Dynamic by column</label></div></div>
         ${p.ch!=='tm'?`<div class="fld"><label>Attach survey ${tip('A survey is content: it goes out with this message. SMS, e-mail and push get a personal {{SURVEY_LINK}}; In-App, Web Self Care and Chatbot show the questions inside the card.')}</label><select data-pi="${i}" data-pk="survey" aria-label="Attach survey"><option value="">— no survey</option>${SURVEYS.filter(s=>s.status!=='Closed'||s.id===p.survey).map(s=>`<option value="${s.id}" ${p.survey===s.id?'selected':''}>${esc(s.name)}${s.status!=='Active'?' ('+s.status.toLowerCase()+')':''}</option>`).join('')}</select>${p.survey&&srvById(p.survey)?`<small style="color:var(--ink-2)">${CH_KIND[p.ch]==='pull'?'The survey renders inside the card, under your content — see the preview.':`Insert <span class="mono">{{SURVEY_LINK}}</span> where the link goes; each customer gets a personal link. <b id="srvnote-${i}" ${Object.values(p.slots).some(t=>String(t||'').includes('{{SURVEY_LINK}}'))?'hidden':''}>Not in the text yet.</b>`}</small>`:''}</div>`:''}
@@ -4808,7 +4818,7 @@ let ctCh='email', ctSel='TPL-EML-1', ctMode='list', ctDraft=null, ctDevice='desk
 const ctSw={gmail:false,utm:true,opens:true,clicks:true};
 let ctSavedAt='', ctDone=null;
 /* Templates have no page of their own: a template is created where it is needed, in the campaign's
-   Channel & content step (+ New template), and the whole list is in Parameters › Templates. */
+   Channel & content step (+ New template), and the whole list is the Templates page (Audience & content, T5). */
 function tplDlg(ch,id,done){ tplDlgClose(); ctCh=ch; ctSavedAt=''; const it=id?tplOf(id):null; ctDraft=it?JSON.parse(JSON.stringify(it)):Object.assign(ctBlank(),{status:'Active'}); ctDone=done||null;
   const m=document.createElement('div'); m.className='modal-bg'; m.id='tpl-dlg'; m.innerHTML=`<div class="card modal" id="ct-card" role="dialog" aria-modal="true" aria-label="Template" style="overflow:auto"></div>`; document.body.appendChild(m);
   m._esc=e=>{ if(e.key==='Escape') tplDlgClose(); }; document.addEventListener('keydown',m._esc); m.onclick=e=>{ if(e.target===m) tplDlgClose(); };
@@ -4865,7 +4875,7 @@ function renderCtEditor(card){
   g('ct-back').onclick=tplDlgClose;
   card.querySelectorAll('[data-dev]').forEach(b=>b.onclick=()=>{ ctDevice=b.dataset.dev; renderCtEditor(card); });
   card.querySelectorAll('[data-k]').forEach(el=>{ el.oninput=el.onchange=()=>{ const k=el.dataset.k; if(el.type==='checkbox') d[k]=el.checked; else if(k==='fixed') d.fixed=el.value.split(',').map(x=>x.trim()).filter(Boolean); else d[k]=el.value; if(k==='layout'||k==='status') renderCtEditor(card); else if(k==='fixed'){} }; });
-  g('ct-save').onclick=()=>{ if(!d.name.trim()){ toast('Template name is required','Give the design a name.','bad'); g('ct-name-in')&&g('ct-name-in').focus(); return; } d.updated=TODAY; d.by=DEMO_USERS.me; if(d.dflt) tplFor(d.ch).forEach(t=>{ if(t.id!==d.id) t.dflt=false; }); const i=TEMPLATES.findIndex(x=>x.id===d.id); if(i>=0) TEMPLATES[i]=JSON.parse(JSON.stringify(d)); else TEMPLATES.push(JSON.parse(JSON.stringify(d))); ['sms','email','push','webpush','wsc','chatbot','tm'].forEach(ch=>{ CONTENTS[ch]=tplFor(ch).map(t=>`${t.id} · ${t.name}`); }); CONTENTS.whatsapp=tplFor('chatbot').map(t=>`${t.id} · ${t.name}`); const done=ctDone; tplDlgClose(); toast(`Saved · ${d.id}`,`${d.name} — available as a design for ${chn.n} content.`); if(done) done(d.id); if(curView==='parameters') renderParameters(); };
+  g('ct-save').onclick=()=>{ if(!d.name.trim()){ toast('Template name is required','Give the design a name.','bad'); g('ct-name-in')&&g('ct-name-in').focus(); return; } d.updated=TODAY; d.by=DEMO_USERS.me; if(d.dflt) tplFor(d.ch).forEach(t=>{ if(t.id!==d.id) t.dflt=false; }); const i=TEMPLATES.findIndex(x=>x.id===d.id); if(i>=0) TEMPLATES[i]=JSON.parse(JSON.stringify(d)); else TEMPLATES.push(JSON.parse(JSON.stringify(d))); ['sms','email','push','webpush','wsc','chatbot','tm'].forEach(ch=>{ CONTENTS[ch]=tplFor(ch).map(t=>`${t.id} · ${t.name}`); }); CONTENTS.whatsapp=tplFor('chatbot').map(t=>`${t.id} · ${t.name}`); const done=ctDone; tplDlgClose(); toast(`Saved · ${d.id}`,`${d.name} — available as a design for ${chn.n} content.`); if(done) done(d.id); renderTemplates(); };
 }
 
 /* ---------- SEGMENTATION (segment builder) ---------- */
@@ -5075,18 +5085,20 @@ const CH_DEFAULTS={sms:['DEMO-TELCO','SMSC-1 (SMPP)','200,000','MSISDN'],isms:['
 let parSec='form', parTplCh='';
 const parSeen={};
 function parGo(sec){ parSec=sec; renderParameters(); }
+function renderTemplates(){
+  const pt=document.getElementById('par-tpl'); if(!pt) return; { const chs=CONTENT_CHANNELS.filter(ch=>ch.k!=='survey'&&ch.k!=='banner'||tplFor(ch.k).length).filter(ch=>ch.k!=='survey'); const csel=document.getElementById('par-tpl-ch'); csel.innerHTML=`<option value="">All channels</option>`+chs.map(ch=>`<option value="${ch.k}" ${parTplCh===ch.k?'selected':''}>${ch.n}</option>`).join(''); csel.onchange=()=>{ parTplCh=csel.value; renderTemplates(); };
+    const items=TEMPLATES.filter(t=>!parTplCh||t.ch===parTplCh); const chN=k=>(CONTENT_CHANNELS.find(x=>x.k===k)||{n:k}).n;
+    pt.innerHTML=`<table class="tbl" style="table-layout:fixed"><thead><tr><th style="width:29%">Template</th><th style="width:11%">Channel</th><th style="width:17%" title="The slots a campaign fills">Slots</th><th style="width:17%">Used in</th><th style="width:9%">Status</th><th>Actions</th></tr></thead><tbody>${items.map(t=>{ const u=tplUsedBy(t.id); return `<tr data-id="${t.id}"><td><b style="font-weight:500">${esc(t.name)}</b> <span class="mono" style="color:var(--ink-2)">${t.id}</span>${t.dflt?' <span class="pill acc">default</span>':''}${t.hidden?' <span class="pill" title="Applied automatically; nobody picks it">auto</span>':''}<br><span style="color:var(--ink-2);font-size:11px">${esc(t.desc||'')}</span></td><td>${esc(chN(t.ch))}</td><td>${slotsFor(t.ch).map(([k,l])=>`<span class="chip">${l}</span>`).join(' ')}</td><td>${u.map(x=>`<span class="chip">${x}</span>`).join(' ')||'—'}</td><td><span class="pill ${t.status==='Active'?'ok':'warn'}">${t.status}</span></td><td><span class="act" style="display:flex;gap:4px"><button class="btn sm outline" data-tedit="${t.id}">Edit</button><button class="btn sm outline" data-tcopy="${t.id}">Copy</button></span></td></tr>`; }).join('')||'<tr><td colspan="6" class="empty">No template for this channel yet.</td></tr>'}</tbody></table>`;
+    pt.querySelectorAll('[data-tedit]').forEach(b=>b.onclick=()=>tplDlg(tplOf(b.dataset.tedit).ch,b.dataset.tedit));
+    pt.querySelectorAll('[data-tcopy]').forEach(b=>b.onclick=()=>{ const src=tplOf(b.dataset.tcopy); tplDlg(src.ch,null); const id=ctDraft.id; Object.assign(ctDraft,JSON.parse(JSON.stringify(src)),{id,name:src.name+' (copy)',status:'Draft',dflt:false}); renderCtEditor(document.getElementById('ct-card')); });
+    document.getElementById('par-tpl-new').onclick=()=>tplDlg(parTplCh||'email',null); }
+}
 function renderParamsExtra(){
   const CFG_ROWS=[['objective','Objective','one or two sentences on what the campaign should achieve; shown to the approver'],['desc','Description','long free text at the bottom of the Info step — off by default to keep the form simple'],['multiBrand','Multi-brand — show "Campaign Brand"','single-brand customers never see the field; the brand is fixed to '+CAMP_LABELS[0]],['category','Category','reporting dimension, pre-filled from the goal; shown in the Info step, the campaign list and its filters'],['subcategory','Sub Category','second level under the category; needs Category']];
   const cfg=document.getElementById('par-cfg'); if(cfg){ cfg.innerHTML=CFG_ROWS.map(([k,l,d])=>`<label class="ck" style="display:flex;gap:8px;padding:4px 0;align-items:flex-start"><input type="checkbox" data-cfg="${k}" ${CAMP_CFG[k]&&(k!=='subcategory'||CAMP_CFG.category)?'checked':''} ${k==='subcategory'&&!CAMP_CFG.category?'disabled':''} style="margin-top:2px"> <span><b>${l}</b> <span style="color:var(--ink-2)">— ${d}</span></span></label>`).join('')+`<div class="note" style="margin-top:8px">Per customer / version. Campaign Status and Budget fields are gone for good (unused for years). Hidden fields keep their default value.</div>`; cfg.querySelectorAll('[data-cfg]').forEach(el=>el.onchange=()=>{ const k=el.dataset.cfg; CAMP_CFG[k]=el.checked; if(k==='category'&&!el.checked) campFilter.category=''; toast('Campaign form updated',`${el.checked?'Showing':'Hiding'} ${k==='multiBrand'?'Campaign Brand':CFG_ROWS.find(r=>r[0]===k)[1]}${k==='category'||k==='subcategory'?' in the Info step, the campaign list and its filters.':' in the Info step.'}`); renderParamsExtra(); }); }
   const pc=document.getElementById('par-cats'); if(pc){ const sub=cfgSub(); pc.innerHTML=!cfgCat()?'':`<div class="h4">Categories <span style="font-weight:400;color:var(--ink-2)">— the list a campaign's Category${sub?' and Sub Category':''} choose from</span></div><div class="padx" style="padding-top:0"><table class="tbl"><thead><tr><th style="width:22%">Category</th>${sub?'<th>Sub categories</th>':''}<th style="width:110px">Campaigns</th></tr></thead><tbody>${Object.keys(CAMP_CATS).map(k=>`<tr><td><b>${esc(k)}</b></td>${sub?`<td><span class="chips" style="align-items:center">${CAMP_CATS[k].map(x=>`<span class="chip">${esc(x)}</span>`).join('')}<input data-subadd="${esc(k)}" maxlength="40" placeholder="+ Sub category, Enter" aria-label="Add a sub category to ${esc(k)}" style="width:170px;padding:3px 8px;font-size:12px"></span></td>`:''}<td class="num">${CAMPAIGNS.filter(c=>c.category===k).length}</td></tr>`).join('')}</tbody></table><div style="display:flex;gap:8px;margin-top:10px"><input id="par-cat-name" maxlength="40" placeholder="New category name" aria-label="New category name" style="max-width:240px"><button class="btn sm outline" id="par-cat-add">+ Add category</button></div></div>`;
     const add=pc.querySelector('#par-cat-add'); if(add){ const inp=pc.querySelector('#par-cat-name'); const go=()=>{ const n=inp.value.trim(); if(!n){ inp.focus(); return; } if(Object.keys(CAMP_CATS).some(x=>x.toLowerCase()===n.toLowerCase())){ toast('This category exists already',n,'bad'); return; } CAMP_CATS[n]=['General']; toast('Category added',n,'ok'); renderParamsExtra(); }; add.onclick=go; inp.onkeydown=e=>{ if(e.key==='Enter') go(); }; }
     pc.querySelectorAll('[data-subadd]').forEach(inp=>inp.onkeydown=e=>{ if(e.key!=='Enter') return; const n=inp.value.trim(), k=inp.dataset.subadd; if(!n) return; if(CAMP_CATS[k].some(x=>x.toLowerCase()===n.toLowerCase())){ toast('This sub category exists already',n,'bad'); return; } CAMP_CATS[k].push(n); toast('Sub category added',`${k} › ${n}`,'ok'); renderParamsExtra(); }); }
-  const pt=document.getElementById('par-tpl'); if(pt){ const chs=CONTENT_CHANNELS.filter(ch=>ch.k!=='survey'&&ch.k!=='banner'||tplFor(ch.k).length).filter(ch=>ch.k!=='survey'); const csel=document.getElementById('par-tpl-ch'); csel.innerHTML=`<option value="">All channels</option>`+chs.map(ch=>`<option value="${ch.k}" ${parTplCh===ch.k?'selected':''}>${ch.n}</option>`).join(''); csel.onchange=()=>{ parTplCh=csel.value; renderParamsExtra(); };
-    const items=TEMPLATES.filter(t=>!parTplCh||t.ch===parTplCh); const chN=k=>(CONTENT_CHANNELS.find(x=>x.k===k)||{n:k}).n;
-    pt.innerHTML=`<table class="tbl" style="table-layout:fixed"><thead><tr><th style="width:29%">Template</th><th style="width:11%">Channel</th><th style="width:17%" title="The slots a campaign fills">Slots</th><th style="width:17%">Used in</th><th style="width:9%">Status</th><th>Actions</th></tr></thead><tbody>${items.map(t=>{ const u=tplUsedBy(t.id); return `<tr data-id="${t.id}"><td><b style="font-weight:500">${esc(t.name)}</b> <span class="mono" style="color:var(--ink-2)">${t.id}</span>${t.dflt?' <span class="pill acc">default</span>':''}${t.hidden?' <span class="pill" title="Applied automatically; nobody picks it">auto</span>':''}<br><span style="color:var(--ink-2);font-size:11px">${esc(t.desc||'')}</span></td><td>${esc(chN(t.ch))}</td><td>${slotsFor(t.ch).map(([k,l])=>`<span class="chip">${l}</span>`).join(' ')}</td><td>${u.map(x=>`<span class="chip">${x}</span>`).join(' ')||'—'}</td><td><span class="pill ${t.status==='Active'?'ok':'warn'}">${t.status}</span></td><td><span class="act" style="display:flex;gap:4px"><button class="btn sm outline" data-tedit="${t.id}">Edit</button><button class="btn sm outline" data-tcopy="${t.id}">Copy</button></span></td></tr>`; }).join('')||'<tr><td colspan="6" class="empty">No template for this channel yet.</td></tr>'}</tbody></table>`;
-    pt.querySelectorAll('[data-tedit]').forEach(b=>b.onclick=()=>tplDlg(tplOf(b.dataset.tedit).ch,b.dataset.tedit));
-    pt.querySelectorAll('[data-tcopy]').forEach(b=>b.onclick=()=>{ const src=tplOf(b.dataset.tcopy); tplDlg(src.ch,null); const id=ctDraft.id; Object.assign(ctDraft,JSON.parse(JSON.stringify(src)),{id,name:src.name+' (copy)',status:'Draft',dflt:false}); renderCtEditor(document.getElementById('ct-card')); });
-    document.getElementById('par-tpl-new').onclick=()=>tplDlg(parTplCh||'email',null); }
   document.querySelectorAll('#par-subnav button').forEach(b=>{ b.classList.toggle('on',b.dataset.sec===parSec); b.onclick=()=>parGo(b.dataset.sec); });
   document.querySelectorAll('#par-card .par-sec').forEach(d=>{ d.hidden=d.dataset.sec!==parSec; });
   if(curView==='parameters'){ parSeen[parSec]=true; setCrumb(document.querySelector(`#par-subnav button[data-sec="${parSec}"]`).textContent); }
@@ -6577,7 +6589,7 @@ const TOURS={
 
 'admin-setup':{
   name:'Admin setup', mins:2, roles:['admin'],
-  blurb:'The five Parameters screens that shape what marketers see.',
+  blurb:'The Parameters screens and the template list that shape what marketers see.',
   steps:[
    {id:'grp', view:'parameters', target:'#par-grp-table', placement:'top', before:()=>parGo('grp'),
     title:'Segment Groups', body:'The groups every segment is filed under. Keeping this list short is what keeps the campaign targeting picker usable.',
@@ -6591,8 +6603,8 @@ const TOURS={
    {id:'chan', view:'parameters', target:'#par-ch-table', placement:'top', before:()=>parGo('chan'),
     title:'Channels & senders', body:'Which channels exist and which sender IDs they go out with. A channel switched off here disappears from the campaign Info step.',
     advance:'next'},
-   {id:'tpl', view:'parameters', target:'#par-tpl', placement:'top', before:()=>parGo('tpl'),
-    title:'Templates are designs', body:'A template is a layout with named slots; the words that go in the slots are written inside each campaign or journey delivery. Templates are created in a campaign\'s Channel & content step with <b>+ New template</b>; this list shows them all and where each is used.',
+   {id:'tpl', view:'templates', target:'#par-tpl', placement:'top',
+    title:'Templates are designs', body:'A template is a layout with named slots; the words that go in the slots are written inside each campaign or journey delivery. They are created here or in a campaign\'s Channel & content step with <b>+ New template</b>; this list shows them all and where each is used.',
     advance:'next'}
   ]},
 
@@ -6997,7 +7009,7 @@ const START_CHECKS={
   'camp-form':()=>CAMP_CFG.objective!==true||CAMP_CFG.desc!==false||CAMP_CFG.multiBrand!==false||!CAMP_CFG.category||!CAMP_CFG.subcategory,
   'rule-defaults':()=>!!tourFlags.rulesTouched,
   'channels':()=>!!tourFlags.channelsTouched,
-  'templates':()=>!!parSeen.tpl,
+  'templates':()=>visited('templates'),
   'users-roles':()=>false,
   'build-journey':()=>newJourneys().some(j=>j.nodes.some(n=>n.type==='delivery')&&(r=>r.done===r.total)(jValidate(j))),
   'group-program':()=>newPrograms().some(p=>prgMembers(p)>0),
@@ -7027,7 +7039,7 @@ const START_LISTS={
   admin:[
    ['Audience & content',[
     ['seg-groups','Segment Groups','The groups every segment is filed under.','admin-setup','parameters'],
-    ['templates','Templates','Layouts with named slots; the words live in campaigns.','admin-setup','parameters']]],
+    ['templates','Templates','Layouts with named slots; the words live in campaigns.','admin-setup','templates']]],
    ['Campaign defaults',[
     ['camp-form','Campaign form settings','Show or hide Objective, Description, Brand, Category and Sub Category.','admin-setup','parameters'],
     ['rule-defaults','Communication rule defaults','The caps new campaigns start with.','admin-setup','parameters'],

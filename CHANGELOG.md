@@ -2,6 +2,9 @@
 
 Version numbers follow the published artifact versions.
 
+## v78 — 18 Dec 2026
+**Templates page under Audience & content** (decision T5). The template list moves out of Parameters to its own **Templates** page after Surveys, open to marketers and admins: channel filter, slots, where used, Edit, Copy and **+ New template**. *+ New template* in a campaign's Channel & content step is unchanged. Parameters has four sections. The admin-setup tour and Getting started follow; specs, the screenshot list and the brand audit cover the new page.
+
 ## v77 — 18 Dec 2026
 **Net changes after the customer review** (decisions X13, S7, T4, C39, P3, C38).
 - **Decision API removed**: the page, its menu entry and its mentions on the pull channels and the journey NBO step.

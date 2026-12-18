@@ -24,8 +24,8 @@ tooltips, so nothing becomes unidentifiable.
 
 | Role | Sees |
 | --- | --- |
-| Marketer | Dashboard, Getting started, Program, Campaign, Journey Builder, Segments, Surveys, Reports, Operation analysis, Journey Monitor |
-| Approver | Dashboard, Getting started, Program, Campaign, Journey Builder, Reports, Operation analysis, Journey Monitor — no Segments or Surveys — plus the approve / activate and pause / resume actions |
+| Marketer | Dashboard, Getting started, Program, Campaign, Journey Builder, Segments, Surveys, Templates, Reports, Operation analysis, Journey Monitor |
+| Approver | Dashboard, Getting started, Program, Campaign, Journey Builder, Reports, Operation analysis, Journey Monitor — no Segments, Surveys or Templates — plus the approve / activate and pause / resume actions |
 | Admin | Everything the marketer sees, plus Datamart, Parameters and Release & licences |
 | CMO / Executive | Dashboard, Getting started, Program, Reports, Journey Monitor |
 
@@ -106,7 +106,7 @@ leave the tour (it asks first).
 | Create a segment | Marketer | The workbench: name, group, DataMart, filters, the live audience insight, exclusion lists, save. |
 | Review and approve a campaign | Approver | From "Needs attention" to the approval step and the decision. |
 | Read the dashboard | Everyone | Period, headline KPIs, Live now, Needs attention, funnel and eliminations, control-group uplift. |
-| Admin setup | Admin | The five Parameters screens. |
+| Admin setup | Admin | The Parameters screens and the template list. |
 | Build your first journey | Marketer, Admin | Fifteen steps: a balance-low journey from *Create your journey* to the canvas — an SMS delivery, a Wait for event with an *accepted* branch to the goal and a *timeout* branch to a push reminder — then Validate, Activate, a test event from the event strip and Journey Monitor. |
 | Group work in a program | Marketer, Admin | Nine steps: a *Q4 Retention push* program with its owner, period, a goal (5,000 conversions) and a contact cap; save it, add members, read the timeline and the goal progress. |
 | Follow a program | CMO / Executive, Approver | Four read-only steps: the dashboard, the program list, a program's goal progress and its timeline. Nothing to edit. |
@@ -609,6 +609,18 @@ count their own sample responses, so their totals differ.
 
 ---
 
+## Templates
+
+**Templates** in the menu (Audience & content), for marketers and admins.
+Every template — the design of a channel message — with its slots, where it
+is used and its status. Filter by channel; **Edit**, **Copy** or
+**+ New template** open the template dialog. The same dialog opens from
+**+ New template** in a campaign's **Channel & content** step, so a design can
+be created without leaving the campaign. Wording is *not* in a template; it is
+written inside each delivery.
+
+---
+
 ## Journeys
 
 ### Find a journey
@@ -887,7 +899,7 @@ branching rule skipped.
 
 ## Administration (admin role)
 
-- **Parameters** — a menu of five sections on the left, one shown at a time:
+- **Parameters** — a menu of four sections on the left, one shown at a time:
   - **Campaign form** — turn Objective, Description, Campaign Brand
     (multi-brand), **Category** and **Sub Category** on or off for this
     customer. A field that is off is not shown in the campaign form, the
@@ -895,11 +907,6 @@ branching rule skipped.
     needs Category. Below the switches, **Categories** lists each category
     with its sub categories; add a category at the bottom, or type a sub
     category in a row and press Enter.
-  - **Templates** — every template (the design of a channel message), with its
-    slots, where it is used and its status; filter by channel, **Edit**,
-    **Copy** or **+ New template**. Templates have no page of their own:
-    they are created in a campaign's **Channel & content** step and listed
-    here. Wording is *not* in a template; it is written inside each delivery.
   - **Communication rules** — the **campaign pre-sent period**, the
     campaign-type overlap and the channel cooldowns every campaign starts with.
   - **Channels & senders** — per channel the sender profile, gateway, maximum

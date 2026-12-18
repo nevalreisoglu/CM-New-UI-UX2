@@ -31,7 +31,7 @@ what, in what order, with what feedback.
 
 | Role | What they do | What they see |
 | --- | --- | --- |
-| **Marketer** | Builds campaigns, journeys, segments, surveys and content. | Dashboard, Program, Campaign, Journey Builder, Segments, Surveys, Reports, Operation analysis, Journey Monitor. |
+| **Marketer** | Builds campaigns, journeys, segments, surveys and content. | Dashboard, Program, Campaign, Journey Builder, Segments, Surveys, Templates, Reports, Operation analysis, Journey Monitor. |
 | **Approver** (checker) | Reviews and activates what marketers submit. | The same plan/operate pages (Operation analysis included), plus the approval actions. No audience, survey or content authoring. |
 | **Admin** | Configures the platform: channels, senders, rule defaults, form fields, templates, licences. | Everything, including Datamart, Parameters and Release & licences. |
 | **CMO / Executive** | Watches outcomes. | Dashboard, Program and Reports only. Never the build pages. |
@@ -199,10 +199,11 @@ test**, sending every delivery step in order (decisions C21, J3, C22).
 
 The decision that removed the most duplication.
 
-- A **template** is a design: a layout with named slots, per channel. Templates
-  have no page of their own: a template is created where it is needed, with
-  **+ New template** in the campaign's Channel & content step, and the whole
-  list — with where each is used — is in Parameters › Templates.
+- A **template** is a design: a layout with named slots, per channel. A
+  template is created where it is needed, with **+ New template** in the
+  campaign's Channel & content step, or on the **Templates** page under
+  Audience & content — the whole list, with where each is used, open to
+  marketers and admins.
 - **Content** is what goes in the slots, and it is written **inside a delivery**
   — in the campaign step or the journey step that sends it, with the render
   updating as you type.
@@ -338,7 +339,7 @@ Escape are on every step.
 
 **Getting started** is a checklist per role — the marketer's runs from the
 dashboard through a first campaign; the approver's is about the queue; the
-admin's is the five Parameters screens; the executive's is reading results.
+admin's is the Parameters screens and the template list; the executive's is reading results.
 Items tick themselves off **from real application state wherever that can be
 observed** — a segment that was actually saved, a campaign that actually reached
 *Pending approval* — rather than from having sat through a tour. Watching a tour
