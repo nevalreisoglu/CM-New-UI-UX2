@@ -23,14 +23,10 @@ const SHOTS = [
     await app.locator('#camp-card [data-reach="push"]').click();
     await app.locator('#cc-start').click();
   }],
-  ['journey-list', 'admin', async (app) => app.locator('.nav button[data-view="journeys"]').click()],
-  ['journey-create', 'marketer', async (app) => {
+  ['journey-builder', 'admin', async (app) => app.locator('.nav button[data-view="journeys"]').click()],
+  ['journey-list', 'marketer', async (app) => {
     await app.locator('.nav button[data-view="journeys"]').click();
-    await app.locator('#jl-new').click();
-  }],
-  ['journey-builder', 'admin', async (app) => {
-    await app.locator('.nav button[data-view="journeys"]').click();
-    await app.locator('#jl-table [data-jopen="JRN-20"]').click();
+    await app.locator('#jbx-host #bBack').click();
   }],
   ['journey-monitor', 'admin', async (app) => app.locator('.nav button[data-view="monitor"]').click()],
   ['segment-workbench', 'admin', async (app) => {

@@ -75,8 +75,13 @@ Olgay Bey, then the customer.
   `#srv-card` (`window.SRVX`, template `#srvx-tpl`, second `<script>`; decision SV7) — tests reach
   it with `#srv-card …` selectors. It rebuilds the app's `SURVEYS` on save (`sync`); results are in
   the module and in the Surveys tab of Operation analysis.
-- **Journey Builder** opens on a list (`jMode`: `list` · `create` · `canvas`, `renderJourneysView()`);
-  `jOpen(id)` is the only way onto the canvas.
+- **Journey Builder** is a self-contained module in a shadow root on `#jbx-host` (`window.JBX`, template `#jbx-tpl`,
+  last `<script>`; decision X15) — tests reach it with `#jbx-host …` selectors and `JBX.state()` / `JBX.cur()` / `JBX.select(id)`.
+  Journeys have versions (draft · pending · active · closing · closed) and a tree of steps. A bridge (`BR` inside the module)
+  rebuilds the app's `JOURNEYS` on every change (`BR.sync`), which Monitor, Operation analysis, Programs, Send test and the
+  live send read. `jOpen(id)`, `jCreate()` and `jToList()` forward to it. A Delivery step's content is created on the journey
+  content page (`jMode==='content'`, `jctOpen({...})`, `renderJContent`, `#jct-card`, J4) and handed back with `done(p)`.
+  The old list / create / canvas code (`#jl-card`, `#jsplit`) is still in the file but never shown. Only one `#eml-dlg` is mounted at a time.
 - **Programs** are business initiatives with a goal, a contact cap, member campaigns and
   journeys, and a Gantt timeline (`.gantt`).
 - **Send test** (`tsOpen`, `tsFromCampaign`, `tsFromJourney`) draws what a test recipient gets on four
@@ -93,7 +98,7 @@ Olgay Bey, then the customer.
    ```
    cd tests && npm install && npx playwright install chromium && npm run check
    ```
-   Also run `camp2.js`, `seg4.js`, `dash.js`, `prg.js`, `eml.js`, `ops.js`, `srv.js`, `jlist.js`, `tour.js`, `tour-journey.js`, `tour-program.js`. An empty error list is
+   Also run `camp2.js`, `seg4.js`, `dash.js`, `prg.js`, `eml.js`, `ops.js`, `srv.js`, `tour.js`, `tour-program.js`. An empty error list is
    the pass condition. Check 1280 px and 1440 px, menu open and collapsed.
 3. Commit in logical steps with a clear message; add a `CHANGELOG.md` entry per version.
 4. If a decision was made along the way, append it to `docs/decisions.md`.

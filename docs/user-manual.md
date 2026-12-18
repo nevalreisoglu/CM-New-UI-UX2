@@ -68,8 +68,8 @@ page** to just go there.
 
 Items tick themselves off when you do the real thing, not when you watch the
 tour. Saving a segment ticks "Create a segment"; submitting a campaign ticks
-"Submit a campaign for approval"; a journey you built that passes validation
-and has a delivery ticks "Build a journey"; a program you created with at least
+"Submit a campaign for approval"; a journey you created with a message step
+in it ticks "Build a journey"; a program you created with at least
 one member ticks "Group work in a program"; opening a program's **Timeline**
 ticks "Follow a program".
 
@@ -107,14 +107,13 @@ leave the tour (it asks first).
 | Review and approve a campaign | Approver | From "Needs attention" to the approval step and the decision. |
 | Read the dashboard | Everyone | Period, headline KPIs, Live now, Needs attention, funnel and eliminations, control-group uplift. |
 | Admin setup | Admin | The Parameters screens. |
-| Build your first journey | Marketer, Admin | Fifteen steps: a balance-low journey from *Create your journey* to the canvas — an SMS delivery, a Wait for event with an *accepted* branch to the goal and a *timeout* branch to a push reminder — then Validate, Activate, a test event from the event strip and Journey Monitor. |
 | Group work in a program | Marketer, Admin | Nine steps: a *Q4 Retention push* program with its owner, period, a goal (5,000 conversions) and a contact cap; save it, add members, read the timeline and the goal progress. |
 | Follow a program | CMO / Executive, Approver | Four read-only steps: the dashboard, the program list, a program's goal progress and its timeline. Nothing to edit. |
 
-The journey and program tours are interactive like the campaign tour: each step
-moves on when you do it, and **Do it for me** does it with sample data. After a
-reload the draft journey or program is gone (nothing is saved), so **Continue**
-picks up from *New journey* or *New program*.
+The program tour is interactive like the campaign tour: each step moves on when
+you do it, and **Do it for me** does it with sample data. After a reload the
+draft program is gone (nothing is saved), so **Continue** picks up from *New
+program*.
 
 ### Turning it off
 
@@ -652,72 +651,83 @@ count their own sample responses, so their totals differ.
 
 ## Journeys
 
-### Find a journey
+**Journey Builder** in the menu opens the builder on a journey. The header has
+**‹ Journeys**, the journey name (click it to rename), its contact list,
+**Journey settings**, **Monitor** and full screen. The row under it has the
+**Version** picker, **+ New version**, **Test send**, **⋯** (history, layout,
+stop) and **Send for approval**.
 
-**Journey Builder** in the menu opens the **Journey List** — it works like the
-campaign list:
+### Find or create a journey
 
-1. **Search** by name or journey ID, or narrow with the **status** chips.
-2. **Advanced filters** adds program, trigger type, a channel used in a
-   delivery step, owner, datamart and an updated date range.
-3. Read the row: status, **validation** (hover the bar for what is unresolved),
-   the trigger, steps and version, customers inside, entered, converted and the
-   conversion rate — counted as of the current day.
-4. **Open** (or click the row) goes to the canvas. **More** holds **Monitor**,
-   **Execution report**, **Copy** and — for approvers and admins — **Pause** or
-   **Resume**.
+1. **‹ Journeys** lists every journey with how it starts and its versions
+   (*v2 Active · v3 Draft*). **Open** switches to one.
+2. **+ Create journey** asks for a name and the contact list (Customers or
+   Prospects) and opens an empty journey: a Start step and an Exit.
+3. Click the **Start** step and choose how people enter: **Scheduled** (a
+   segment, at set times), **API event** (when another system sends an event)
+   or **Joins list**. The small chips are ready recipes — *Every day*, *Payment
+   failed*, *Back in stock* and so on.
 
-### Create a journey
+### Build the flow
 
-1. **+ New journey** opens *Create your journey*.
-2. Type the **name** (required) and, if you like, a description.
-3. Pick **what starts it**: *When something happens* (choose the event), *When
-   someone enters a segment* (choose the segment) or *On a schedule* (choose the
-   segment and when it runs).
-4. **Start building** creates a Draft and opens the canvas with the entry step
-   already placed. Or pick a journey under **Start from a template** to begin
-   from a copy.
+- **Add a step**: press the **+** on a connection and pick the step, or drag it
+  from **Add to journey** on the left onto a **+**.
+- **Message** — Email, SMS, Push, Web push, Web self-care.
+- **Offer** — *Offer* presents one offer you choose; *Next best offer* lets the
+  decisioning pick one per customer (source, scope, minimum score, fallback).
+- **Wait** — a duration.
+- **Split** — *Segment* (a path per segment, plus everyone else), *Engagement*
+  (opened · clicked · everyone else, on an earlier message), *Shuffle* (random
+  shares) and *Parallel* (every branch runs at once, with a join rule).
+- **Action** — *External call* (a system, a payload, where the answer is
+  stored), *Call journey* (start another journey), *Control group*, *Exit*.
+- **Click a step** to set it up in the panel on the right; the bin on the
+  card, or Delete, removes it. The bar at the bottom lists what is still
+  missing — click an item to go to its step.
+- Zoom, fit, undo and redo are at the top left of the canvas; the minimap is
+  at the bottom left.
 
-### Journey Builder
+### Content of a message step
 
-The canvas. **‹ Journey list** at the top left goes back to the list; the
-**Journey** dropdown next to it switches to another journey without leaving the
-canvas; **+ New journey** starts another; **Execution report** opens the
-journey's execution log in a dialog.
+Pick a ready message from the **Message** list, or press **Create content**.
+The content opens on its own page: its name, the template, the text fields
+with the placeholder chips and a live preview — and for an e-mail step, the
+email designer. **Add to journey** puts it on the step and returns to the
+builder; **Cancel** or **‹ Back to journey** leaves the step as it was. **Edit
+content** reopens a content you created. Under **More options** a step takes an
+offer, a survey and its sending rules.
 
-- **The palette** on the left holds the step types — entry, delivery, timer,
-  wait, condition, offer, NBO, parallel, external call, exit. Drag one onto the
-  canvas, or click it. The burger at the top of the palette collapses it to
-  icons.
-- **Connect steps** by dragging from a step's orange out-port to the next step.
-- **Click a step** to open its panel on the right and configure it — for a
-  delivery step, that is where its channel, template, content and survey live.
-  The panel also has **Disable step** and **Delete step**.
-- **Send test** in the top bar sends the whole journey to a test recipient: every
-  delivery step lands on the phone, in the mailbox or on the website, in
-  order, and the website shows the offers the journey's Offer and NBO steps
-  hand out. A *preferred cascade* step lands on the recipient's first
-  reachable channel — switch to a recipient without the app and it moves to
-  SMS. A delivery step's own **Send test** opens the same view.
-- **Sending for real.** When the product is opened from the hosted sender site, **Activate**
-  also sends one real message per channel the journey uses —
-  an SMS, an e-mail and a push to the recipients set up on that site — and the links in
-  them open the offer page. The Send test view opens with a **Sent for real** line saying
-  what went out. Resuming a paused journey does not send again.
-  Two more channels land on the **Demo Telco** website that the same site serves at
-  `/telco/`: a **WSC** delivery becomes the banner that appears after you sign in to
-  **My account**, and a **Web Push** delivery (now in the Delivery step's channel list)
-  shows as a browser notification while that site is open — press **Turn on
-  notifications** in My account once.
-- **The toolbar** has help, zoom out / in, fit to view, undo, redo,
-  **Validate**, delete step, and the direction (horizontal or top to bottom).
-  The right panel collapses with its own toggle.
-- **Delete** a step with the × on it or the Delete key; remove a link by
-  clicking its label.
-- The right panel's **Journey Builder Info** holds the journey's name and
-  description, the selected step's details, and **Back** (to the list),
-  **Pause / Resume** and **Activate**. Entry, re-entry and goal settings are on
-  the entry step.
+### Versions and approval
+
+- A **Draft** version can be changed freely. **Send for approval** (enabled
+  once nothing is missing) asks for a version note and makes it **Waiting for
+  approval**, read-only.
+- An **approver** or **admin** opens the journey and presses **Approve &
+  activate** or **Reject**. Approving makes the version **Active** and closes
+  the version it replaces; rejecting sends it back to Draft.
+- An **Active** version keeps its flow: only the message of a step can be
+  swapped, and that change is sent for approval too. To change the flow, press
+  **+ New version**.
+- **⋯** holds the version history and **Stop journey**.
+
+### Test send
+
+**Test send** picks a delivery step and the journey's test users (set in
+Journey settings), with sample values for the event fields. **Preview on
+devices** in the same dialog shows every delivery of the version on the phone,
+in the mailbox and on the website, in order, with the offers its Offer and
+Next best offer steps hand out; change the **Test recipient** there to see it
+with another customer's name and plan.
+
+**Sending for real.** When the product is opened from the hosted sender site,
+**Approve & activate** also sends one real message per channel the journey
+uses — an SMS, an e-mail and a push to the recipients set up on that site — and
+the links in them open the offer page. A **Web self-care** delivery becomes the
+banner that appears after you sign in to **My account** on the Demo Telco site
+(`/telco/`), and a **Web push** delivery shows as a browser notification while
+that site is open.
+
+**Monitor** in the header opens Journey Monitor on this journey.
 
 ### Journey Monitor
 
@@ -728,13 +738,11 @@ concurrency rules. Below that, a funnel by step and a point-in-time participant
 list (**Show state as of**), with **Download CSV** (a toast here),
 and the execution log with **Clear**.
 
-### The event and clock strip
+### The clock strip
 
-Both screens carry a strip with the test-event and clock controls, so you can
-watch customers move through a journey:
+Journey Monitor carries a strip with the clock controls, so you can watch
+customers move through a journey:
 
-- **Send event** (builder) — inject a business event for a chosen customer.
-  Immediate steps run at once.
 - **Advance 1 day** / **Advance 5 days** — timers expire, mock delivery outcomes
   are generated, customers move on.
 - **Reset** — back to day 0, participants reloaded from the entry segment.
@@ -954,12 +962,12 @@ branching rule skipped.
 - **Nothing is sent.** Send test shows what a test recipient would receive, on
   screen. Operation analysis
   exports a real CSV — of demo rows.
-- The sample data is 30 customers, 18 campaigns and 3 journeys. Two of the
+- The sample data is 30 customers, 18 campaigns and 6 journeys. Two of the
   campaigns are in the approval loop: **2004** is waiting for approval and
   **2613** was sent back by the approver, so the dashboard and the approver
   tour have something to show. Every name, number and address is made up.
-- **Esc** closes any dialog: the manual, the execution report, the template
-  dialog and the Operation analysis side panel.
+- **Esc** closes any dialog: the manual, the template dialog and the
+  Operation analysis side panel.
 - *Offers* and *Policies* are hidden from the menu for every role for now. The
   screens are still in the page and can be brought back without rework.
 - The product opens on the **Dashboard**.

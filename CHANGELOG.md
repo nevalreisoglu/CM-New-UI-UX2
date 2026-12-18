@@ -2,6 +2,16 @@
 
 Version numbers follow the published artifact versions.
 
+## v83 — 18 Dec 2026
+**Journey tab replaced by Journey Builder V2** (decision X15). The Journey Builder page is the journey team's builder, embedded in a shadow root on `#jbx-host` (`window.JBX`): versions with an approval flow, a step tree with **+** on every connection, three start types with recipes, Email / SMS / Push, Duration wait, Segment / Engagement / Shuffle split, Control group, Journey settings, Test send, history, undo / redo, minimap, full screen; **Journeys** and **Create journey** are dialogs.
+- Added to it: the steps **Offer**, **Next best offer**, **Parallel**, **External call** and **Call journey**; the channels **Web push** and **Web self-care**; **Approve & activate** / **Reject** for approvers; **Monitor**; **Create content** / **Edit content** (the journey content page, now with a content name); a survey on a Delivery step; **Preview on devices** in Test send.
+- A bridge rebuilds the app's `JOURNEYS` from the builder, so Journey Monitor, Operation analysis, Programs and the live send keep working; the three seeded journeys open in the builder.
+- Removed from the screen: the Journey List, *Create your journey* and the old canvas (code still in the file); the *Build your first journey* tour.
+- Tests: `journey.spec.js` and `journeycontent.spec.js` rewritten for the module; `tests/jlist.js` and `tests/tour-journey.js` deleted; the brand audit adds eleven builder states (9,749 text nodes, all AA).
+
+## v82 — 18 Dec 2026
+**Journey content on its own page** (decision J4). A Delivery step's panel has **Create content** / **Edit content** instead of the Template select and the text box. It opens a content page for that step — template, fields, placeholder chips and a live preview; the email designer for an e-mail step — and **Add to journey** puts the content on the step. Send test shows it. The first-journey tour follows. Tests: `tests/specs/journeycontent.spec.js`; the brand audit adds the content page.
+
 ## v81 — 18 Dec 2026
 **Content per channel in tabs; the e-mail is designed in the step** (decisions C40, E2). *Channel & content* shows one channel at a time, with a tab per channel and a ready dot. The email designer is the e-mail tab itself: no separate window, no Save of its own, no slot form — every change is the campaign's content at once. A new e-mail starts on an empty canvas.
 

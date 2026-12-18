@@ -54,7 +54,8 @@ test.describe('test send', () => {
 
   test('a journey sends every delivery step, in order, and shows its offers', async ({ app }) => {
     await openJourney(app, 'JRN-12');
-    await app.locator('#btn-jtestsend').click();
+    await app.locator('#jbx-host #bTest').click();
+    await app.locator('#jbx-host #t-dev').click();
     await expect(surf(app, 'sms')).toHaveClass(/done/);
     await expect(surf(app, 'email')).toHaveClass(/done/);
     await expect(surf(app, 'email').locator('.ts-mrow')).toHaveCount(1);
@@ -65,7 +66,8 @@ test.describe('test send', () => {
 
   test('the cascade follows the recipient: no app means SMS, and push is not delivered', async ({ app }) => {
     await openJourney(app, 'JRN-07');
-    await app.locator('#btn-jtestsend').click();
+    await app.locator('#jbx-host #bTest').click();
+    await app.locator('#jbx-host #t-dev').click();
     await expect(surf(app, 'push')).toHaveClass(/done/);
     await expect(surf(app, 'push').locator('.ts-tag').first()).toContainText('cascade → Mobile Push');
     const noApp = await app.evaluate(() => tsRecipients().find((c) => c.row.APP_INSTALLED !== 'Y').id);

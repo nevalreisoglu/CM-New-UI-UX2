@@ -71,10 +71,10 @@ test.describe('user manual', () => {
       .toBeLessThan(40);
   });
 
-  test('the event and clock strip is explained without prototype wording', async ({ app }) => {
+  test('the clock strip is explained without prototype wording', async ({ app }) => {
     await app.locator('#btn-manual').click();
     const text = await app.locator('#man-doc').innerText();
-    expect(text).toContain('The event and clock strip');
+    expect(text).toContain('The clock strip');
     expect(text.toLowerCase()).not.toContain('prototype');
   });
 

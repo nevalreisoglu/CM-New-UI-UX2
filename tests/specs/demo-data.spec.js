@@ -9,7 +9,7 @@ const { test, expect } = require('./fixtures');
  * ids, +90 5XX numbers and @example.com addresses.
  */
 const SOURCE = fs.readFileSync(path.resolve(__dirname, '..', '..', 'index.html'), 'utf8');
-const REMOVED = ['Fahri Kerçek', 'Emrah Tekkanat', 'Neval Reisoğlu', 'Burcu Şahin', 'Berk Demir', 'Buket Vatansever', 'Ali Yasin Çiçek', 'Eray B.'];
+const REMOVED = ['Fahri Kerçek', 'Emrah Tekkanat', 'Neval Reisoğlu', 'Burcu Şahin', 'Berk Demir', 'Buket Vatansever', 'Ali Yasin Çiçek', 'Eray B.', 'Büyükkörükçü', 'Daniel Roy', 'Marie Tremblay'];
 
 test.describe('demo data', () => {
   test('no real person is named anywhere in the file', () => {

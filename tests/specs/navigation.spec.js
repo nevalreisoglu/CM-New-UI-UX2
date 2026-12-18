@@ -6,7 +6,7 @@ const PAGES = [
   ['Dashboard', 'view-dashboard'],
   ['Program', 'view-programs'],
   ['Campaign', 'view-campaigns'],
-  ['Journey Builder', 'view-journeys'],
+  ['Journey Builder', 'view-journeys', 'Device back in stock'],
   ['Segments', 'view-segmentation'],
   ['Surveys', 'view-surveys'],
   ['Reports', 'view-reports'],
