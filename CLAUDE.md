@@ -58,6 +58,9 @@ Olgay Bey, then the customer.
 - **Templates vs content**: `SLOT_DEFS` / `TEMPLATES` define the *design* (slot structure per channel; created with
   `tplDlg` from *+ New template* in Channel & content or on the Templates page, which lists them all, T4, T5). `CONTENT_ITEMS` and the per-delivery slot values are the
   *text*. `tplFor` / `slotsFor` / `planPreviewHtml` bind them.
+- **Email designer** (`emlOpen`, `#eml-dlg`, state `EM`, classes `emx-*`, E1): opened from the e-mail card of Channel & content
+  (`[data-emldes]`); a saved design is `plan.design` (rows › cells › blocks, `emlBodyHtml` renders it everywhere); a block's `bind`
+  ties a text to a slot. `EML_KITS` are Brand kits, `EML_STARTERS` the starter templates. No Email menu entry.
 - **Segments** live inside segment groups (created in Segments › Groups, `segGroupDlg`, S6); the query builder nests
   groups with NOT / AND / OR (`isGrp`, `evalGroup`, paths like `1.0` in `data-i`, S5); the create screen is a workbench
   (`#segsplit`) with live result charts (`renderSegInsight()`). There is no

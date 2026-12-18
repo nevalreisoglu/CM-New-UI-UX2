@@ -424,6 +424,41 @@ One card per channel you picked. For each:
 6. **Send test** on the card opens the test send with this channel's surface
    highlighted — see **Send a test** below.
 
+#### The email designer
+
+On the e-mail card, **Open email designer** opens the e-mail editor full
+screen. **←** goes back to the campaign (it asks if something is not saved).
+
+1. **Subject** (aim for 60 characters) and **Preheader** (100) — the counters
+   and the inbox line on the right show how the mail looks before it is
+   opened. **{ }** inserts a parameter.
+2. **Design** — drag a block from the left onto the canvas, or click it:
+   **Layouts** (1, 2 or 3 columns, 1/3 + 2/3, 2/3 + 1/3), **Basic** (Text,
+   Image, Button, Divider, Spacer), **Rich content** (Image + text, Hero,
+   Video, Social links, Menu, Custom HTML) and your **Saved blocks**. Click a
+   block to change it on the right; double-click a text to type in place. The
+   small bar on a selected block moves, duplicates or deletes it. With nothing
+   selected the right side is **Email settings**: Brand kit, background, font
+   and content width.
+3. **Code** — the design as **JSON** (editable; *Valid* turns to *Invalid*
+   while it cannot be read), **MJML** and **HTML**, beside a live preview.
+4. **Preview** — the mail at a screen size: pick a phone, tablet, laptop or
+   desktop in the toolbar, rotate it, set the zoom. Values in bold are a
+   sample customer's.
+5. **Templates** tab — every e-mail template and the starters; **Use
+   template** replaces the design and keeps your texts where the template has
+   a place for them. **Save as template** keeps the current design, without
+   its text, as a template.
+6. **Brand kit** tab — a Brand kit is a header and footer pair; **Edit** or
+   **+ New Brand kit** sets the logo text, the footer line, the unsubscribe
+   label, background and alignment.
+7. **Save** (or Ctrl + S). **Send test** saves and opens the test send.
+
+Texts marked *slot* in the designer — headline, lead, body, button — are the
+same fields the channel card shows, so they can be edited in either place.
+Keys: Ctrl + Z / Ctrl + Y undo and redo, Ctrl + D duplicate, Del delete, Esc
+deselect.
+
 The **Order** card is different: it has no template, no text and no preview
 of a message. Choose the **Product** (required) and the **Discount** — *No
 discount*, *Percent off* or *Fixed amount off*, with its value. The box beside
