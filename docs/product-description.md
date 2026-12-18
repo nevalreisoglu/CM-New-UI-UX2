@@ -238,40 +238,35 @@ natural-language assistant was removed (decision S7).
 
 ## 7. Journeys
 
-**Journey Builder opens on a list, like Campaign.** Campaign and journey are
-equal top-level entities, and an operator with fifty journeys has to be able to
-search them. The **Journey List** uses the campaign list's components: a search
-by name or ID, status chips (Draft · Active · Paused · Ended), **Advanced
-filters** (program, trigger type, channel used in a delivery step, owner,
-datamart, updated date range), and per row the journey with its program, its
-status, a **validation indicator** (the journey's checks — entry, exits,
-reachability, content, active offers — as a small bar with the unresolved items
-in the tooltip, the way the campaign list shows readiness), the trigger with its
-event or segment, steps, version, customers inside, entered, converted and
-conversion rate, and the last update with its owner. **Open** goes to the
-canvas; **More** holds Monitor, Execution report, Copy and Pause / Resume (for
-approvers and admins).
+**The Journey Builder is the journey team's own builder, embedded as it is**
+(decision X15). It opens on a journey; **‹ Journeys** lists them and **Create
+journey** starts one from a name and a contact list.
 
-**A new journey starts on a creation screen**, the same centred one as a
-campaign: a name, a description and **what starts it** as three cards — *When
-something happens* (an event), *When someone enters a segment*, *On a schedule*
-— each revealing its one follow-up field. **Start building** creates a Draft
-with the entry step on the canvas; *Start from a template* opens a copy of an
-existing journey. On the canvas, **‹ Journey list** goes back, and the journey
-dropdown stays as a quick switcher.
+A journey has **versions**. A Draft is built freely and **sent for approval**;
+an approver or admin **approves and activates** it or rejects it. An Active
+version keeps its flow — only the message of a step can be swapped, with its
+own approval — and a change of flow is a new version, so what is live is never
+edited in place.
 
-The **Journey Builder** canvas of typed steps — entry, delivery, timer,
-wait, condition, offer, NBO, parallel, external call, exit — colour-coded by
-type, connected by edges you draw from a step's out port. Delivery steps are
-owned by the journey. Their content is created on a page of its own, opened
-from the step — the template, the text and a preview, or the email designer
-for an e-mail step — and **Add to journey** puts it on the step.
+The flow is a tree of steps with a **+** on every connection: a **Start**
+(scheduled segment, API event, or joining the list — with ready recipes),
+**messages** (Email, SMS, Push, Web push, Web self-care), **Offer** and **Next
+best offer**, a **Duration wait**, **splits** (Segment, Engagement, Shuffle,
+Parallel), **External call**, **Call journey**, **Control group** and **Exit**.
+A message step picks a ready content or creates its own on a page of its own —
+name, template, text and preview, or the email designer for an e-mail step —
+and **Add to journey** puts it on the step. The bar under the canvas lists
+what is still missing. **Test send** reaches the journey's test users, and its
+**Preview on devices** shows every delivery on the four Send test surfaces.
+
+The rest of the product reads the journey's live version: Journey Monitor,
+Operation analysis, Programs and the live send follow it.
 
 The **Journey Monitor** shows per-customer state: participants, who is active,
 deliveries, goal reached, events rejected by re-entry or concurrency rules, a
 funnel by step, and a point-in-time participant list.
 
-Both carry a **simulation strip** (see §9).
+The monitor carries the clock strip (see §9).
 
 ---
 
@@ -369,26 +364,19 @@ them more than a slideshow:
   eight steps and honours their rules — on an Information campaign the tour passes
   over the Offer step, which is optional there.
 
-Eight tours ship: *Create your first campaign* (the important one — seventeen
+Seven tours ship: *Create your first campaign* (the important one — seventeen
 steps ending with a real campaign submitted for approval), *Create a segment*,
-*Review and approve a campaign*, *Read the dashboard*, *Admin setup*, and one
-per remaining top-level object:
+*Review and approve a campaign*, *Read the dashboard*, *Admin setup*, and two for
+programs:
 
-- **Build your first journey** (marketer, admin) — Felix's balance-low story:
-  *Create your journey* with the `balance_low` event, a Delivery with the
-  journey's own SMS text, a Wait for event (`offer_accepted`, 1 day) whose
-  *accepted* branch reaches the goal and whose *timeout* branch sends a push
-  reminder, then Validate, Activate (the journey's existing activation path — a
-  Draft ignores events), a test event from the simulation strip, and Journey
-  Monitor.
 - **Group work in a program** (marketer, admin) — a *Q4 Retention push*
   program with a goal and a contact cap, saved, given members, then read on its
   timeline and Overview.
 - **Follow a program** (CMO, approver) — four read-only steps: dashboard,
   program list, goal progress, timeline.
 
-Every top-level object therefore has its own first-run tour on the same engine,
-with the same rules: a step waits for the user to act, and every waiting step
+Campaigns and programs have their own first-run tour on the same engine (the
+journey tour was removed with the old canvas, decision X15), with the same rules: a step waits for the user to act, and every waiting step
 can be done for them.
 
 Progress is remembered per role, so a tour abandoned halfway offers to resume.
@@ -552,7 +540,7 @@ Buttons inside the strip are deliberately not styled as primary actions. The
 prototype runs three simulated days at load so the monitor is not empty.
 
 Also demo-only: 30 customers, 18 campaigns (one waiting for approval, one
-sent back by the approver), 3 journeys of fixed sample data;
+sent back by the approver), 6 journeys of fixed sample data;
 Send test draws what a test recipient would receive instead of sending it — unless the page is
 served by the hosted sender app, in which case activating a journey also
 sends one real message per channel to the recipients configured in that app (decision X9,

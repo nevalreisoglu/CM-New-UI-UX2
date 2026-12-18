@@ -174,7 +174,7 @@ const noHScroll = (p) => p.evaluate(() => document.documentElement.scrollWidth <
   check(/Open journey ›/.test(await page.textContent('#ops-drawer .df')), 'a journey row links to its journey');
   await page.click('#ops-drawer [data-go^="journeys:"]');
   await page.waitForSelector('#view-journeys.active');
-  check(await page.$eval('#jsplit', (e) => !e.hidden) && /JRN-\d+/.test(await page.textContent('#crumb .cur')), 'Open journey › lands on that journey\'s canvas');
+  check(await page.$eval('#jbx-host', (e) => !e.hidden) && /JRN-\d+/.test(await page.evaluate(() => JBX.current())) && (await page.textContent('#crumb .cur')) === await page.evaluate(() => JBX.state().journey.name), 'Open journey › lands on that journey in the builder');
   await page.click('.nav button[data-view="opsan"]');
   await page.click('#ops-campbtn');
   const groups = await page.$$eval('.ops-camplist .ops-pgh', (g) => g.map((x) => x.textContent));
