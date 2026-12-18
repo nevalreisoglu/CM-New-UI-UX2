@@ -165,6 +165,7 @@ const probe = () => {
     ['email-designer-code', async () => { await page.click('[data-emode="code"]'); }],
     ['email-designer-templates', async () => { await page.click('[data-etab="templates"]'); }],
     ['email-designer-brand-kit', async () => { await page.click('[data-etab="kit"]'); await page.click('[data-kedit]'); }],
+    ['journey-content', async () => { await page.evaluate(() => { showView('journeys'); jOpen(JOURNEYS[0].id); const n = JOURNEYS[0].nodes.find((x) => x.type === 'delivery' && jctFor(x.cfg.channel)); jctOpen(n.id); }); await page.click('#jct-add'); await page.click('#btn-jcontent'); }],
   ];
   for (const [name, go] of deep) {
     try { await go(); } catch (e) { console.log('skip', name, e.message.slice(0, 50)); continue; }

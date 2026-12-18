@@ -75,8 +75,10 @@ Olgay Bey, then the customer.
   `#srv-card` (`window.SRVX`, template `#srvx-tpl`, second `<script>`; decision SV7) — tests reach
   it with `#srv-card …` selectors. It rebuilds the app's `SURVEYS` on save (`sync`); results are in
   the module and in the Surveys tab of Operation analysis.
-- **Journey Builder** opens on a list (`jMode`: `list` · `create` · `canvas`, `renderJourneysView()`);
-  `jOpen(id)` is the only way onto the canvas.
+- **Journey Builder** opens on a list (`jMode`: `list` · `create` · `canvas` · `content`, `renderJourneysView()`);
+  `jOpen(id)` is the only way onto the canvas. A Delivery step's content is created on the journey content page
+  (`jMode==='content'`, `jctOpen(nodeId)`, `renderJContent`, `#jct-card`, J4): a working copy `jct.p`, written to
+  `cfg.slots` / `cfg.design` / `cfg.text` by `jctAdd`. Only one `#eml-dlg` is mounted at a time.
 - **Programs** are business initiatives with a goal, a contact cap, member campaigns and
   journeys, and a Gantt timeline (`.gantt`).
 - **Send test** (`tsOpen`, `tsFromCampaign`, `tsFromJourney`) draws what a test recipient gets on four

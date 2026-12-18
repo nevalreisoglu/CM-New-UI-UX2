@@ -123,7 +123,9 @@ async function drive(page, id, shotPrefix) {
     await page.click('[data-next]'); await waitStep(page, 8);
     await page.click('#palette [data-tour="pal-delivery"]'); await waitStep(page, 9);
     check(await stepNo(page) === 9, 'clicking Delivery in the palette advances to step 9');
-    await page.fill('#jp-body #f-text', 'Written by hand'); await waitStep(page, 10);
+    await page.click('#jp-body #btn-jcontent');
+    await page.fill('#jct-card [data-jslot="body"]', 'Written by hand');
+    await page.click('#jct-add'); await waitStep(page, 10);
     check(await stepNo(page) === 10, 'writing the delivery text advances to step 10');
     await page.click('#palette [data-tour="pal-wait"]'); await waitStep(page, 11);
     check(await stepNo(page) === 11, 'clicking Wait for event advances to step 11');

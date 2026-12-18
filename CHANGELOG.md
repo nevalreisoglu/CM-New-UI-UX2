@@ -2,6 +2,9 @@
 
 Version numbers follow the published artifact versions.
 
+## v82 — 18 Dec 2026
+**Journey content on its own page** (decision J4). A Delivery step's panel has **Create content** / **Edit content** instead of the Template select and the text box. It opens a content page for that step — template, fields, placeholder chips and a live preview; the email designer for an e-mail step — and **Add to journey** puts the content on the step. Send test shows it. The first-journey tour follows. Tests: `tests/specs/journeycontent.spec.js`; the brand audit adds the content page.
+
 ## v81 — 18 Dec 2026
 **Content per channel in tabs; the e-mail is designed in the step** (decisions C40, E2). *Channel & content* shows one channel at a time, with a tab per channel and a ready dot. The email designer is the e-mail tab itself: no separate window, no Save of its own, no slot form — every change is the campaign's content at once. A new e-mail starts on an empty canvas.
 

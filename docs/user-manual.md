@@ -691,8 +691,16 @@ journey's execution log in a dialog.
   icons.
 - **Connect steps** by dragging from a step's orange out-port to the next step.
 - **Click a step** to open its panel on the right and configure it — for a
-  delivery step, that is where its channel, template, content and survey live.
+  delivery step, that is where its channel, content and survey live.
   The panel also has **Disable step** and **Delete step**.
+- **Content of a delivery step.** Pick the channel, then press **Create
+  content** (or **Edit content**). The content opens on its own page: the
+  template, the text fields with the placeholder chips and a live preview —
+  and for an e-mail step, the email designer. **Add to journey** puts it on
+  the step and returns to the canvas; **Cancel** or **‹ Back to journey**
+  leaves the step as it was. The panel then shows a short summary of the
+  content. A *preferred cascade* step picks a ready content set instead, and
+  an Order step has no content.
 - **Send test** in the top bar sends the whole journey to a test recipient: every
   delivery step lands on the phone, in the mailbox or on the website, in
   order, and the website shows the offers the journey's Offer and NBO steps

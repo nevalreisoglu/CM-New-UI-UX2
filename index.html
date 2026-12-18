@@ -1178,6 +1178,12 @@ i.pro,.tb .tc i.pro{background:var(--ok)} i.pas,.tb .tc i.pas{background:#9595B0
 #camp-table td:nth-child(10){white-space:nowrap}
 #camp-table .lnk{display:inline}
 /* ---------- email designer (decision E1) ---------- */
+.jct-top{display:flex;gap:10px;align-items:flex-start;padding:14px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.jct-ttl{flex:1;min-width:240px}.jct-ttl h2{margin:0 0 2px;font-size:18px;line-height:24px;font-weight:500;display:flex;gap:8px;align-items:center}.jct-ttl div{font-size:12.5px;color:var(--ink-2)}
+#jct-card{padding:16px 20px}.jct-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,400px);gap:20px;align-items:start}
+#jct-card #emx-test,#jct-card #emx-link{display:none}
+.jct-sum{border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin-bottom:6px;font-size:12.5px;background:var(--surface-2);display:flex;flex-direction:column;gap:2px}.jct-sum.none{color:var(--ink-2)}.jct-sum span{white-space:pre-wrap;overflow-wrap:anywhere}.jct-sum i{font-style:normal;font-size:11px;color:var(--ink-2)}
+#jct-card .miss{border-color:var(--bad)}
 #eml-dlg{height:800px;border:1px solid var(--line);border-radius:10px;background:#fff;display:flex;flex-direction:column;overflow:hidden;color:var(--ink)}
 #eml-dlg.full{position:fixed;inset:0;z-index:39;height:auto;border:0;border-radius:0}
 [data-chpanel][hidden]{display:none}
@@ -2350,8 +2356,16 @@ journey's execution log in a dialog.
   icons.
 - **Connect steps** by dragging from a step's orange out-port to the next step.
 - **Click a step** to open its panel on the right and configure it — for a
-  delivery step, that is where its channel, template, content and survey live.
+  delivery step, that is where its channel, content and survey live.
   The panel also has **Disable step** and **Delete step**.
+- **Content of a delivery step.** Pick the channel, then press **Create
+  content** (or **Edit content**). The content opens on its own page: the
+  template, the text fields with the placeholder chips and a live preview —
+  and for an e-mail step, the email designer. **Add to journey** puts it on
+  the step and returns to the canvas; **Cancel** or **‹ Back to journey**
+  leaves the step as it was. The panel then shows a short summary of the
+  content. A *preferred cascade* step picks a ready content set instead, and
+  an Order step has no content.
 - **Send test** in the top bar sends the whole journey to a test recipient: every
   delivery step lands on the phone, in the mailbox or on the website, in
   order, and the website shows the offers the journey's Offer and NBO steps
@@ -3838,7 +3852,7 @@ function renderCanvas(){
   if(drag&&drag.kind==='link'){ const s=node(j,drag.from); tmp=`<path class="tmpline" d="M${s.x+NW},${s.y+nh(s)/2} L${drag.cx},${drag.cy}"/>`; }
   svg.innerHTML=`<g id="vp" transform="translate(${view.x},${view.y}) scale(${view.k})">${edges}${nodes}${tmp}</g>`;
   svg.querySelectorAll('.node').forEach(g=>{ g.addEventListener('keydown',e=>{ if(e.target.tagName==='SELECT') return; if(e.key==='Enter'||e.key===' '){ e.preventDefault(); selNode=g.dataset.id; renderCanvas(); renderNodePanel(); } }); });
-  svg.querySelectorAll('.nsel select').forEach(s=>{ s.addEventListener('change',()=>{ const n=node(j,s.dataset.node); n.cfg[s.dataset.k]=s.value; if(s.dataset.k==='channel') n.cfg.content=contentsFor(s.value)[0]; selNode=n.id; renderCanvas(); renderNodePanel(); }); });
+  svg.querySelectorAll('.nsel select').forEach(s=>{ s.addEventListener('change',()=>{ const n=node(j,s.dataset.node); n.cfg[s.dataset.k]=s.value; if(s.dataset.k==='channel'){ n.cfg.content=contentsFor(s.value)[0]; delete n.cfg.slots; delete n.cfg.design; if(jctFor(s.value)) n.cfg.text=''; } selNode=n.id; renderCanvas(); renderNodePanel(); }); });
   svg.querySelectorAll('.nname input').forEach(i=>{ i.addEventListener('change',()=>{ const n=node(j,i.dataset.node); n.label=i.value; selNode=n.id; renderCanvas(); renderNodePanel(); }); i.addEventListener('keydown',e=>{ if(e.key==='Enter') i.blur(); e.stopPropagation(); }); });
   const active=Object.values(S.parts).filter(p=>p.status==='active').length, conv=Object.values(S.parts).filter(p=>p.status==='converted').length;
   document.getElementById('jmeta').innerHTML=`<span class="pill ${(CAMP_STATUS_CLS[j.status]||'')}">${j.status}</span>${j.activatedAt?`<span class="pill" title="Activated">${j.activatedAt}</span>`:''}<span class="pill">v${j.version}</span><span class="pill acc">${active} active · ${conv} converted</span>`;
@@ -3922,10 +3936,13 @@ function renderNodePanel(){
       +`<div class="sec">Journey rules</div><dl class="kv"><dt>Re-entry</dt><dd>after ${j.entry.reentryDays} days</dd><dt>Concurrent</dt><dd>max ${j.entry.maxConcurrent} journeys</dd><dt>Goal</dt><dd>${esc(j.exit.goal)}</dd><dt>Expires</dt><dd>${j.exit.expireDays} days after entry</dd></dl><div class="note">Today: target audience is set on the campaign and event mapping on the Event-Trigger screen. This step shows both on the journey.</div>`; break;
     case 'delivery': { jPlanEnsure(n); const pc=n.cfg; const isAB=pc.variant.startsWith('A/B'), isDyn=pc.variant.startsWith('Dynamic');
       html+=`<div class="sec">Delivery — owned by <b>${j.id}</b></div><div style="font-size:11.5px;color:var(--ink-2)">Same as a campaign delivery, minus the schedule: <b>when</b> comes from the journey (the Timer / Wait before this step), <b>who</b> from the customer reaching it. Content (the text below) belongs to this journey; the template only gives the design. Reporting key: JOURNEY_ID ${j.id} · step ${n.id}.</div>`
-      +sel('channel','Channel',CHANNELS)+sel('content',isAB?'Template A':'Template',contentsFor(n.cfg.channel))
-      +`<div class="fld"><label for="f-text">Content text <span style="color:var(--ink-3)">— this journey's own text, rendered in the template</span></label><textarea id="f-text" data-k="text" style="font-family:var(--sans);font-size:12.5px;min-height:64px">${esc(pc.text||'')}</textarea><div class="chips" style="margin-top:4px">${PARAMS.map(x=>`<span class="param" data-jins="${x}" title="Insert">{{${x}}}</span>`).join('')}</div></div>`
+      +sel('channel','Channel',CHANNELS)
+      +(jctFor(pc.channel)?(()=>{ const has=jctHas(n), t=tplOf(String(pc.content||'').split(' ·')[0]), sl=pc.slots||{}, head=sl.subject||sl.title||'', txt=String(sl.body||pc.text||'').trim();
+        return `<div class="fld" id="jct-box"><label>Content <span style="color:var(--ink-3)">— this journey's own, created on its own page</span></label><div class="jct-sum ${has?'':'none'}">${has?`${head?`<b>${esc(head)}</b>`:''}<span>${esc(txt.length>140?txt.slice(0,140)+'…':txt)||(pc.design?'E-mail design':'')}</span><i>${esc(chName(pc.channel))}${t?' · '+esc(t.name):''}</i>`:'No content yet.'}</div><button type="button" class="btn sm ${has?'outline':'primary'}" id="btn-jcontent">${has?'Edit content':'Create content'}</button></div>`; })()
+      :sel('content',isAB?'Template A':'Template',contentsFor(n.cfg.channel))
+      +`<div class="fld"><label for="f-text">Content text <span style="color:var(--ink-3)">— this journey's own text, rendered in the template</span></label><textarea id="f-text" data-k="text" style="font-family:var(--sans);font-size:12.5px;min-height:64px">${esc(pc.text||'')}</textarea><div class="chips" style="margin-top:4px">${PARAMS.map(x=>`<span class="param" data-jins="${x}" title="Insert">{{${x}}}</span>`).join('')}</div></div>`)
       +(()=>{ const sv=pc.survey&&pc.survey!=='— none'&&srvById(String(pc.survey).split(' ·')[0]); const inCard=['wsc','chatbot','inapp'].includes(pc.channel);
-        return sel('survey','Attach survey',['— none',...SURVEYS.filter(s=>s.status!=='Closed').map(s=>`${s.id} · ${s.name}`)])+(sv?`<div style="font-size:11.5px;color:var(--ink-2);margin-top:-4px">${inCard?`${esc(sv.name)} renders inside the ${pc.channel==='wsc'?'self-care card':'chat'}, under the text.`:`Insert <span class="param" data-jins="SURVEY_LINK" title="Insert the personal survey link">{{SURVEY_LINK}}</span> where the link to ${esc(sv.name)} goes.`}</div>`:''); })()
+        return sel('survey','Attach survey',['— none',...SURVEYS.filter(s=>s.status!=='Closed').map(s=>`${s.id} · ${s.name}`)])+(sv?`<div style="font-size:11.5px;color:var(--ink-2);margin-top:-4px">${inCard?`${esc(sv.name)} renders inside the ${pc.channel==='wsc'?'self-care card':'chat'}, under the text.`:`Put <span class="param">{{SURVEY_LINK}}</span> in the content where the link to ${esc(sv.name)} goes.`}</div>`:''); })()
       +sel('variant','Content mode',['Single content','A/B test (2 variants, winner by open rate)','Dynamic content (rule on categorical attribute)'])
       +(isAB?sel('contentB','Template B',contentsFor(n.cfg.channel))+`<div class="fld"><label>Test share <span style="color:var(--ink-3)">— rest gets the winner</span></label><div class="range"><input type="range" min="10" max="50" step="5" data-k="abSplit" value="${pc.abSplit}"><output id="ab-out">${pc.abSplit}%</output></div></div>`:'')
       +(isDyn?sel('dyn','Variant by column',['LANGUAGE','CUSTOMER_TYPE','REGION','DEVICE_5G','APP_INSTALLED']):'')
@@ -3950,11 +3967,12 @@ function renderNodePanel(){
   }
   html+=`<div class="fld"><div class="row"><button class="btn sm outline" id="btn-disable">${n.label.startsWith('[off]')?'Enable step':'Disable step'}</button>${n.type!=='entry'?`<button class="btn sm outline" id="btn-delete-step" style="color:var(--bad)">Delete step</button>`:''}</div></div>`;
   body.innerHTML=html;
-  body.querySelectorAll('[data-k]').forEach(el=>el.addEventListener(el.tagName==='SELECT'?'change':'input',()=>{ const k=el.dataset.k; if(k==='__label') n.label=el.value; else n.cfg[k]=el.value; if(k==='channel') n.cfg.content=contentsFor(el.value)[0]; if(k==='content'){ const id=String(el.value).split(' ·')[0]; n.cfg.text=contentTextOf(id); } renderCanvas(); if(el.tagName==='SELECT'&&(k==='offer'||k==='channel'||k==='variant'||k==='controlGroup'||k==='content'||k==='survey')) renderNodePanel(); }));
+  body.querySelectorAll('[data-k]').forEach(el=>el.addEventListener(el.tagName==='SELECT'?'change':'input',()=>{ const k=el.dataset.k; if(k==='__label') n.label=el.value; else n.cfg[k]=el.value; if(k==='channel'){ n.cfg.content=contentsFor(el.value)[0]; delete n.cfg.slots; delete n.cfg.design; if(jctFor(el.value)) n.cfg.text=''; } if(k==='content'){ const id=String(el.value).split(' ·')[0]; n.cfg.text=contentTextOf(id); } renderCanvas(); if(el.tagName==='SELECT'&&(k==='offer'||k==='channel'||k==='variant'||k==='controlGroup'||k==='content'||k==='survey')) renderNodePanel(); }));
   body.querySelectorAll('[data-rule]').forEach(el=>el.onchange=()=>{ n.cfg.rules[el.dataset.rule][el.dataset.f]=el.checked; });
   body.querySelectorAll('[data-rk]').forEach(el=>el.onchange=()=>{ n.cfg[el.dataset.rk]=el.checked; renderNodePanel(); });
   body.querySelectorAll('[data-jins]').forEach(sp=>sp.onclick=()=>{ const ta=body.querySelector('#f-text'); if(!ta) return; const v=`{{${sp.dataset.jins}}}`; const st=ta.selectionStart||ta.value.length; ta.value=ta.value.slice(0,st)+v+ta.value.slice(st); ta.dispatchEvent(new Event('input')); ta.focus(); });
   const abr=body.querySelector('input[data-k="abSplit"]'); if(abr){ abr.oninput=()=>{ n.cfg.abSplit=+abr.value; body.querySelector('#ab-out').textContent=abr.value+'%'; }; }
+  const bc=body.querySelector('#btn-jcontent'); if(bc) bc.onclick=()=>jctOpen(n.id);
   const bt=body.querySelector('#btn-addtest'); if(bt) bt.onclick=()=>{ n.cfg.tests.push('Test user '+(n.cfg.tests.length+1)); renderNodePanel(); };
   const bs=body.querySelector('#btn-testsend'); if(bs) bs.onclick=()=>{ const ch=String(n.cfg.channel||''); tsOpen('journey',j.id,tsSurfOf(ch.startsWith('Preferred')?tsCascade(tsDefaultCust()):ch)); };
   const go=body.querySelector('#goto-offer'); if(go) go.onclick=()=>{ selOffer=n.cfg.offer; showView('offers'); };
@@ -4208,8 +4226,53 @@ function jCopy(id){ const src=JOURNEYS.find(x=>x.id===id); const j=JSON.parse(JS
 
 function renderJourneysView(){ const lc=document.getElementById('jl-card'), sp=document.getElementById('jsplit'); if(!lc||!sp) return;
   sp.hidden=jMode!=='canvas'; lc.hidden=jMode==='canvas';
-  if(curView==='journeys') setCrumb(jMode==='canvas'?curJ:jMode==='create'?'New journey':'');
-  if(jMode==='list') renderJList(lc); else if(jMode==='create') renderJCreate(lc); }
+  if(jMode==='content'&&!(jct&&JOURNEYS.some(j=>j.id===jct.jid&&node(j,jct.nid)))){ jct=null; jMode='canvas'; sp.hidden=false; lc.hidden=true; }
+  if(curView==='journeys') setCrumb(jMode==='canvas'?curJ:jMode==='create'?'New journey':jMode==='content'?curJ+' › Content':'');
+  if(jMode==='list') renderJList(lc); else if(jMode==='create') renderJCreate(lc); else if(jMode==='content') renderJContent(lc); }
+
+/* ---------- journey content page (J4): a Delivery step's content is created on its own page and added to the journey ---------- */
+var jct=null;
+function jctFor(ch){ ch=String(ch||''); return !!ch&&!ch.startsWith('Preferred')&&ch!=='order'; }
+function jctHas(n){ return !!(n.cfg.design&&emlCount(n.cfg.design))||!!String(n.cfg.text||'').trim()||Object.values(n.cfg.slots||{}).some(v=>String(v||'').trim()); }
+function jctDefs(p){ const t=tplOf(p.content); return SLOT_DEFS[t&&t.ch==='isms'?'isms':p.ch]||SLOT_DEFS.sms; }
+function jctOpen(nid){ const j=JOURNEYS.find(x=>x.id===curJ), n=j&&node(j,nid); if(!n||n.type!=='delivery') return; jPlanEnsure(n); const ch=String(n.cfg.channel||''); if(!jctFor(ch)) return;
+  const id=String(n.cfg.content||'').split(' ·')[0]; let slots=n.cfg.slots?emlClone(n.cfg.slots):null;
+  if(!slots){ const txt=n.cfg.text||''; const ci=CONTENT_ITEMS.find(x=>x.ch===ch&&txt&&(Object.values(x.variants||{}).includes(txt)||contentTextOf(x.id)===txt))||{};
+    slots=ch==='email'?{subject:(ci.subject||{}).A||'',preheader:ci.preheader||'',headline:ci.hero||'',lead:ci.lead||'',body:ci.body||(ci.hero?'':txt),cta:ci.cta||''}:{body:txt,title:ci.title||'',cta:ci.cta||'',replies:ci.replies||''}; }
+  const sv=String(n.cfg.survey||'').split(' ·')[0];
+  jct={jid:j.id,nid,tried:false,p:{ch,content:tplOf(id)?id:'',slots,slotsB:{},design:n.cfg.design?emlClone(n.cfg.design):undefined,emailName:n.cfg.emailName||'',survey:sv&&sv!=='— none'&&typeof srvById==='function'&&srvById(sv)?sv:''}};
+  jMode='content'; render(); const m=document.querySelector('.main'); if(m) m.scrollTop=0; }
+function jctClose(){ const nid=jct&&jct.nid; jct=null; jMode='canvas'; if(nid) selNode=nid; render(); }
+function jctMissing(p){ if(p.ch==='email'){ const out=[]; if(!String(p.slots.subject||'').trim()) out.push('the subject'); if(!p.design||!emlCount(p.design)) out.push('the design'); return out; }
+  return slotReq(p.ch).filter(k=>!String(p.slots[k]||'').trim()).map(k=>(jctDefs(p).find(d=>d[0]===k)||[k,k])[1].toLowerCase()); }
+function jctAdd(){ const j=JOURNEYS.find(x=>x.id===jct.jid), n=node(j,jct.nid), p=jct.p; if(p.ch==='email'&&EM&&EM.p===p) emlCommit();
+  const miss=jctMissing(p); if(miss.length){ jct.tried=true; toast('Not added yet',`Still empty: ${miss.join(', ')}.`,'warn'); renderJContent(document.getElementById('jl-card')); return; }
+  const t=tplOf(p.content)||tplOf(tplDefault(p.ch==='whatsapp'?'chatbot':p.ch)); if(t) n.cfg.content=`${t.id} · ${t.name}`;
+  n.cfg.slots=p.slots; if(p.design) n.cfg.design=p.design; else delete n.cfg.design; n.cfg.emailName=p.emailName;
+  n.cfg.text=p.ch==='email'?[p.slots.headline,p.slots.lead,p.slots.body].filter(Boolean).join('\n'):(p.slots.body||''); j.updated=TODAY;
+  toast('Content added to the journey',`${n.label} · ${chName(p.ch)}`,'ok'); jctClose(); }
+function renderJContent(card){ const j=JOURNEYS.find(x=>x.id===jct.jid), n=node(j,jct.nid), p=jct.p, isEml=p.ch==='email', t=tplOf(p.content), sv=p.survey&&srvById(p.survey), had=jctHas(n);
+  const miss=jct.tried?slotReq(p.ch).filter(k=>!String(p.slots[k]||'').trim()):[];
+  const fld=([k,l,kind])=>`<div class="fld"><label class="${slotReq(p.ch).includes(k)?'req':''}" for="jct-${k}">${l}</label>${kind==='text'?`<textarea id="jct-${k}" data-jslot="${k}" class="${miss.includes(k)?'miss':''}" style="font-family:var(--sans);font-size:12.5px;min-height:${p.ch==='tm'?140:96}px">${esc(p.slots[k]||'')}</textarea>`:`<input id="jct-${k}" data-jslot="${k}" class="${miss.includes(k)?'miss':''}" value="${esc(p.slots[k]||'')}">`}</div>`;
+  const tpls=contentsFor(p.ch).map(x=>String(x).split(' ·')[0]).map(tplOf).filter(Boolean);
+  card.innerHTML=`<div class="jct-top"><button class="btn sm outline" id="jct-back">‹ Back to journey</button>
+      <div class="jct-ttl"><h2>${had?'Edit':'Create'} content <span class="chip">${esc(chName(p.ch))}</span></h2><div>For the step <b>${esc(n.label)}</b> of <b>${esc(j.name)}</b>. Nothing changes in the journey until you press <b>Add to journey</b>.</div></div>
+      <button class="btn sm outline" id="jct-cancel">Cancel</button><button class="btn sm primary" id="jct-add">Add to journey</button></div>
+    <div id="jct-card">${isEml?`<div id="eml-dlg" data-emlhost="0" role="group" aria-label="Email designer"></div>`
+      :`<div class="jct-grid"><div>
+          <div class="fld"><label class="req" for="jct-tpl">Template (design) ${tip(TIPS.template)}</label><div style="display:flex;gap:6px"><select id="jct-tpl" style="flex:1;min-width:0"><option value="">— pick a design</option>${tpls.map(x=>`<option value="${x.id}" ${x.id===p.content?'selected':''}>${esc(x.name)}${x.status==='Draft'?' (draft)':''}</option>`).join('')}</select><button type="button" class="btn sm outline" id="jct-tplnew" style="white-space:nowrap">+ New template</button>${t?`<button type="button" class="btn sm outline" id="jct-tpledit">Edit</button>`:''}</div></div>
+          ${jctDefs(p).map(fld).join('')}
+          <div class="chips" style="margin-top:2px">${PARAMS.concat(sv&&CH_KIND[p.ch]!=='pull'?['SURVEY_LINK']:[]).map(x=>`<span class="param" data-jctins="${x}" title="Insert">{{${x}}}</span>`).join('')}</div>
+          ${sv?`<div style="font-size:11.5px;color:var(--ink-2);margin-top:8px">${CH_KIND[p.ch]==='pull'?`${esc(sv.name)} renders inside the card, under the text.`:`Survey attached: ${esc(sv.name)}. Insert {{SURVEY_LINK}} where its link goes.`}</div>`:''}
+        </div><div><div class="sec" style="margin-top:0">Preview</div><div id="jct-pv">${planPreviewHtml(p,CUSTOMERS[0],'A')}</div></div></div>`}</div>`;
+  card.querySelector('#jct-back').onclick=card.querySelector('#jct-cancel').onclick=jctClose; card.querySelector('#jct-add').onclick=jctAdd;
+  if(isEml){ if(curView==='journeys'){ emlEnsure(p); emlMount(card.querySelector('#eml-dlg'),{c:{id:j.id,plans:[p]},pi:0,sync:()=>{}}); } return; }
+  const pv=()=>{ card.querySelector('#jct-pv').innerHTML=planPreviewHtml(p,CUSTOMERS[0],'A'); }; let last=null;
+  card.querySelectorAll('[data-jslot]').forEach(el=>{ el.oninput=()=>{ p.slots[el.dataset.jslot]=el.value; el.classList.remove('miss'); pv(); }; el.onfocus=()=>{ last=el; }; });
+  card.querySelector('#jct-tpl').onchange=e=>{ p.content=e.target.value; renderJContent(card); };
+  card.querySelector('#jct-tplnew').onclick=()=>tplDlg(p.ch==='whatsapp'?'chatbot':p.ch,null,id=>{ p.content=id; if(jct&&jct.p===p){ jMode='content'; renderJContent(document.getElementById('jl-card')); } });
+  const te=card.querySelector('#jct-tpledit'); if(te) te.onclick=()=>tplDlg(t.ch,p.content,()=>{ if(jct&&jct.p===p) renderJContent(document.getElementById('jl-card')); });
+  card.querySelectorAll('[data-jctins]').forEach(sp=>sp.onclick=()=>{ const ta=last||card.querySelector('[data-jslot="body"]'); if(!ta) return; const v=`{{${sp.dataset.jctins}}}`, st=ta.selectionStart==null?ta.value.length:ta.selectionStart; ta.value=ta.value.slice(0,st)+v+ta.value.slice(st); ta.dispatchEvent(new Event('input')); ta.focus(); }); }
 
 function renderJList(card){ const f=jFilter, rows=jFiltered(); const per=8, pages=Math.max(1,Math.ceil(rows.length/per)); if(jPage>pages) jPage=pages; const page=rows.slice((jPage-1)*per,jPage*per);
   const owners=[...new Set(JOURNEYS.map(j=>j.createdBy).filter(Boolean))], chans=[...new Set(JOURNEYS.flatMap(jChannels))];
@@ -4507,6 +4570,7 @@ function tsFromJourney(j,cust){ const out={msgs:[],offers:[],other:[]};
       /* a cascade step carries a per-channel content set, not one text: take the set's item for the channel it lands on */
       if(!txt&&!ci){ const kw=(orig.match(/content set · (\w+)/)||[])[1]||String(j.name).split(/\W/)[0]; const set=CONTENT_ITEMS.filter(x=>x.ch===ch); const hit=set.find(x=>new RegExp(kw,'i').test(x.name))||set[0];
         if(hit){ out.msgs.push({surf:k,ch,label:`Step ${n.id} · ${esc(n.label)} · cascade → ${chName(ch)}`,item:hit}); return; } }
+      if(n.cfg.slots&&ch===n.cfg.channel){ const sv=String(n.cfg.survey||'').split(' ·')[0]; out.msgs.push({surf:k,ch,label:`Step ${n.id} · ${esc(n.label)}`,item:planItem({ch,content:id,slots:n.cfg.slots,design:n.cfg.design,survey:sv!=='— none'?sv:''},cust,'A')}); return; }
       const item=ci?Object.assign({},ci,ch==='email'||!txt?{}:{variants:Object.assign({},ci.variants,{en:txt})}):contentToItem(ch,id,{body:txt,title:n.label,subject:j.name,headline:n.label,cta:'Open'});
       out.msgs.push({surf:k,ch,label:`Step ${n.id} · ${esc(n.label)}`,item:(n.cfg.text||ci)?item:null}); }
     if(n.type==='offer'){ const o=OFFERS.find(x=>x.id===n.cfg.offer); if(o) out.offers.push({o,why:`Step ${n.id} · ${esc(n.label)}`}); }
@@ -4752,7 +4816,7 @@ function bindDelivery(card,c,step){
     card.querySelectorAll('[data-tplnew]').forEach(b=>b.onclick=()=>{ const p=c.plans[+b.dataset.tplnew]; tplDlg(p.ch,null,id=>{ p.content=id; delete p.design; syncPlans(c); rerender(); }); });
     card.querySelectorAll('[data-tpledit]').forEach(b=>b.onclick=()=>{ const p=c.plans[+b.dataset.tpledit]; tplDlg(p.ch,p.content,()=>rerender()); });
     card.querySelectorAll('[data-chtab]').forEach(b=>b.onclick=()=>{ c.chTab=b.dataset.chtab; rerender(); });
-    card.querySelectorAll('[data-emlhost]').forEach(h=>emlMount(h,{c,pi:+h.dataset.emlhost,sync:()=>{ campStepSync(card); const p=c.plans[+h.dataset.emlhost], pill=h.closest('.card').querySelector('.card-h .pill'); if(pill){ const ok=planReady(p); pill.className='pill '+(ok?'ok':'warn'); pill.textContent=ok?'content ready':'no content'; } const pv=card.querySelector('#pv-'+h.dataset.emlhost); if(pv) pv.innerHTML=planPreviewHtml(p,CUSTOMERS[0],'A'); }}));
+    if(curView==='campaigns') card.querySelectorAll('[data-emlhost]').forEach(h=>emlMount(h,{c,pi:+h.dataset.emlhost,sync:()=>{ campStepSync(card); const p=c.plans[+h.dataset.emlhost], pill=h.closest('.card').querySelector('.card-h .pill'); if(pill){ const ok=planReady(p); pill.className='pill '+(ok?'ok':'warn'); pill.textContent=ok?'content ready':'no content'; } const pv=card.querySelector('#pv-'+h.dataset.emlhost); if(pv) pv.innerHTML=planPreviewHtml(p,CUSTOMERS[0],'A'); }}));
     card.querySelectorAll('[data-pk]').forEach(el=>{ const h=()=>{ const i=+el.dataset.pi; const p=c.plans[i]; const k=el.dataset.pk; if(el.type==='range'){ p[k]=+el.value; el.parentElement.querySelector('output').textContent=el.value+'%'; return; } if(el.type==='checkbox'){ p[k]=el.checked; if(k==='ab'&&p.ab&&!(p.slotsB.body||'').trim()) p.slotsB=Object.assign({},p.slots); syncPlans(c); rerender(); return; } p[k]=el.value; if(k==='content'&&p.ch==='email'){ const t=tplOf(p.content); if(t&&t.design) p.design=emlClone(t.design); else delete p.design; } if(k==='bodyAlt'){ const pv=card.querySelector('#pv-'+i); if(pv) pv.innerHTML=planPreviewHtml(p,CUSTOMERS[0],'A'); return; } syncPlans(c); rerender(); }; el.oninput=el.onchange=h; });
     card.querySelectorAll('[data-ord]').forEach(el=>{ el.onchange=()=>{ const o=ordOf(c.plans[+el.dataset.pi]); o[el.dataset.ord]=el.value; if(el.dataset.ord==='dtype'&&el.value==='none') o.dval=''; rerender(); }; if(el.dataset.ord==='dval') el.oninput=()=>{ const p=c.plans[+el.dataset.pi]; ordOf(p).dval=el.value; const pv=card.querySelector('#pv-'+el.dataset.pi); if(pv) pv.innerHTML=ordSummaryHtml(p); const pill=el.closest('.card').querySelector('.card-h .pill'); if(pill){ const ok=planReady(p); pill.className='pill '+(ok?'ok':'warn'); pill.textContent=ok?'order ready':'discount incomplete'; } }; });
     card.querySelectorAll('[data-slot]').forEach(el=>{ el.onfocus=()=>{ lastTa=el; }; el.oninput=()=>{ const i=+el.dataset.pi; const p=c.plans[i]; const tgt=el.dataset.v==='B'?p.slotsB:p.slots; tgt[el.dataset.slot]=el.value; if(el.dataset.slot==='body'&&el.dataset.v==='A') p.text=el.value; const pv=card.querySelector((el.dataset.v==='B'?'#pvb-':'#pv-')+i); if(pv) pv.innerHTML=planPreviewHtml(p,CUSTOMERS[0],el.dataset.v); const pill=el.closest('.card').querySelector('.card-h .pill'); if(pill){ const ok=planReady(p); pill.className='pill '+(ok?'ok':'warn'); pill.textContent=ok?'content ready':'no content'; } const sn=card.querySelector('#srvnote-'+i); if(sn) sn.hidden=Object.values(p.slots).some(t=>String(t||'').includes('{{SURVEY_LINK}}')); }; });
@@ -5313,7 +5377,7 @@ function emlFind(id){ const d=EM.d; for(let ri=0;ri<d.rows.length;ri++) for(let 
 const emlFresh=d=>{ const x=emlClone(d); x.rows.forEach(r=>{ r.id=emlId('r'); r.cells.forEach(c=>c.forEach(b=>{ b.id=emlId('b'); })); }); return x; };
 /* bound blocks carry the campaign's words while the designer is open; Save writes them back to the slots */
 function emlTake(d,slots){ d.rows.forEach(r=>r.cells.forEach(c=>c.forEach(b=>Object.entries(b.bind||{}).forEach(([k,s])=>{ if(String(slots[s]||'').trim()) b[k]=slots[s]; })))); return d; }
-function emlMount(host,ctx){ const c=ctx.c, p=c.plans[ctx.pi]; p.slots=p.slots||{};
+function emlMount(host,ctx){ const c=ctx.c, p=c.plans[ctx.pi]; p.slots=p.slots||{}; document.querySelectorAll('#eml-dlg').forEach(x=>{ if(x!==host){ x.removeAttribute('id'); x.innerHTML=''; } });
   if(!EM||EM.p!==p||EM.d!==p.design) EM={p,tab:'email',mode:'design',code:'mjml',sel:'',undo:[],redo:[],dev:6,land:true,zoom:'fit',fallback:false,q:'',allSaved:false,fold:{},full:false,kitEdit:null,kitPart:'header',tq:'',menu:'',target:'subject',jsonBad:false,name:p.emailName||'',subject:p.slots.subject||'',preheader:p.slots.preheader||'',d:p.design};
   EM.ctx=ctx; if(!emlMount.keys){ document.addEventListener('keydown',emlKey); emlMount.keys=true; } emlRender(); }
 /* the designer works on the campaign itself: every change is the campaign's content at once */
@@ -7005,14 +7069,14 @@ const TOURS={
     title:'Add a message', body:'The entry step is selected. Click <b>Delivery</b> and it is placed right after it.',
     advance:{until:()=>tourJNodes('delivery').length>0},
     sample:()=>{ const j=tourJOpen(); if(!j) return; const e=j.nodes[0]; tourJSelect(e.id); addNode('delivery',{connect:true}); const d=tourJNodes('delivery')[0]; if(d){ d.x=e.x+251; d.y=e.y; } const ex=j.nodes.find(n=>n.type==='exit'); if(ex){ ex.x=e.x+251*4; ex.y=e.y; } renderCanvas(); fitView(); }},
-   {id:'content', view:'journeys', target:'#jp-body', placement:'left',
-    before:()=>{ const j=tourJOpen(), d=tourJNodes('delivery')[0]; if(!j||!d) return;
+   {id:'content', view:'journeys', target:'#jct-add, #jp-body #jct-box, #jp-body', placement:'left',
+    before:()=>{ if(jMode==='content') return; const j=tourJOpen(), d=tourJNodes('delivery')[0]; if(!j||!d) return;
       /* the placeholder link from the entry straight to Exit is replaced by the delivery */
       const e=j.nodes[0]; if(e.next.some(x=>(typeof x==='string'?x:x.to)===d.id)) e.next=e.next.filter(x=>{ const m=node(j,typeof x==='string'?x:x.to); return !(m&&m.type==='exit'); });
       tourJSelect(d.id); if(tourFlags.jText0===undefined||tourFlags.jTextFor!==d.id){ tourFlags.jText0=d.cfg.text; tourFlags.jTextFor=d.id; } },
-    title:'Channel, template and the journey’s own text', body:'Pick the <b>channel</b> and a <b>template</b> (the design), then write the text — it belongs to this journey. There is no schedule here: <b>timing comes from the step before</b>. Write your own message, or use <i>“Your balance is low. Top up now and get +1 GB.”</i>',
+    title:'Channel, and the journey’s own content', body:'Pick the <b>channel</b>, then press <b>Create content</b>: the content is written on its own page — template, text and a live preview — and <b>Add to journey</b> brings it back to this step. There is no schedule here: <b>timing comes from the step before</b>. Write your own message, or use <i>“Your balance is low. Top up now and get +1 GB.”</i>',
     advance:{until:()=>{ const d=tourJNodes('delivery')[0]; return !!(d&&d.cfg.channel&&d.cfg.content&&String(d.cfg.text||'').trim()&&d.cfg.text!==tourFlags.jText0); }},
-    sample:()=>{ const d=tourJNodes('delivery')[0]; if(!d) return; d.cfg.channel='sms'; d.cfg.content=contentsFor('sms')[0]; d.cfg.text=J_TOUR_TEXT; d.label='Top-up nudge SMS'; renderCanvas(); renderNodePanel(); }},
+    sample:()=>{ const d=tourJNodes('delivery')[0]; if(!d) return; d.cfg.channel='sms'; d.cfg.content=contentsFor('sms')[0]; d.cfg.text=J_TOUR_TEXT; d.cfg.slots={body:J_TOUR_TEXT}; d.label='Top-up nudge SMS'; if(jMode==='content'){ jct=null; jMode='canvas'; render(); } renderCanvas(); renderNodePanel(); }},
    {id:'wait', view:'journeys', before:()=>{ const d=tourJNodes('delivery')[0]; tourJOpen(); if(d&&!tourJNodes('wait').length) tourJSelect(d.id); }, target:'#palette [data-tour="pal-wait"]', placement:'right',
     title:'Wait for the customer', body:'With the delivery selected, click <b>Wait for event</b>. It holds the customer until they respond — here <code>offer_accepted</code> — or until the timeout, and each outcome gets its own branch.',
     advance:{until:()=>{ const w=tourJNodes('wait')[0]; return !!(w&&w.cfg.event&&w.cfg.timeout); }},

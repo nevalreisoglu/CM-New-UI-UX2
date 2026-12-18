@@ -263,7 +263,9 @@ dropdown stays as a quick switcher.
 The **Journey Builder** canvas of typed steps — entry, delivery, timer,
 wait, condition, offer, NBO, parallel, external call, exit — colour-coded by
 type, connected by edges you draw from a step's out port. Delivery steps are
-owned by the journey, with their content written in the step.
+owned by the journey. Their content is created on a page of its own, opened
+from the step — the template, the text and a preview, or the email designer
+for an e-mail step — and **Add to journey** puts it on the step.
 
 The **Journey Monitor** shows per-customer state: participants, who is active,
 deliveries, goal reached, events rejected by re-entry or concurrency rules, a
