@@ -1178,12 +1178,19 @@ i.pro,.tb .tc i.pro{background:var(--ok)} i.pas,.tb .tc i.pas{background:#9595B0
 #camp-table td:nth-child(10){white-space:nowrap}
 #camp-table .lnk{display:inline}
 /* ---------- email designer (decision E1) ---------- */
-#eml-dlg{position:fixed;inset:0;z-index:39;background:var(--bg);display:flex;flex-direction:column;overflow:hidden;color:var(--ink)}
+#eml-dlg{height:800px;border:1px solid var(--line);border-radius:10px;background:#fff;display:flex;flex-direction:column;overflow:hidden;color:var(--ink)}
+#eml-dlg.full{position:fixed;inset:0;z-index:39;height:auto;border:0;border-radius:0}
+[data-chpanel][hidden]{display:none}
+.chtabs{display:flex;gap:4px;margin:12px 20px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.chtabs button{border:0;background:none;padding:10px 14px 9px;font-size:14px;font-weight:500;color:var(--ink-2);border-bottom:2px solid transparent;margin-bottom:-1px;display:inline-flex;gap:8px;align-items:center;cursor:pointer}
+.chtabs button.on{color:var(--ink);border-bottom-color:var(--sec)}
+.chtabs button i{width:8px;height:8px;border-radius:50%;background:var(--warn,#C77700);flex:none}
+.chtabs button.ok i{background:var(--ok,#2A7230)}
 #eml-dlg button{cursor:pointer;font-family:inherit}
 .emx-crumb{padding:10px 24px 8px;font-size:12px;letter-spacing:.03em;color:var(--ink-2);text-transform:uppercase;flex:none}
 .emx-crumb b{font-weight:500;color:var(--ink)}
 #eml-dlg.full .emx-crumb,#eml-dlg.full .emx-tabs,#eml-dlg.full .emx-keys{display:none}
-.emx-card{flex:1;min-height:0;margin:0 16px;background:#fff;border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;overflow:hidden}
+.emx-card{flex:1;min-height:0;background:#fff;display:flex;flex-direction:column;overflow:hidden}
 #eml-dlg.full .emx-card{margin:0;border-radius:0;border:0}
 .emx-tabs{display:flex;gap:4px;padding:0 16px;border-bottom:1px solid var(--line);flex:none}
 .emx-tabs button{border:0;background:none;padding:13px 12px 11px;font-size:14px;font-weight:500;color:var(--ink-2);display:flex;gap:8px;align-items:center;border-bottom:2px solid transparent;margin-bottom:-1px}
@@ -1218,11 +1225,12 @@ i.pro,.tb .tc i.pro{background:var(--ok)} i.pas,.tb .tc i.pas{background:#9595B0
 .emx-ib{border:0;background:none;width:32px;height:32px;border-radius:6px;display:grid;place-items:center;color:var(--ink-2)}
 .emx-ib[disabled]{opacity:.4;cursor:default}.emx-ib.on{color:var(--cta-hover);background:var(--cta-soft)}
 .emx-sep{width:1px;height:22px;background:var(--line)}
+#eml-dlg:not(.full) .emx-bar{gap:6px;padding:8px 14px}#eml-dlg:not(.full) .emx-seg.dev button{padding:0 4px}#eml-dlg:not(.full) .emx-btn{padding:0 10px}
 .emx-menu{position:absolute;z-index:5;top:calc(100% - 4px);background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(36,36,65,.16);padding:6px;min-width:210px;display:flex;flex-direction:column}
 .emx-menu button{border:0;background:none;text-align:left;padding:7px 10px;border-radius:5px;font-size:13px;color:var(--ink)}
 .emx-menu button:hover{background:var(--surface-2)}.emx-menu small{display:block;color:var(--ink-2);font-size:11.5px}
 .emx-body{flex:1;min-height:0;display:flex}
-.emx-left{flex:0 0 244px;border-right:1px solid var(--line);overflow:auto;padding:14px 12px 20px}
+.emx-left{flex:0 0 214px;border-right:1px solid var(--line);overflow:auto;padding:14px 12px 20px}
 .emx-search{display:flex;gap:6px;align-items:center;margin-bottom:12px}.emx-search input{flex:1;min-width:0;height:34px}
 .emx-grp{display:flex;align-items:center;gap:6px;border:0;background:none;padding:6px 0;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);font-weight:600;width:100%}
 .emx-grp span{background:var(--cta-soft);color:var(--cta-hover);border-radius:999px;padding:0 7px;font-size:11px;letter-spacing:0}
@@ -1250,7 +1258,7 @@ i.pro,.tb .tc i.pro{background:var(--ok)} i.pas,.tb .tc i.pas{background:#9595B0
 .emx-tb{position:absolute;right:4px;top:-30px;z-index:3;display:flex;gap:1px;background:var(--ink);border-radius:6px;padding:2px}
 .emx-row:first-child .emx-tb{top:4px}
 .emx-tb button{border:0;background:none;color:#fff;width:26px;height:24px;border-radius:4px;font-size:13px;line-height:1}.emx-tb button:hover{background:rgba(255,255,255,.2)}
-.emx-right{flex:0 0 290px;border-left:1px solid var(--line);overflow:auto}
+.emx-right{flex:0 0 252px;border-left:1px solid var(--line);overflow:auto}
 .emx-ph{display:flex;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
 .emx-ph .bx{width:36px;height:36px;border-radius:8px;background:var(--cta-soft);color:var(--cta-hover);display:grid;place-items:center;flex:none}
 .emx-ph b{display:block;font-size:14px}.emx-ph small{color:var(--ink-2);font-size:12px}
@@ -1287,14 +1295,14 @@ i.pro,.tb .tc i.pro{background:var(--ok)} i.pas,.tb .tc i.pas{background:#9595B0
 .emx-skel{padding:14px}.emx-skel i{display:block;background:#EEF0F3;border-radius:3px;height:6px;margin-top:8px}.emx-skel i.big{height:44px}.emx-skel i.s{width:60%}.emx-skel i.b{width:130px;height:30px}
 .emx-kitf{display:flex;gap:10px;align-items:center;padding:12px 14px;position:relative}
 .emx-kitsel{outline:2px solid var(--cta);outline-offset:-2px}
-.emx-keys{flex:none;display:flex;gap:18px;align-items:center;padding:8px 24px 10px;font-size:11.5px;color:var(--ink-2);flex-wrap:wrap}
+.emx-keys{flex:none;display:flex;gap:18px;align-items:center;padding:7px 20px 8px;border-top:1px solid var(--line);font-size:11.5px;color:var(--ink-2);flex-wrap:wrap}
 .emx-keys kbd{font-family:var(--mono);font-size:10.5px;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:#fff;color:var(--ink)}
 #eml-dlg input[type=text],#eml-dlg input[type=search],#eml-dlg input[type=number],#eml-dlg input:not([type]),#eml-dlg select,#eml-dlg textarea{border:1px solid var(--line);border-radius:6px;padding:7px 11px;background:#fff;color:var(--ink);font-family:inherit;font-size:13px}
 #eml-dlg .emx-codeb textarea{border:0;border-radius:0;font:inherit;padding:8px 12px}
 #eml-dlg input::placeholder{color:var(--ink-3)}
 #eml-dlg .param,.mail .param{color:var(--ink);cursor:inherit}
 .emx-leave{display:flex;gap:10px;align-items:center;padding:8px 20px;background:var(--sec-soft);color:var(--sec-ink);font-size:13px;flex:none}
-@media(max-width:1180px){.emx-left{flex-basis:210px}.emx-right{flex-basis:250px}.emx-meta{gap:10px}}
+#eml-dlg.full .emx-left{flex-basis:244px}#eml-dlg.full .emx-right{flex-basis:290px}
 </style>
 
 <div class="app">
@@ -2059,7 +2067,9 @@ codes in the pool, is listed in *Before you can submit*.
 
 #### 4 · Channel & content
 
-One card per channel you picked. For each:
+One tab per channel you picked (a single channel has no tab bar); the dot on
+a tab turns green when that channel's content is ready. For each channel
+except e-mail:
 
 1. Choose a **template** (the design, with named slots), or press
    **+ New template** beside the list to create one: name it, set its layout
@@ -2080,8 +2090,10 @@ One card per channel you picked. For each:
 
 #### The email designer
 
-On the e-mail card, **Open email designer** opens the e-mail editor full
-screen. **←** goes back to the campaign (it asks if something is not saved).
+The **Email** tab is the e-mail editor itself. There is no template list and
+no separate Save here: what you build is the campaign's e-mail at once, and
+the campaign's **Save** keeps it. A new e-mail starts empty — drag a block
+in, or **Choose template**.
 
 1. **Subject** (aim for 60 characters) and **Preheader** (100) — the counters
    and the inbox line on the right show how the mail looks before it is
@@ -2106,10 +2118,9 @@ screen. **←** goes back to the campaign (it asks if something is not saved).
 6. **Brand kit** tab — a Brand kit is a header and footer pair; **Edit** or
    **+ New Brand kit** sets the logo text, the footer line, the unsubscribe
    label, background and alignment.
-7. **Save** (or Ctrl + S). **Send test** saves and opens the test send.
+7. **Send test** opens the test send; the last button of the toolbar shows
+   the designer **full screen** (Esc leaves it).
 
-Texts marked *slot* in the designer — headline, lead, body, button — are the
-same fields the channel card shows, so they can be edited in either place.
 Keys: Ctrl + Z / Ctrl + Y undo and redo, Ctrl + D duplicate, Del delete, Esc
 deselect.
 
@@ -4409,7 +4420,7 @@ function campStepperHtml(c){ const steps=campStepsFor(c), r=campReady(c), visibl
 /* Refresh the stepper and the missing-field marks in place after an edit, so a step turns green
    without leaving it; nothing else is re-rendered, so typing never loses focus. */
 function campStepSync(card){ const c=campDraft; if(!c||campMode!=='detail') return; const st=card.querySelector('.stepper'); if(!st) return;
-  st.innerHTML=campStepperHtml(c); campStepperBind(card); campMarkMissing(card); }
+  st.innerHTML=campStepperHtml(c); campStepperBind(card); campMarkMissing(card); card.querySelectorAll('[data-chtab]').forEach(b=>{ const p=(c.plans||[]).find(x=>x.ch===b.dataset.chtab); if(p) b.classList.toggle('ok',planReady(p)); }); }
 function campStepperBind(card){ card.querySelectorAll('.stepper button:not([disabled])').forEach(b=>b.onclick=()=>{ campStep=+b.dataset.step; renderCampDetail(card); }); }
 /* Required-but-empty fields are marked only once the step has been left, or a submit was tried. */
 function campMarkMissing(card){ card.querySelectorAll('.miss').forEach(el=>{ el.classList.remove('miss'); el.removeAttribute('data-miss'); });
@@ -4417,7 +4428,7 @@ function campMarkMissing(card){ card.querySelectorAll('.miss').forEach(el=>{ el.
   r.missing.filter(m=>m.step===campStep&&m.sel).forEach(m=>{ const el=card.querySelector(m.sel); if(!el) return; const f=el.closest('.fld')||el; f.classList.add('miss'); if(f.classList.contains('fld')) f.setAttribute('data-miss',m.t); }); }
 /* Go to the step (and field) a missing item lives in. */
 function campGoMissing(card,step,sel){ const c=campDraft; campStep=step; campFixStep(c); renderCampDetail(card);
-  if(sel){ const el=card.querySelector(sel); if(el){ el.scrollIntoView({block:'center'}); const f=el.matches('input,textarea,select')?el:el.querySelector('input,textarea,select,button'); if(f) f.focus({preventScroll:true}); const box=el.closest('.fld')||el; box.classList.remove('flash'); void box.offsetWidth; box.classList.add('flash'); } } }
+  if(sel){ let el=card.querySelector(sel); const pn=el&&el.closest('[data-chpanel][hidden]'); if(pn){ c.chTab=pn.dataset.chpanel; renderCampDetail(card); el=card.querySelector(sel); } if(el){ el.scrollIntoView({block:'center'}); const f=el.matches('input,textarea,select')?el:el.querySelector('input,textarea,select,button'); if(f) f.focus({preventScroll:true}); const box=el.closest('.fld')||el; box.classList.remove('flash'); void box.offsetWidth; box.classList.add('flash'); } } }
 function campMissingList(r){ return `<ul>${r.missing.map(m=>`<li><a data-goto="${m.step}" data-sel="${esc(m.sel||'')}">${esc(m.t)}</a> <small>· ${CAMP_STEPS[m.step]}</small></li>`).join('')}</ul>`; }
 function campBindGoto(root,card,after){ root.querySelectorAll('[data-goto]').forEach(a=>a.onclick=()=>{ if(after) after(); campGoMissing(card,+a.dataset.goto,a.dataset.sel); }); }
 function campMissModal(card){ const r=campReady(campDraft); let m=document.getElementById('camp-miss-modal'); if(m) m.remove();
@@ -4617,12 +4628,12 @@ const ordOf=p=>p.order=p.order||{product:'',dtype:'none',dval:''};
 const ordDiscText=o=>o.dtype==='pct'?`${o.dval||'?'}% off`:o.dtype==='amt'?`₴ ${o.dval||'?'} off`:'no discount';
 function ordMissing(p,i){ const o=ordOf(p), out=[]; if(!o.product) out.push({t:'Order: no product chosen',step:3,sel:`[data-ord="product"][data-pi="${i}"]`}); if(o.dtype!=='none'&&!(+o.dval>0)) out.push({t:'Order: the discount has no value',step:3,sel:`[data-ord="dval"][data-pi="${i}"]`}); else if(o.dtype==='pct'&&+o.dval>100) out.push({t:'Order: the discount is over 100%',step:3,sel:`[data-ord="dval"][data-pi="${i}"]`}); return out; }
 function ordSummaryHtml(p){ const o=ordOf(p); return `<div class="ordsum"><div class="oh">Order placed for the customer</div><dl class="kv"><dt>Product</dt><dd>${o.product?esc(o.product):'<i>not chosen</i>'}</dd><dt>Discount</dt><dd>${esc(ordDiscText(o))}</dd><dt>Placed through</dt><dd>${esc(CH_DEFAULTS.order[1])}</dd></dl><div class="of">No message is sent on this channel. Add a sending channel if the customer should be told.</div></div>`; }
-const planFilled=p=>p.ch==='order'?!!ordOf(p).product:p.ch==='email'&&p.design?emlCount(p.design)>0:!!(p.content&&p.slots&&(p.slots.body||'').trim());
+const planFilled=p=>p.ch==='order'?!!ordOf(p).product:p.ch==='email'&&p.design?emlCount(p.design)>0&&(!emlBound(p.design).includes('body')||!!String((p.slots||{}).body||'').trim()):!!(p.content&&p.slots&&(p.slots.body||'').trim());
 /* required slots per channel: the body everywhere, the subject of an e-mail, the title of push and pull cards */
 const SLOT_REQ={email:['subject','body'],push:['title','body'],webpush:['title','body'],inapp:['title','body'],wsc:['title','body'],banner:['title','body']};
 const slotReq=ch=>SLOT_REQ[ch]||['body'];
 function planMissing(p,i){ if(p.ch==='order') return ordMissing(p,i); const out=[]; const lab=k=>((SLOT_DEFS[p.ch]||[]).find(d=>d[0]===k)||[k,k])[1];
-  const des=p.ch==='email'&&p.design; if(des){ if(!emlCount(p.design)) out.push({t:'E-mail: the design is empty',step:3,sel:`[data-emldes="${i}"]`}); [['A',p.slots]].concat(p.ab?[['B',p.slotsB]]:[]).forEach(([v,sl])=>{ if(!String((sl||{}).subject||'').trim()) out.push({t:`E-mail${v==='B'?' (variant B)':''}: subject is empty`,step:3,sel:`[data-slot="subject"][data-pi="${i}"][data-v="${v}"]`}); }); return out; }
+  const des=p.ch==='email'&&p.design; if(des){ if(!emlCount(p.design)) out.push({t:'E-mail: the design is empty',step:3,sel:'#eml-dlg'}); else if(emlBound(p.design).includes('body')&&!String((p.slots||{}).body||'').trim()) out.push({t:'E-mail: body is empty',step:3,sel:'#eml-dlg'}); [['A',p.slots]].concat(p.ab?[['B',p.slotsB]]:[]).forEach(([v,sl])=>{ if(!String((sl||{}).subject||'').trim()) out.push({t:`E-mail${v==='B'?' (variant B)':''}: subject is empty`,step:3,sel:v==='B'?`[data-slot="subject"][data-pi="${i}"][data-v="B"]`:'#emx-subject'}); }); return out; }
   const chk=(sl,v)=>slotReq(p.ch).forEach(k=>{ if(!String((sl||{})[k]||'').trim()) out.push({t:`${chName(p.ch)}${v==='B'?' (variant B)':''}: ${lab(k).toLowerCase()} is empty`,step:3,sel:`[data-slot="${k}"][data-pi="${i}"][data-v="${v}"]`}); });
   if(!p.content) out.push({t:`${chName(p.ch)}: no template chosen`,step:3}); chk(p.slots,'A'); if(p.ab) chk(p.slotsB,'B'); return out; }
 const planReady=p=>planMissing(p,0).length===0;
@@ -4633,8 +4644,9 @@ function planNext(c){ const s=c.sched||defaultSched(); if(!s.trigger) return '�
 function rulesText(c){ if(c.override) return '<span class="pill bad">rules overridden</span>'; const r=c.rules||defaultRules(c); return PLAN_RULES.filter(([k])=>r[k].use).map(([k,l])=>`<span class="chip" title="${l}">${k==='cg'?'CG':k==='cooldown'?'cooldown':k==='type'?'overlap':'pre-sent'}${r[k].log?'':' · no log'}</span>`).join(' ')||'<span class="chip">none</span>'; }
 function campContentHtml(c){
   if(!(c.channels||[]).length) return `<div class="empty" style="padding:28px">No channel selected yet — pick the campaign's channels in the <b>Info</b> step, then write the content for each one here.</div>`;
-  return `<div class="hintline" style="padding-top:12px"><span class="pill">one content per channel</span><span><b>Template</b> = the design (layout, brand blocks, slots) — pick one or create one with <b>+ New template</b>. <b>Content</b> = what you write into the slots here; it belongs to this campaign.</span></div>
-  ${c.plans.map((p,i)=>{ const chn=PLAN_CHANNELS.find(x=>x[0]===p.ch); p.slots=p.slots||slotsBlank(p.ch); p.slotsB=p.slotsB||slotsBlank(p.ch); const tpls=planContents(p.ch); const hid=tplHidden(p.ch); const t=tplOf(p.content); const cust=CUSTOMERS[0]; const bnd=p.ch==='email'&&p.design?emlBound(p.design):null; const defs=slotsFor(p.ch).filter(d=>!bnd||['subject','preheader'].includes(d[0])||bnd.includes(d[0])); const bodyLab=(defs.find(d=>d[0]==='body')||['body','Body'])[1];
+  return `<div class="hintline" style="padding-top:12px"><span class="pill">one content per channel</span><span>${c.plans.length>1?'Each channel has its own tab. ':''}<b>Template</b> = the design — pick one or create one with <b>+ New template</b>. <b>Content</b> = what you write here; it belongs to this campaign. An e-mail is designed right here, with blocks.</span></div>
+  ${(()=>{ if(!c.plans.some(p=>p.ch===c.chTab)) c.chTab=c.plans[0].ch; return c.plans.length>1?`<div class="chtabs" id="camp-chtabs" role="tablist" aria-label="Content per channel">${c.plans.map(p=>`<button type="button" role="tab" aria-selected="${p.ch===c.chTab}" class="${p.ch===c.chTab?'on':''} ${planReady(p)?'ok':''}" data-chtab="${p.ch}" title="${planReady(p)?'Ready':'Still needs something'}"><i></i>${esc(chName(p.ch))}</button>`).join('')}</div>`:''; })()}
+  ${c.plans.map((p,i)=>{ const isEml=p.ch==='email'; const body=(()=>{ const chn=PLAN_CHANNELS.find(x=>x[0]===p.ch); p.slots=p.slots||slotsBlank(p.ch); p.slotsB=p.slotsB||slotsBlank(p.ch); const tpls=planContents(p.ch); const hid=tplHidden(p.ch); const t=tplOf(p.content); const cust=CUSTOMERS[0]; if(isEml) emlEnsure(p); const defs=slotsFor(p.ch); const bodyLab=(defs.find(d=>d[0]==='body')||['body','Body'])[1];
     if(p.ch==='order'){ const o=ordOf(p); return `<div class="padx" style="padding-bottom:10px"><div class="card" style="border:1px solid var(--line);box-shadow:none">
       <div class="card-h" style="padding-bottom:6px"><h2 style="font-size:15px">${chn[1]}</h2><span class="chip">action</span>${planReady(p)?`<span class="pill ok">order ready</span>`:`<span class="pill warn">${o.product?'discount incomplete':'no product'}</span>`}<div class="grow"></div><span class="mono" style="color:var(--ink-3)">${p.id}</span></div>
       <div class="form2" style="padding-top:0"><div class="span2" style="font-size:12.5px;color:var(--ink-2)">This channel has no content. Instead of a message, the campaign places an order for the customer: choose the product and, if there is one, the discount.</div>
@@ -4649,23 +4661,24 @@ function campContentHtml(c){
     return `<div class="padx" style="padding-bottom:10px"><div class="card" style="border:1px solid var(--line);box-shadow:none">
       <div class="card-h" style="padding-bottom:6px"><h2 style="font-size:15px">${chn[1]}</h2><span class="chip">${CH_KIND[p.ch]}</span>${planReady(p)?`<span class="pill ok">content ready</span>`:`<span class="pill warn">no content</span>`}<div class="grow"></div>${others.length?`<select data-pi="${i}" data-copyfrom style="width:auto;font-size:12px;padding:4px 8px"><option value="">Copy content from campaign…</option>${others.map(x=>`<option value="${x.id}">${x.id} · ${esc(x.name)}</option>`).join('')}</select>`:''}<span class="mono" style="color:var(--ink-3)">${p.id}</span></div>
       <div class="form2" style="padding-top:0">
-        ${hid?`<div class="fld span2"><label>Template ${tip('This channel has no design to choose: the default template (sender, footer, counters) is applied automatically.')}</label><div style="font-size:12.5px;color:var(--ink-2);padding-top:4px"><b>${esc((t||{}).name||'Default')}</b> — ${esc((t||{}).desc||'')} <span class="pill">applied automatically</span></div></div>`
-        :`<div class="fld"><label class="req">Template (design) ${tip(TIPS.template)}</label><div style="display:flex;gap:6px"><select data-pi="${i}" data-pk="content" style="flex:1;min-width:0"><option value="">— pick a design</option>${tpls.map(x=>`<option value="${x.id}" ${x.id===p.content?'selected':''}>${esc(x.name)}${x.status==='Draft'?' (draft)':''}</option>`).join('')}</select><button type="button" class="btn sm outline" data-tplnew="${i}" style="white-space:nowrap" title="Create a new ${esc(chn[1])} design and use it here">+ New template</button>${t?`<button type="button" class="btn sm outline" data-tpledit="${i}" title="Edit this design — the dialog shows where else it is used">Edit</button>`:''}</div>${t?`<small style="color:var(--ink-3)">${esc(t.desc)} · fixed: ${t.fixed.join(', ')}</small>`:`<small style="color:var(--ink-2)">Pick a design, or create one with + New template.</small>`}${p.ch==='email'?`<div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap"><button type="button" class="btn sm" data-emldes="${i}" style="background:var(--cta);color:#fff;white-space:nowrap" title="Design this e-mail with blocks: layouts, images, buttons, the Brand kit header and footer">✎ Open email designer</button><small style="color:var(--ink-2)">${p.design?`Designed here — ${emlCount(p.design)} block${emlCount(p.design)===1?'':'s'}${emlKit(p.design.kit)?' · '+esc(emlKit(p.design.kit).name):''}. The fields below are the texts of its blocks.`:'Blocks, layouts, Code and Preview, templates and Brand kits.'}</small></div>`:''}</div>`}
+        ${isEml?'':hid?`<div class="fld span2"><label>Template ${tip('This channel has no design to choose: the default template (sender, footer, counters) is applied automatically.')}</label><div style="font-size:12.5px;color:var(--ink-2);padding-top:4px"><b>${esc((t||{}).name||'Default')}</b> — ${esc((t||{}).desc||'')} <span class="pill">applied automatically</span></div></div>`
+        :`<div class="fld"><label class="req">Template (design) ${tip(TIPS.template)}</label><div style="display:flex;gap:6px"><select data-pi="${i}" data-pk="content" style="flex:1;min-width:0"><option value="">— pick a design</option>${tpls.map(x=>`<option value="${x.id}" ${x.id===p.content?'selected':''}>${esc(x.name)}${x.status==='Draft'?' (draft)':''}</option>`).join('')}</select><button type="button" class="btn sm outline" data-tplnew="${i}" style="white-space:nowrap" title="Create a new ${esc(chn[1])} design and use it here">+ New template</button>${t?`<button type="button" class="btn sm outline" data-tpledit="${i}" title="Edit this design — the dialog shows where else it is used">Edit</button>`:''}</div>${t?`<small style="color:var(--ink-3)">${esc(t.desc)} · fixed: ${t.fixed.join(', ')}</small>`:`<small style="color:var(--ink-2)">Pick a design, or create one with + New template.</small>`}</div>`}
         <div class="fld"><label>Variants ${tip(TIPS.variants)}</label><div style="display:flex;gap:16px;flex-wrap:wrap;padding-top:6px"><label class="ck"><input type="checkbox" data-pi="${i}" data-pk="ab" ${p.ab?'checked':''}> A/B test</label><label class="ck"><input type="checkbox" data-pi="${i}" data-pk="dynOn" ${p.dynOn?'checked':''}> Dynamic by column</label></div></div>
         ${p.ch!=='tm'?`<div class="fld"><label>Attach survey ${tip('A survey is content: it goes out with this message. SMS, e-mail and push get a personal {{SURVEY_LINK}}; In-App, Web Self Care and Chatbot show the questions inside the card.')}</label><select data-pi="${i}" data-pk="survey" aria-label="Attach survey"><option value="">— no survey</option>${SURVEYS.filter(s=>s.status!=='Closed'||s.id===p.survey).map(s=>`<option value="${s.id}" ${p.survey===s.id?'selected':''}>${esc(s.name)}${s.status!=='Active'?' ('+s.status.toLowerCase()+')':''}</option>`).join('')}</select>${p.survey&&srvById(p.survey)?`<small style="color:var(--ink-2)">${CH_KIND[p.ch]==='pull'?'The survey renders inside the card, under your content — see the preview.':`Insert <span class="mono">{{SURVEY_LINK}}</span> where the link goes; each customer gets a personal link. <b id="srvnote-${i}" ${Object.values(p.slots).some(t=>String(t||'').includes('{{SURVEY_LINK}}'))?'hidden':''}>Not in the text yet.</b>`}</small>`:''}</div>`:''}
         ${p.ab?`<div class="fld"><label>Test share ${tip(TIPS.abSplit)}<span style="color:var(--ink-3)"> — rest gets the winner by open rate</span></label><div class="range"><input type="range" min="10" max="50" step="5" data-pi="${i}" data-pk="abSplit" value="${p.abSplit}"><output>${p.abSplit}%</output></div></div>`:''}
         ${p.dynOn?`<div class="fld"><label>Variant by column ${tip(TIPS.dyn)}</label><select data-pi="${i}" data-pk="dyn">${['LANGUAGE','CUSTOMER_TYPE','REGION','DEVICE_5G','APP_INSTALLED'].map(x=>`<option ${p.dyn===x?'selected':''}>${x}</option>`).join('')}</select><small style="color:var(--ink-3)">Write the alternative ${bodyLab.toLowerCase()} for the second value below; customers without a match get the main one.</small></div>`:''}
-        <div class="span2" style="display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px">
+        ${isEml?`<div class="span2"><div id="eml-dlg" data-emlhost="${i}" role="group" aria-label="Email designer"></div></div>`:''}
+        ${isEml&&!p.ab&&!p.dynOn?'':`<div class="span2" style="display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px">
           <div>
-            <div class="form2" style="padding:0;gap:8px 12px">${p.ab?`<div class="span2" style="font-size:11px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.04em">Variant A</div>`:''}${defs.map(d=>slotField('A',d,d[0]==='body')).join('')}
+            <div class="form2" style="padding:0;gap:8px 12px">${p.ab&&!isEml?`<div class="span2" style="font-size:11px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.04em">Variant A</div>`:''}${isEml?'':defs.map(d=>slotField('A',d,d[0]==='body')).join('')}
             ${p.dynOn?`<div class="fld span2"><label>${bodyLab} — ${p.dyn}=${p.dyn==='LANGUAGE'?'uk':'other value'}</label><textarea data-pi="${i}" data-pk="bodyAlt" style="font-family:var(--sans);font-size:12.5px;min-height:56px">${esc(p.bodyAlt||'')}</textarea></div>`:''}
             ${p.ab?`<div class="span2" style="font-size:11px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.04em;margin-top:6px">Variant B</div>${defs.filter(d=>['subject','title','body','cta'].includes(d[0])).map(d=>slotField('B',d,d[0]==='body')).join('')}`:''}</div>
             <div class="chips" style="margin-top:8px">${PARAMS.map(x=>`<span class="param" data-pi="${i}" data-ins="${x}" title="Insert into the last edited field">{{${x}}}</span>`).join('')}${p.survey&&srvById(p.survey)&&CH_KIND[p.ch]!=='pull'?`<span class="param srv-param" data-pi="${i}" data-ins="SURVEY_LINK" title="Personal link to ${esc(srvById(p.survey).name)} — insert into the last edited field">{{SURVEY_LINK}}</span>`:''}</div>
           </div>
           <div><div style="font-size:11px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px">Rendered${p.ab?' · A':''} · ${esc(cust.name)}</div><div id="pv-${i}">${planPreviewHtml(p,cust,'A')}</div>${p.ab?`<div style="font-size:11px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.04em;margin:10px 0 4px">Rendered · B</div><div id="pvb-${i}">${planPreviewHtml(p,cust,'B')}</div>`:''}</div>
-        </div>
+        </div>`}
         <div class="fld span2"><div class="chips">${p.tests.map(t=>`<span class="chip">${esc(t)}</span>`).join('')}<button class="btn sm outline" data-ptest="${i}">Send test</button><small style="color:var(--ink-3);margin-left:6px">Sender, gateway and receiver column come from Parameters › Channels &amp; senders.</small></div></div>
-      </div></div></div>`; }).join('')}`;
+      </div></div></div>`; })(); return `<div data-chpanel="${p.ch}" ${p.ch===c.chTab?'':'hidden'}>${body}</div>`; }).join('')}`;
 }
 function campRulesHtml(c){ c.rules=c.rules||defaultRules(c); const m=c.rulesMode||'';
   const std=[['Control group',c.cg],['Channel cooldown',(c.channels||[]).map(ch=>`${chName(ch)} ${RULE_DEFAULTS.cooldown[ch]||'—'}`).join(' · ')||'—'],['Campaign Type overlap',RULE_DEFAULTS.overlap],['Pre-sent period',RULE_DEFAULTS.presend]];
@@ -4738,7 +4751,8 @@ function bindDelivery(card,c,step){
   if(step===3){ let lastTa=null;
     card.querySelectorAll('[data-tplnew]').forEach(b=>b.onclick=()=>{ const p=c.plans[+b.dataset.tplnew]; tplDlg(p.ch,null,id=>{ p.content=id; delete p.design; syncPlans(c); rerender(); }); });
     card.querySelectorAll('[data-tpledit]').forEach(b=>b.onclick=()=>{ const p=c.plans[+b.dataset.tpledit]; tplDlg(p.ch,p.content,()=>rerender()); });
-    card.querySelectorAll('[data-emldes]').forEach(b=>b.onclick=()=>emlOpen({c,pi:+b.dataset.emldes,done:()=>{ if(card.isConnected) rerender(); }}));
+    card.querySelectorAll('[data-chtab]').forEach(b=>b.onclick=()=>{ c.chTab=b.dataset.chtab; rerender(); });
+    card.querySelectorAll('[data-emlhost]').forEach(h=>emlMount(h,{c,pi:+h.dataset.emlhost,sync:()=>{ campStepSync(card); const p=c.plans[+h.dataset.emlhost], pill=h.closest('.card').querySelector('.card-h .pill'); if(pill){ const ok=planReady(p); pill.className='pill '+(ok?'ok':'warn'); pill.textContent=ok?'content ready':'no content'; } const pv=card.querySelector('#pv-'+h.dataset.emlhost); if(pv) pv.innerHTML=planPreviewHtml(p,CUSTOMERS[0],'A'); }}));
     card.querySelectorAll('[data-pk]').forEach(el=>{ const h=()=>{ const i=+el.dataset.pi; const p=c.plans[i]; const k=el.dataset.pk; if(el.type==='range'){ p[k]=+el.value; el.parentElement.querySelector('output').textContent=el.value+'%'; return; } if(el.type==='checkbox'){ p[k]=el.checked; if(k==='ab'&&p.ab&&!(p.slotsB.body||'').trim()) p.slotsB=Object.assign({},p.slots); syncPlans(c); rerender(); return; } p[k]=el.value; if(k==='content'&&p.ch==='email'){ const t=tplOf(p.content); if(t&&t.design) p.design=emlClone(t.design); else delete p.design; } if(k==='bodyAlt'){ const pv=card.querySelector('#pv-'+i); if(pv) pv.innerHTML=planPreviewHtml(p,CUSTOMERS[0],'A'); return; } syncPlans(c); rerender(); }; el.oninput=el.onchange=h; });
     card.querySelectorAll('[data-ord]').forEach(el=>{ el.onchange=()=>{ const o=ordOf(c.plans[+el.dataset.pi]); o[el.dataset.ord]=el.value; if(el.dataset.ord==='dtype'&&el.value==='none') o.dval=''; rerender(); }; if(el.dataset.ord==='dval') el.oninput=()=>{ const p=c.plans[+el.dataset.pi]; ordOf(p).dval=el.value; const pv=card.querySelector('#pv-'+el.dataset.pi); if(pv) pv.innerHTML=ordSummaryHtml(p); const pill=el.closest('.card').querySelector('.card-h .pill'); if(pill){ const ok=planReady(p); pill.className='pill '+(ok?'ok':'warn'); pill.textContent=ok?'order ready':'discount incomplete'; } }; });
     card.querySelectorAll('[data-slot]').forEach(el=>{ el.onfocus=()=>{ lastTa=el; }; el.oninput=()=>{ const i=+el.dataset.pi; const p=c.plans[i]; const tgt=el.dataset.v==='B'?p.slotsB:p.slots; tgt[el.dataset.slot]=el.value; if(el.dataset.slot==='body'&&el.dataset.v==='A') p.text=el.value; const pv=card.querySelector((el.dataset.v==='B'?'#pvb-':'#pv-')+i); if(pv) pv.innerHTML=planPreviewHtml(p,CUSTOMERS[0],el.dataset.v); const pill=el.closest('.card').querySelector('.card-h .pill'); if(pill){ const ok=planReady(p); pill.className='pill '+(ok?'ok':'warn'); pill.textContent=ok?'content ready':'no content'; } const sn=card.querySelector('#srvnote-'+i); if(sn) sn.hidden=Object.values(p.slots).some(t=>String(t||'').includes('{{SURVEY_LINK}}')); }; });
@@ -5261,7 +5275,7 @@ const EML_STARTERS=[['ST-BLANK','Blank','',1],['ST-WELCOME','Welcome','welcome',
 const EML_SAVED=[{id:'SB-1',name:'Plan advantages',kind:'html',block:{type:'html',code:'<ul style="margin:0;padding:10px 24px 10px 44px;line-height:1.6"><li>Unlimited calls in network</li><li>Data rollover</li><li>No contract</li></ul>'}},{id:'SB-2',name:'Legal note',kind:'html',block:{type:'html',code:'<p style="margin:0;padding:8px 24px;font-size:11px;color:#4A4A60">Prices include VAT. Terms apply.</p>'}},{id:'SB-3',name:'Two offers',kind:'row',layout:'2'},{id:'SB-4',name:'App download',kind:'row',layout:'12'},{id:'SB-5',name:'Signature',kind:'html',block:{type:'html',code:'<p style="margin:0;padding:10px 24px">Kind regards,<br>The Demo Telco team</p>'}},{id:'SB-6',name:'Store finder',kind:'row',layout:'1'}];
 const emlCount=d=>((d||{}).rows||[]).reduce((n,r)=>n+r.cells.reduce((m,c)=>m+c.length,0),0);
 const emlBound=d=>[...new Set(((d||{}).rows||[]).flatMap(r=>r.cells.flat()).flatMap(b=>Object.values(b.bind||{})))];
-const emlVal=(b,k,slots)=>{ const s=b.bind&&b.bind[k]; return s&&slots&&slots[s]!==undefined&&slots[s]!==null?slots[s]:(b[k]===undefined?'':b[k]); };
+const emlVal=(b,k,slots)=>{ const s=b.bind&&b.bind[k]; return s&&slots&&String(slots[s]||'').trim()?slots[s]:(b[k]===undefined?'':b[k]); };
 function emlSafe(h){ const t=document.createElement('template'); t.innerHTML=String(h||''); t.content.querySelectorAll('script,iframe,object,embed,link,meta,form,base').forEach(x=>x.remove()); t.content.querySelectorAll('*').forEach(el=>[...el.attributes].forEach(a=>{ if(/^on/i.test(a.name)||/^\s*javascript:/i.test(a.value)) el.removeAttribute(a.name); })); return t.innerHTML; }
 const emlImgPh=(label,h)=>`<div style="height:${h||140}px;background:#E9EBF5;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;color:#4A4A60;font-size:11px"><svg width="54" height="30" viewBox="0 0 54 30" aria-hidden="true"><path d="M2 28L18 8l10 12 7-8 17 16z" fill="#A9AEE0"/><circle cx="40" cy="6" r="4" fill="#A9AEE0"/></svg>${esc(label||'')}</div>`;
 function emlBlockHtml(b,o){ const V=k=>emlVal(b,k,o.slots), R=o.R, ed=k=>o.edit?` data-edit="${k}"`:'', ph=t=>o.edit?`<i style="opacity:.6">${t}</i>`:'', al=['left','center','right'].includes(b.align)?b.align:'left', nl=t=>R(t).replace(/\n/g,'<br>');
@@ -5299,21 +5313,19 @@ function emlFind(id){ const d=EM.d; for(let ri=0;ri<d.rows.length;ri++) for(let 
 const emlFresh=d=>{ const x=emlClone(d); x.rows.forEach(r=>{ r.id=emlId('r'); r.cells.forEach(c=>c.forEach(b=>{ b.id=emlId('b'); })); }); return x; };
 /* bound blocks carry the campaign's words while the designer is open; Save writes them back to the slots */
 function emlTake(d,slots){ d.rows.forEach(r=>r.cells.forEach(c=>c.forEach(b=>Object.entries(b.bind||{}).forEach(([k,s])=>{ if(String(slots[s]||'').trim()) b[k]=slots[s]; })))); return d; }
-function emlOpen(ctx){ emlClose(); const p=ctx.c.plans[ctx.pi], t=tplOf(p.content), slots=emlClone(p.slots||{});
-  EM={ctx,tab:'email',mode:'design',code:'mjml',sel:'',undo:[],redo:[],dev:6,land:true,zoom:'fit',fallback:false,q:'',allSaved:false,fold:{},full:false,dirty:false,kitEdit:null,kitPart:'header',tq:'',leave:false,menu:'',target:'subject',jsonBad:false,
-    name:p.emailName||'',subject:slots.subject||'',preheader:slots.preheader||'',d:emlTake(emlFresh(p.design||(t&&t.design)||(t?emlFromLayout(t.layout):emlBlank())),slots)};
-  const m=document.createElement('div'); m.id='eml-dlg'; m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true'); m.setAttribute('aria-label','Email designer'); document.body.appendChild(m);
-  m._key=emlKey; document.addEventListener('keydown',m._key); emlRender(); }
-function emlClose(){ const m=document.getElementById('eml-dlg'); if(!m) return; document.removeEventListener('keydown',m._key); m.remove(); const done=EM&&EM.ctx.done; EM=null; if(done) done(); }
-function emlSnap(){ const E=EM; E.undo.push(JSON.stringify({d:E.d,subject:E.subject,preheader:E.preheader})); if(E.undo.length>60) E.undo.shift(); E.redo=[]; E.dirty=true; E.leave=false; }
-function emlStep(from,to){ const E=EM; if(!from.length) return; to.push(JSON.stringify({d:E.d,subject:E.subject,preheader:E.preheader})); Object.assign(E,JSON.parse(from.pop())); E.sel=''; E.dirty=true; emlRender(); }
-function emlSave(silent){ const E=EM, c=E.ctx.c, p=c.plans[E.ctx.pi]; p.slots=p.slots||{}; p.slots.subject=E.subject; p.slots.preheader=E.preheader;
-  const bound={}; E.d.rows.forEach(r=>r.cells.forEach(cl=>cl.forEach(b=>Object.entries(b.bind||{}).forEach(([k,s])=>{ if(!(s in bound)) bound[s]=b[k]||''; })))); Object.assign(p.slots,bound); p.text=p.slots.body||'';
-  p.design=emlClone(E.d); p.emailName=E.name; E.dirty=false; E.leave=false; if(!silent) toast('Email saved',`${E.name||'Untitled email'} — ${emlCount(E.d)} block${emlCount(E.d)===1?'':'s'}. It is the e-mail content of campaign ${c.id}.`,'ok'); emlRender(); }
+function emlMount(host,ctx){ const c=ctx.c, p=c.plans[ctx.pi]; p.slots=p.slots||{};
+  if(!EM||EM.p!==p||EM.d!==p.design) EM={p,tab:'email',mode:'design',code:'mjml',sel:'',undo:[],redo:[],dev:6,land:true,zoom:'fit',fallback:false,q:'',allSaved:false,fold:{},full:false,kitEdit:null,kitPart:'header',tq:'',menu:'',target:'subject',jsonBad:false,name:p.emailName||'',subject:p.slots.subject||'',preheader:p.slots.preheader||'',d:p.design};
+  EM.ctx=ctx; if(!emlMount.keys){ document.addEventListener('keydown',emlKey); emlMount.keys=true; } emlRender(); }
+/* the designer works on the campaign itself: every change is the campaign's content at once */
+function emlCommit(){ const E=EM; if(!E) return; const p=E.p; p.slots.subject=E.subject; p.slots.preheader=E.preheader; const bound={}; E.d.rows.forEach(r=>r.cells.forEach(cl=>cl.forEach(b=>Object.entries(b.bind||{}).forEach(([k,s])=>{ if(!(s in bound)) bound[s]=b[k]||''; })))); SLOT_DEFS.email.forEach(([k])=>{ if(!['subject','preheader'].includes(k)) p.slots[k]=bound[k]||''; }); p.text=p.slots.body||''; p.design=E.d; p.emailName=E.name; if(E.ctx.sync) E.ctx.sync(); }
+/* a campaign's e-mail starts from its words: a bound layout when it has text already, an empty canvas when it has none */
+function emlEnsure(p){ if(p.design) return p.design; const t=tplOf(p.content), s=p.slots||{}, has=['headline','lead','body','cta'].some(k=>String(s[k]||'').trim()); p.design=emlTake(emlFresh((t&&t.design)||(has?emlFromLayout((t||{}).layout||'hero'):emlBlank())),s); return p.design; }
+function emlSnap(){ const E=EM; E.undo.push(JSON.stringify({d:E.d,subject:E.subject,preheader:E.preheader})); if(E.undo.length>60) E.undo.shift(); E.redo=[]; }
+function emlStep(from,to){ const E=EM; if(!from.length) return; to.push(JSON.stringify({d:E.d,subject:E.subject,preheader:E.preheader})); Object.assign(E,JSON.parse(from.pop())); E.sel=''; emlRender(); }
 function emlSaveTpl(){ const E=EM, n=tplFor('email').length+1; let id=`TPL-EML-${n}`; while(tplOf(id)) id+='x'; const d=emlClone(E.d); d.rows.forEach(r=>r.cells.forEach(c=>c.forEach(b=>Object.keys(b.bind||{}).forEach(k=>{ b[k]=''; }))));
   TEMPLATES.push({id,ch:'email',name:(E.name||'Untitled email')+' — template',desc:'Designed in the email designer.',layout:'hero',status:'Active',updated:TODAY,by:DEMO_USERS.me,fixed:emlKit(d.kit)?['Brand kit header','Brand kit footer']:[],design:d,own:true});
   toast('Saved as template',`${id} — the design without its text. It is in the Templates tab and in the template list of every e-mail card.`,'ok'); emlRender(); }
-function emlUse(design){ const E=EM; emlSnap(); const d=emlFresh(design); const s=E.ctx.c.plans[E.ctx.pi].slots||{}; E.d=emlTake(d,s); E.sel=''; E.tab='email'; E.mode='design'; emlRender(); }
+function emlUse(design){ const E=EM; emlSnap(); const d=emlFresh(design); E.d=emlTake(d,E.p.slots||{}); E.sel=''; E.tab='email'; E.mode='design'; emlRender(); }
 function emlInsert(payload,at){ const E=EM, d=E.d, [kind,v]=payload.split(':'); let block=null;
   if(kind==='layout'){ emlSnap(); d.rows.splice(at?at.ri+1:d.rows.length,0,emlRow(v)); return emlRender(); }
   if(kind==='saved'){ const s=EML_SAVED.find(x=>x.id===v); if(!s) return; emlSnap(); if(s.kind==='row'){ const r=s.row?emlFresh({rows:[s.row]}).rows[0]:emlRow(s.layout); d.rows.splice(at?at.ri+1:d.rows.length,0,r); return emlRender(); } block=emlNew(s.block.type,emlClone(s.block)); }
@@ -5327,12 +5339,12 @@ function emlAct(act){ const E=EM, f=E.sel&&emlFind(E.sel); if(!f) return; emlSna
   if(act==='up'){ if(f.bi>0){ f.cell.splice(f.bi,1); f.cell.splice(f.bi-1,0,f.b); } else if(f.ri>0){ f.cell.splice(f.bi,1); E.d.rows[f.ri-1].cells[0].push(f.b); } }
   if(act==='down'){ if(f.bi<f.cell.length-1){ f.cell.splice(f.bi,1); f.cell.splice(f.bi+1,0,f.b); } else if(f.ri<E.d.rows.length-1){ f.cell.splice(f.bi,1); E.d.rows[f.ri+1].cells[0].unshift(f.b); } }
   emlRender(); }
-function emlKey(e){ const E=EM; if(!E||document.querySelector('.modal-bg:not([hidden])')) return; const t=e.target, typing=t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable), k=e.key.toLowerCase(), mod=e.ctrlKey||e.metaKey;
-  if(mod&&k==='s'){ e.preventDefault(); if(t&&t.blur) t.blur(); if(E.tab==='email') emlSave(); return; }
-  if(e.key==='Escape'){ if(typing){ t.blur(); return; } if(E.menu){ E.menu=''; return emlRender(); } if(E.sel){ E.sel=''; return emlRender(); } return emlBack(); }
+function emlKey(e){ const E=EM, host=document.getElementById('eml-dlg'); if(!E||!host||!host.offsetParent||document.querySelector('.modal-bg:not([hidden])')) return; const t=e.target, typing=t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable), k=e.key.toLowerCase(), mod=e.ctrlKey||e.metaKey;
+  if(mod&&k==='s'){ e.preventDefault(); if(t&&t.blur) t.blur(); toast('Saved with the campaign','The e-mail is part of the campaign draft — every change is kept as you make it.','ok'); return; }
+  if(e.key==='Escape'){ if(typing){ t.blur(); return; } if(E.menu){ E.menu=''; return emlRender(); } if(E.sel){ E.sel=''; return emlRender(); } if(E.full){ E.full=false; return emlRender(); } return; }
   if(typing||E.tab!=='email') return;
   if(mod&&k==='z'){ e.preventDefault(); emlStep(E.undo,E.redo); } else if(mod&&k==='y'){ e.preventDefault(); emlStep(E.redo,E.undo); } else if(mod&&k==='d'){ e.preventDefault(); emlAct('dup'); } else if(e.key==='Delete'){ emlAct('del'); } }
-function emlBack(){ const E=EM; if(E.kitEdit){ E.kitEdit=null; return emlRender(); } if(E.dirty&&!E.leave){ E.leave=true; return emlRender(); } emlClose(); }
+function emlBack(){ const E=EM; E.kitEdit=null; emlRender(); }
 const EML_PROPS={text:[['text','Text','area'],['size','Size (px)','num'],['color','Colour','color'],['align','Alignment','align'],['bold','Bold','check']],image:[['src','Image','upload'],['alt','Alt text','line'],['link','Link','line'],['w','Width (%)','num']],button:[['label','Label','line'],['url','Link','line'],['bg','Background','color'],['color','Text colour','color'],['align','Alignment','align']],divider:[['color','Colour','color']],spacer:[['h','Height (px)','num']],imgtext:[['title','Title','line'],['text','Text','area']],hero:[['title','Headline','line'],['text','Text','area'],['label','Button label','line'],['url','Button link','line'],['bg','Background','color'],['color','Text colour','color']],video:[['title','Title','line'],['url','Video link','line']],social:[['items','Networks, comma separated','line']],menu:[['items','Items, comma separated','line']],html:[['code','HTML','code']]};
 const emlBlockName=t=>(EML_BLOCKS.flatMap(g=>g[2]).find(x=>x[0]===t)||[t,t])[1];
 function emlField(v,[k,l,kind],attr,bind){ const a=`${attr}="${k}"`, lab=`<label>${l}${bind?` <span class="pill" title="This text is the campaign's ${bind} — also editable on the channel card">slot: ${bind}</span>`:''}</label>`;
@@ -5365,13 +5377,12 @@ function emlPvBar(scale){ const E=EM, dv=emlDevW(); return `<div class="emx-pvh"
 function emlPvHtml(){ const E=EM, dv=emlDevW(), d=E.fallback?Object.assign({},E.d,{font:'Arial'}):E.d; return `<div class="emx-pvb" id="emx-pvb"><div class="fr" id="emx-fr" style="width:${dv.w}px;min-height:${Math.min(dv.h,700)}px;background:${emlCol(E.d.bg,'#F3F4F6')}">${emlBodyHtml(d,{cust:CUSTOMERS[0],stack:dv.w<480})}</div></div>`; }
 function emlFit(){ const E=EM, b=document.getElementById('emx-pvb'), fr=document.getElementById('emx-fr'); if(!b||!fr) return; const dv=emlDevW(), z=E.zoom==='fit'?Math.min(1,(b.clientWidth-32)/dv.w):+E.zoom/100; fr.style.zoom=z; const s=document.getElementById('emx-scale'); if(s) s.textContent=Math.round(z*100); }
 function emlCodeText(){ const E=EM; return E.code==='json'?JSON.stringify(E.d,null,2):E.code==='mjml'?emlMjml(E.d):emlHtmlDoc(E.d); }
-function emlRender(){ const E=EM, m=document.getElementById('eml-dlg'); if(!E||!m) return; const c=E.ctx.c, sc=m.querySelector('.emx-mid'), keep=sc?sc.scrollTop:0, lk=m.querySelector('.emx-left'), keepL=lk?lk.scrollTop:0; m.classList.toggle('full',E.full);
+function emlRender(){ const E=EM, m=document.getElementById('eml-dlg'); if(!E||!m) return; emlCommit(); const c=E.ctx.c, sc=m.querySelector('.emx-mid'), keep=sc?sc.scrollTop:0, lk=m.querySelector('.emx-left'), keepL=lk?lk.scrollTop:0; m.className='inline'+(E.full?' full':'');
   const tabs=`<div class="emx-tabs" role="tablist">${[['email','Emails','mail'],['templates','Templates','grid'],['kit','Brand kit','kit']].map(([k,l,i])=>`<button role="tab" aria-selected="${E.tab===k}" class="${E.tab===k?'on':''}" data-etab="${k}">${emI(i)} ${l}</button>`).join('')}</div>`;
   let body='';
   if(E.tab==='email'){ const dv=EML_DEV.map((x,i)=>`${i===4||i===6?'<i></i>':''}<button class="${E.dev===i?'on':''}" data-dev="${i}" title="${x[0]} · ${x[1]} × ${x[2]} px" aria-label="${x[0]}">${emI(x[3])}</button>`).join('');
     const menu=E.menu==='import'?`<div class="emx-menu" style="left:300px"><button data-imp="html">Import HTML<small>A file becomes one Custom HTML block</small></button><button data-imp="json">Import JSON<small>A design exported from Code › JSON</small></button><button data-imp="mjml">Import MJML<small>Needs the rendering service</small></button><button data-imp="figma">Import from Figma<small>Needs a connected Figma account</small></button><input type="file" id="emx-file" hidden></div>`:E.menu==='param'?`<div class="emx-menu" style="left:${E.menuX||430}px">${PARAMS.map(x=>`<button data-param="${x}"><span class="mono">{{${x}}}</span></button>`).join('')}</div>`:'';
-    body=`<div class="emx-top"><button class="emx-back" id="emx-back" title="Back to the campaign" aria-label="Back to the campaign">${emI('back')}</button><input class="emx-name" id="emx-name" placeholder="Untitled email" aria-label="Email name" value="${esc(E.name)}"><div class="grow" style="flex:1"></div><button class="emx-btn" id="emx-link">${emI('link')} Link</button><button class="emx-btn" id="emx-savetpl">${emI('grid')} Save as template</button><button class="emx-btn pri" id="emx-save">${emI('save')} Save</button></div>
-      ${E.leave?`<div class="emx-leave" role="alert">You have changes that are not saved. <button class="emx-btn" id="emx-leave">Leave without saving</button><button class="emx-btn pri" id="emx-saveleave">Save and leave</button><button class="emx-btn" id="emx-stay">Stay</button></div>`:''}
+    body=`<div class="emx-top"><input class="emx-name" id="emx-name" placeholder="Untitled email" aria-label="Email name" value="${esc(E.name)}"><div class="grow" style="flex:1"></div><button class="emx-btn" id="emx-link">${emI('link')} Link</button><button class="emx-btn" id="emx-savetpl">${emI('grid')} Save as template</button></div>
       <div class="emx-meta"><div class="emx-f"><label><b style="font-weight:500">Subject <em>*</em></b><span id="emx-subn">${E.subject.length}/60</span></label><div class="emx-in"><input id="emx-subject" placeholder="Write a subject that gets opened" aria-label="Subject" value="${esc(E.subject)}"><button data-pmenu="subject" title="Insert parameter" aria-label="Insert parameter into the subject">{ }</button></div></div>
         <div class="emx-f"><label><b style="font-weight:500">Preheader</b><span id="emx-pren">${E.preheader.length}/100</span></label><div class="emx-in"><input id="emx-preheader" placeholder="Preview text shown after the subject" aria-label="Preheader" value="${esc(E.preheader)}"><button data-pmenu="preheader" title="Insert parameter" aria-label="Insert parameter into the preheader">{ }</button></div></div>
         <div class="emx-sender" title="How the email looks in the inbox"><span class="av">${emI('mail')}</span><div class="tx"><b>${esc((CH_DEFAULTS.email||['Sender'])[0])}</b><div id="emx-inbox"></div></div><small>now</small></div></div>
@@ -5393,18 +5404,18 @@ function emlRender(){ const E=EM, m=document.getElementById('eml-dlg'); if(!E||!
         <div class="emx-sec"><h5>Style</h5>${emlField(p.bg,['bg','Background','color'],'data-kp')}${emlField(p.align,['align','Alignment','align'],'data-kp')}</div></div></div>`; }
   else body=`<div class="emx-page"><div style="display:flex;gap:10px;align-items:center"><span class="emx-info">${emI('info')} Each Brand kit is a header and footer pair, for example one per language or brand. Every email uses one Brand kit.</span><div style="flex:1"></div><button class="emx-btn pri" id="emx-kitnew">+ New Brand kit</button></div>
       ${EML_KITS.map(k=>{ const n=tplFor('email').filter(t=>(t.design?t.design.kit:'BK-1')===k.id).length+EML_STARTERS.filter(s=>s.design.kit===k.id).length; return `<div class="emx-kit" data-kid="${k.id}"><div class="emx-kitpv"><div>${emlKitPv(k,'')}</div></div><div class="emx-kitf"><div style="flex:1"><b>${esc(k.name)}</b> ${k.dflt?'<span class="pill acc">● Default</span>':''}<br><small style="color:var(--ink-2)">Used in ${n} template${n===1?'':'s'}</small></div>${E.menu==='kit:'+k.id?`<div class="emx-menu" style="right:90px;top:auto;bottom:44px"><button data-kact="dflt">Set as default</button><button data-kact="dup">Duplicate</button><button data-kact="del">Delete</button></div>`:''}<button class="emx-ib" data-kmenu="${k.id}" aria-label="More actions for ${esc(k.name)}" title="More">${emI('dots')}</button><button class="emx-btn" data-kedit="${k.id}">${emI('pen')} Edit</button></div></div>`; }).join('')}</div>`;
-  m.innerHTML=`<div class="emx-crumb">Campaign › ${esc(c.id)} · ${esc(c.name||'Untitled campaign')} › Channel &amp; content › <b>Email</b></div><div class="emx-card">${tabs}${body}</div><div class="emx-keys"><span><kbd>Ctrl</kbd> + <kbd>S</kbd> Save</span><span><kbd>Ctrl</kbd> + <kbd>Z</kbd> / <kbd>Ctrl</kbd> + <kbd>Y</kbd> Undo / Redo</span><span><kbd>Ctrl</kbd> + <kbd>D</kbd> Duplicate</span><span><kbd>Del</kbd> Delete</span><span><kbd>Esc</kbd> Deselect</span></div>`;
+  m.innerHTML=`<div class="emx-card">${tabs}${body}</div><div class="emx-keys"><span><kbd>Ctrl</kbd> + <kbd>S</kbd> Save</span><span><kbd>Ctrl</kbd> + <kbd>Z</kbd> / <kbd>Ctrl</kbd> + <kbd>Y</kbd> Undo / Redo</span><span><kbd>Ctrl</kbd> + <kbd>D</kbd> Duplicate</span><span><kbd>Del</kbd> Delete</span><span><kbd>Esc</kbd> Deselect</span></div>`;
   emlBind(m); const sc2=m.querySelector('.emx-mid'); if(sc2) sc2.scrollTop=keep; const l2=m.querySelector('.emx-left'); if(l2) l2.scrollTop=keepL; }
 function emlKitPv(k,part){ return `${emlKitHtml(k,'header',part==='header')}<div class="emx-skel"><i class="big"></i><i></i><i></i><i class="s"></i><i class="b"></i><div style="text-align:center;font-size:11px;color:#4A4A60;margin-top:10px">Email content</div></div>${emlKitHtml(k,'footer',part==='footer')}`; }
-function emlInbox(){ const E=EM, el=document.getElementById('emx-inbox'); if(!el) return; const R=t=>resolveParams(esc(t),CUSTOMERS[0],false); el.innerHTML=`<b>${E.subject?R(E.subject):'(no subject)'}</b> — ${R(E.preheader)||'Preview text shown after the subject'}`; const a=document.getElementById('emx-subn'), b=document.getElementById('emx-pren'); if(a){ a.textContent=`${E.subject.length}/60`; a.style.color=E.subject.length>60?'var(--sec-ink)':''; } if(b){ b.textContent=`${E.preheader.length}/100`; b.style.color=E.preheader.length>100?'var(--sec-ink)':''; } }
-function emlPaint(){ const E=EM, m=document.getElementById('eml-dlg'); if(!m) return; const mid=m.querySelector('.emx-body>.emx-mid'); if(mid&&E.mode==='design'&&E.tab==='email'){ const k=mid.scrollTop; mid.innerHTML=emlCanvasHtml(); emlBindCanvas(m); mid.scrollTop=k; } const pv=document.getElementById('emx-pvb'); if(pv){ pv.outerHTML=emlPvHtml(); emlFit(); } }
+function emlInbox(){ const E=EM, el=document.getElementById('emx-inbox'); if(!el) return; if(E.p.slots.subject!==E.subject||E.p.slots.preheader!==E.preheader) emlCommit(); const R=t=>resolveParams(esc(t),CUSTOMERS[0],false); el.innerHTML=`<b>${E.subject?R(E.subject):'(no subject)'}</b> — ${R(E.preheader)||'Preview text shown after the subject'}`; const a=document.getElementById('emx-subn'), b=document.getElementById('emx-pren'); if(a){ a.textContent=`${E.subject.length}/60`; a.style.color=E.subject.length>60?'var(--sec-ink)':''; } if(b){ b.textContent=`${E.preheader.length}/100`; b.style.color=E.preheader.length>100?'var(--sec-ink)':''; } }
+function emlPaint(){ const E=EM, m=document.getElementById('eml-dlg'); if(!m) return; emlCommit(); const mid=m.querySelector('.emx-body>.emx-mid'); if(mid&&E.mode==='design'&&E.tab==='email'){ const k=mid.scrollTop; mid.innerHTML=emlCanvasHtml(); emlBindCanvas(m); mid.scrollTop=k; } const pv=document.getElementById('emx-pvb'); if(pv){ pv.outerHTML=emlPvHtml(); emlFit(); } }
 function emlBind(m){ const E=EM, q=s=>m.querySelector(s), qa=s=>m.querySelectorAll(s), on=(s,f)=>{ const el=q(s); if(el) el.onclick=f; };
   qa('[data-etab]').forEach(b=>b.onclick=()=>{ E.tab=b.dataset.etab; E.menu=''; E.kitEdit=null; emlRender(); });
-  on('#emx-back',emlBack); on('#emx-leave',emlClose); on('#emx-stay',()=>{ E.leave=false; emlRender(); }); on('#emx-saveleave',()=>{ emlSave(true); emlClose(); });
+  on('#emx-back',emlBack);
   if(E.tab==='email'){ emlInbox();
     const txt=(id,key)=>{ const el=q(id); if(!el) return; el.onfocus=()=>{ E.target=key; el._s=false; }; el.oninput=()=>{ if(!el._s){ emlSnap(); el._s=true; q('#emx-undo').disabled=false; } E[key]=el.value; emlInbox(); }; };
-    txt('#emx-subject','subject'); txt('#emx-preheader','preheader'); q('#emx-name').oninput=e=>{ E.name=e.target.value; E.dirty=true; };
-    on('#emx-save',()=>emlSave()); on('#emx-savetpl',emlSaveTpl); on('#emx-link',()=>toast('Preview link copied',`https://www.example.com/email/preview/${E.ctx.c.id} — anyone with the link sees the last saved version.`,'ok'));
+    txt('#emx-subject','subject'); txt('#emx-preheader','preheader'); q('#emx-name').oninput=e=>{ E.name=e.target.value; E.p.emailName=E.name; };
+    on('#emx-savetpl',emlSaveTpl); on('#emx-link',()=>toast('Preview link copied',`https://www.example.com/email/preview/${E.ctx.c.id} — anyone with the link sees the last saved version.`,'ok'));
     qa('[data-emode]').forEach(b=>b.onclick=()=>{ E.mode=b.dataset.emode; E.menu=''; emlRender(); }); qa('[data-ecode]').forEach(b=>b.onclick=()=>{ E.code=b.dataset.ecode; E.jsonBad=false; emlRender(); });
     on('#emx-import',()=>{ E.menu=E.menu==='import'?'':'import'; emlRender(); }); on('#emx-param',()=>{ E.menu=E.menu==='param'?'':'param'; E.menuX=430; emlRender(); });
     qa('[data-pmenu]').forEach(b=>b.onclick=()=>{ E.target=b.dataset.pmenu; E.menu='param'; E.menuX=b.dataset.pmenu==='subject'?120:430; emlRender(); });
@@ -5413,7 +5424,7 @@ function emlBind(m){ const E=EM, q=s=>m.querySelector(s), qa=s=>m.querySelectorA
       const f=q('#emx-file'); f.accept=k==='json'?'.json,application/json':'.html,.htm,text/html'; f.onchange=()=>{ const file=f.files[0]; if(!file) return; const rd=new FileReader(); rd.onload=()=>{ E.menu=''; if(k==='html'){ emlInsert('new:html'); const fb=emlFind(E.sel); if(fb){ fb.b.code=String(rd.result); } emlRender(); toast('HTML imported','The file is one Custom HTML block.','ok'); } else { try{ const d=JSON.parse(rd.result); if(!Array.isArray(d.rows)) throw 0; emlSnap(); E.d=emlFresh(Object.assign(emlBlank(),d)); E.sel=''; emlRender(); toast('JSON imported','The design was replaced.','ok'); }catch(_){ emlRender(); toast('This file is not a design','Import a JSON exported from Code › JSON.','bad'); } } }; rd.readAsText(file); }; f.click(); });
     on('#emx-undo',()=>emlStep(E.undo,E.redo)); on('#emx-redo',()=>emlStep(E.redo,E.undo));
     qa('[data-dev]').forEach(b=>b.onclick=()=>{ E.dev=+b.dataset.dev; E.land=E.dev>=6; emlRender(); }); on('#emx-rot',()=>{ E.land=!E.land; emlRender(); }); on('#emx-full',()=>{ E.full=!E.full; emlRender(); });
-    on('#emx-test',()=>{ emlSave(true); const c=E.ctx.c; emlClose(); tsOpen('campaign',c,'email'); });
+    on('#emx-test',()=>{ emlCommit(); tsOpen('campaign',E.ctx.c,'email'); });
     if(E.mode==='design'){ const sq=q('#emx-q'); sq.oninput=()=>{ E.q=sq.value; const l=q('.emx-left'); l.innerHTML=emlLeftHtml(); emlBindLeft(m); const n=q('#emx-q'); n.focus(); n.setSelectionRange(n.value.length,n.value.length); }; emlBindLeft(m); emlBindCanvas(m); emlBindPanel(m); }
     else { const fb=q('#emx-fb'); if(fb) fb.onchange=()=>{ E.fallback=fb.checked; emlPaint(); }; const z=q('#emx-zoom'); if(z) z.onchange=()=>{ E.zoom=z.value; emlFit(); }; emlFit();
       const ta=q('#emx-codeta'); if(ta){ const ln=()=>{ const n=ta.value.split('\n').length; q('#emx-ln').textContent=Array.from({length:n},(_,i)=>i+1).join('\n'); ta.style.height='auto'; ta.style.height=ta.scrollHeight+'px'; }; ta.value=emlCodeText(); ln(); ta.oninput=()=>{ ln(); const v=q('#emx-valid'); try{ const d=JSON.parse(ta.value); if(!d||!Array.isArray(d.rows)||d.rows.some(r=>!EML_LAYOUTS.some(l=>l[0]===r.layout)||!Array.isArray(r.cells))) throw 0; if(!ta._s){ emlSnap(); ta._s=true; } E.d=Object.assign(emlBlank(),d); E.jsonBad=false; emlPaint(); }catch(_){ E.jsonBad=true; } v.classList.toggle('bad',E.jsonBad); v.lastElementChild.textContent=E.jsonBad?'Invalid':'Valid'; }; } } }
@@ -5431,7 +5442,7 @@ function emlBind(m){ const E=EM, q=s=>m.querySelector(s), qa=s=>m.querySelectorA
 function emlBindLeft(m){ const E=EM; m.querySelectorAll('.emx-left [data-add]').forEach(b=>{ b.ondragstart=e=>{ e.dataTransfer.setData('text/plain',b.dataset.add); e.dataTransfer.effectAllowed='copy'; }; b.onclick=()=>{ const f=E.sel&&emlFind(E.sel); emlInsert(b.dataset.add,f?{ri:f.ri,ci:f.ci,bi:f.bi+1}:null); }; });
   m.querySelectorAll('[data-fold]').forEach(b=>b.onclick=()=>{ E.fold[b.dataset.fold]=!E.fold[b.dataset.fold]; emlRender(); }); const fa=m.querySelector('#emx-foldall'); if(fa) fa.onclick=()=>{ const ks=['saved','lay','basic','rich'], all=ks.every(k=>E.fold[k]); ks.forEach(k=>{ E.fold[k]=!all; }); emlRender(); };
   const as=m.querySelector('#emx-allsaved'); if(as) as.onclick=()=>{ E.allSaved=!E.allSaved; emlRender(); }; }
-function emlBindCanvas(m){ const E=EM, cv=m.querySelector('#emx-canvas'); if(!cv) return; const ch=m.querySelector('#emx-choose'); if(ch) ch.onclick=()=>{ E.tab='templates'; emlRender(); }; const fg=m.querySelector('#emx-figma'); if(fg) fg.onclick=()=>toast('Import from Figma','Connect a Figma account in Parameters to bring a frame in as an email.');
+function emlBindCanvas(m){ const E=EM, cv=m.querySelector('#emx-canvas'); if(!cv) return; { const mid=cv.parentElement, w=parseFloat(cv.style.width)||600; if(mid.clientWidth) cv.style.zoom=Math.min(1,(mid.clientWidth-40)/w); } const ch=m.querySelector('#emx-choose'); if(ch) ch.onclick=()=>{ E.tab='templates'; emlRender(); }; const fg=m.querySelector('#emx-figma'); if(fg) fg.onclick=()=>toast('Import from Figma','Connect a Figma account in Parameters to bring a frame in as an email.');
   cv.onclick=e=>{ const act=e.target.closest('[data-bact]'); if(act) return emlAct(act.dataset.bact); const rd=e.target.closest('[data-rdel]'); if(rd){ emlSnap(); E.d.rows.splice(+rd.dataset.rdel,1); E.sel=''; return emlRender(); } if(e.target.closest('[contenteditable],button')) return; const b=e.target.closest('[data-b]'); const id=b?b.dataset.b:''; if(id!==E.sel){ E.sel=id; E.target=id?'block':E.target; emlRender(); } };
   cv.ondblclick=e=>{ const el=e.target.closest('[data-edit]'), b=e.target.closest('[data-b]'); if(!el||!b) return; const f=emlFind(b.dataset.b); if(!f) return; el.textContent=f.b[el.dataset.edit]||''; el.contentEditable='plaintext-only'; if(el.contentEditable!=='plaintext-only') el.contentEditable='true'; el.style.whiteSpace='pre-wrap'; el.focus(); const r=document.createRange(); r.selectNodeContents(el); const s=getSelection(); s.removeAllRanges(); s.addRange(r);
     el.onblur=()=>{ const v=el.innerText.replace(/\n$/,''); if(v!==(f.b[el.dataset.edit]||'')){ emlSnap(); f.b[el.dataset.edit]=v; } emlRender(); }; };

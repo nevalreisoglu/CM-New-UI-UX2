@@ -168,10 +168,11 @@ Step by step:
 4. **Channel & content** — one content block per channel, written into the
    slots of a chosen template, with a live render (phone frame for SMS/push,
    mail frame for e-mail). A/B and dynamic content are two independent
-   switches. Content can be copied from another campaign. The e-mail card
-   also opens the **email designer** — the current ECM's block editor with
-   Design, Code and Preview, a template gallery and Brand kits (header and
-   footer); its text blocks are the same slots the card shows. The **Order**
+   switches. Content can be copied from another campaign. With several
+   channels each one has its own **tab**. The e-mail tab is the **email
+   designer** itself — the current ECM's block editor with Design, Code and
+   Preview, a template gallery and Brand kits (header and footer) — working
+   directly on the campaign, with no separate window or Save. The **Order**
    channel is the exception: it is an *action*, not a message — its card asks
    for a product and a discount instead of content, and the order is placed on
    the campaign's schedule.

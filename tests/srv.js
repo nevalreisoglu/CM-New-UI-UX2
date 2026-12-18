@@ -105,6 +105,7 @@ const S = '#srv-card ';
   await p.evaluate(() => { campStep = 3; renderCampaigns(); });
   await p.selectOption('[data-pk="survey"][data-pi="0"]', made.id);
   check(await p.locator('.srv-param[data-pi="0"]').count() === 1, 'SMS: the {{SURVEY_LINK}} chip appears');
+  await p.click('#camp-chtabs [data-chtab]:nth-child(2)'); // each channel's content is its own tab
   await p.selectOption('[data-pk="survey"][data-pi="1"]', made.id);
   check(await p.locator('#pv-1 .srv-form').count() === 1, 'In-App: the questions render inside the card');
   await p.screenshot({ path: path.join(SHOTS, 'srv-attach.png'), fullPage: true });

@@ -2,6 +2,9 @@
 
 Version numbers follow the published artifact versions.
 
+## v81 — 18 Dec 2026
+**Content per channel in tabs; the e-mail is designed in the step** (decisions C40, E2). *Channel & content* shows one channel at a time, with a tab per channel and a ready dot. The email designer is the e-mail tab itself: no separate window, no Save of its own, no slot form — every change is the campaign's content at once. A new e-mail starts on an empty canvas.
+
 ## v80 — 18 Dec 2026
 **Templates page removed** (decision T6). Templates are created (**+ New template**) and changed (**Edit** beside the list) in a campaign's Channel & content step; the menu entry, the page and the admin-tour step are gone.
 

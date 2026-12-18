@@ -58,9 +58,10 @@ Olgay Bey, then the customer.
 - **Templates vs content**: `SLOT_DEFS` / `TEMPLATES` define the *design* (slot structure per channel; created with
   `tplDlg` from *+ New template* in Channel & content and *Edit* beside the list, T4, T6). `CONTENT_ITEMS` and the per-delivery slot values are the
   *text*. `tplFor` / `slotsFor` / `planPreviewHtml` bind them.
-- **Email designer** (`emlOpen`, `#eml-dlg`, state `EM`, classes `emx-*`, E1): opened from the e-mail card of Channel & content
-  (`[data-emldes]`); a saved design is `plan.design` (rows › cells › blocks, `emlBodyHtml` renders it everywhere); a block's `bind`
-  ties a text to a slot. `EML_KITS` are Brand kits, `EML_STARTERS` the starter templates. No Email menu entry.
+- **Channel & content is tabbed** (C40): one `[data-chpanel]` per channel, `#camp-chtabs [data-chtab]` switches (`c.chTab`); inactive panels are hidden, not removed.
+- **Email designer** (`emlMount`, `#eml-dlg`, state `EM`, classes `emx-*`, E1/E2): mounted inside the e-mail tab, live on the draft
+  (`emlCommit` writes `plan.design` and the slots on every change; no Save of its own). `plan.design` is rows › cells › blocks,
+  `emlBodyHtml` renders it everywhere; a block's `bind` ties a text to a slot. `EML_KITS` are Brand kits, `EML_STARTERS` the starters.
 - **Segments** live inside segment groups (created in Segments › Groups, `segGroupDlg`, S6); the query builder nests
   groups with NOT / AND / OR (`isGrp`, `evalGroup`, paths like `1.0` in `data-i`, S5); the create screen is a workbench
   (`#segsplit`) with live result charts (`renderSegInsight()`). There is no

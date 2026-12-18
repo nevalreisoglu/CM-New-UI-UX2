@@ -2,19 +2,18 @@
 const { test, expect } = require('./fixtures');
 
 /**
- * Email designer (decision E1): the e-mail content editor of the current ECM, opened from the
- * e-mail card of a campaign's Channel & content step. Blocks on a canvas, Design / Code /
+ * Email designer (decision E1): the e-mail content editor of the current ECM, built into the
+ * e-mail tab of a campaign's Channel & content step; every change is the campaign's content at once. Blocks on a canvas, Design / Code /
  * Preview, a template gallery and Brand kits.
  */
 async function openDesigner(app) {
   await app.locator('.nav button[data-view="campaigns"]').click();
   await app.evaluate(() => { campOpen('2004'); campStep = 3; renderCampDetail(document.getElementById('camp-card')); });
-  await app.locator('#camp-card [data-emldes]').first().click();
   await expect(app.locator('#eml-dlg')).toBeVisible();
 }
 
 test.describe('email designer', () => {
-  test('opens from the campaign with the campaign\'s words on the canvas', async ({ app }) => {
+  test('sits in the Channel & content step with the campaign\'s words on the canvas', async ({ app }) => {
     await openDesigner(app);
     const dlg = app.locator('#eml-dlg');
     await expect(dlg.locator('.emx-tabs')).toContainText('Emails');
@@ -28,7 +27,7 @@ test.describe('email designer', () => {
     for (const g of ['Saved blocks', 'Layouts', 'Basic', 'Rich content']) await expect(dlg.locator('.emx-left')).toContainText(g, { ignoreCase: true });
   });
 
-  test('blocks are added, edited, undone; Save writes them to the campaign', async ({ app }) => {
+  test('blocks are added, edited, undone; the campaign follows at once', async ({ app }) => {
     await openDesigner(app);
     const dlg = app.locator('#eml-dlg');
     const before = await dlg.locator('#emx-canvas [data-b]').count();
@@ -44,12 +43,10 @@ test.describe('email designer', () => {
     // a bound block is the campaign's slot
     await dlg.locator('#emx-canvas [data-b]').first().click();
     await dlg.locator('#emx-right [data-bp="title"]').fill('5G, on us for a month');
-    await dlg.locator('#emx-save').click();
-    await dlg.locator('#emx-back').click();
-    await expect(dlg).toBeHidden();
-    await expect(app.locator('#camp-card [data-slot="headline"][data-v="A"]').first()).toHaveValue('5G, on us for a month');
-    await expect(app.locator('#camp-card')).toContainText('Designed here');
-    await expect(app.locator('#pv-0')).toContainText('See you on 5G.');
+    // no Save: the design is the campaign's content at once — Send test shows it
+    expect(await app.evaluate(() => campDraft.plans[0].slots.headline)).toBe('5G, on us for a month');
+    await dlg.locator('#emx-test').click();
+    await expect(app.locator('#ts-modal .ts-surf[data-surf="email"]')).toContainText('See you on 5G.');
   });
 
   test('Code and Preview show the same design', async ({ app }) => {
@@ -88,11 +85,28 @@ test.describe('email designer', () => {
     await expect(dlg.locator('#emx-kitpv')).toContainText('DEMO PREPAID');
     await dlg.locator('#emx-kitsave').click();
     await expect(dlg.locator('.emx-kit')).toHaveCount(2);
-    // leaving with unsaved changes asks first
-    await dlg.locator('[data-etab="email"]').click();
-    await dlg.locator('#emx-back').click();
-    await expect(dlg.locator('.emx-leave')).toBeVisible();
-    await dlg.locator('#emx-leave').click();
-    await expect(dlg).toBeHidden();
+  });
+
+  test('each channel has its own tab; a new e-mail starts empty and needs a subject and a design', async ({ app }) => {
+    await app.locator('.nav button[data-view="campaigns"]').click();
+    await app.locator('#camp-new').click();
+    await app.locator('#cc-name').fill('Tabbed content');
+    await app.locator('#cc-start').click();
+    await app.locator('#camp-card [data-ch="sms"]').click();
+    await app.locator('#camp-card [data-ch="email"]').click();
+    await app.evaluate(() => { campStep = 3; renderCampaigns(); });
+    const tabs = app.locator('#camp-chtabs [data-chtab]');
+    await expect(tabs).toHaveText(['SMS', 'Email']);
+    await expect(app.locator('[data-chpanel="sms"]')).toBeVisible();
+    await expect(app.locator('[data-chpanel="email"]')).toBeHidden();
+    await tabs.nth(1).click();
+    await expect(app.locator('[data-chpanel="sms"]')).toBeHidden();
+    const dlg = app.locator('#eml-dlg');
+    await expect(dlg.locator('#emx-canvas')).toContainText('Your email is empty');
+    await expect(tabs.nth(1)).not.toHaveClass(/ok/);
+    await dlg.locator('#emx-subject').fill('Hello {{FIRST_NAME}}');
+    await dlg.locator('.emx-left [data-add="new:text"]').click();
+    await expect(tabs.nth(1)).toHaveClass(/ok/);
+    await expect(app.locator('[data-chpanel="email"] .card-h .pill')).toHaveText('content ready');
   });
 });
