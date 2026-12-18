@@ -24,8 +24,8 @@ tooltips, so nothing becomes unidentifiable.
 
 | Role | Sees |
 | --- | --- |
-| Marketer | Dashboard, Getting started, Program, Campaign, Journey Builder, Segments, Surveys, Reports, Operation analysis, Journey Monitor |
-| Approver | Dashboard, Getting started, Program, Campaign, Journey Builder, Reports, Operation analysis, Journey Monitor — no Segments or Surveys — plus the approve / activate and pause / resume actions |
+| Marketer | Dashboard, Getting started, Program, Campaign, Journey Builder, Segments, Reports, Operation analysis, Journey Monitor |
+| Approver | Dashboard, Getting started, Program, Campaign, Journey Builder, Reports, Operation analysis, Journey Monitor — no Segments — plus the approve / activate and pause / resume actions |
 | Admin | Everything the marketer sees, plus Datamart, Parameters and Release & licences |
 | CMO / Executive | Dashboard, Getting started, Program, Reports, Journey Monitor |
 
@@ -595,47 +595,56 @@ another), **Save & close** or **Cancel**.
 
 ## Surveys
 
-**Surveys** in the menu (Audience & content). Feedback surveys — NPS, ratings,
-choice and text questions — that go out as content inside a campaign or journey
-message. There is no survey campaign: you attach a survey to a channel.
-
-The page has two tabs: **Surveys** (cards or a list, with search and filters)
-and **Templates** (ready-made surveys by use case, plus the ones you save).
+Feedback surveys — NPS, ratings, choice and text questions — go out as content
+inside a campaign or journey message. There is no Surveys page and no survey
+campaign flow: you create a survey where you attach it.
 
 ### Create a survey
 
-1. **New survey**.
-2. Pick **Start from scratch** or the template closest to what you want to
+- **Campaign** → step **Channel & content** → on the channel's tab, **+ New
+  survey** beside *Attach survey*.
+- **Journey** → click a message step → **More options** → **New survey** under
+  *Survey*.
+
+The survey opens as a page of that campaign or journey, with **‹ Back**,
+**Cancel** and **Add to campaign** (or **Add to journey**) at the top.
+
+1. Pick **Start from scratch** or the template closest to what you want to
    ask; the use-case chips narrow the templates. Give it a **name** and create.
-3. The editor opens on **Content**. On the left are the **pages** of the survey
+2. The editor opens on **Content**. On the left are the **pages** of the survey
    and the **Thank-you page**; **Add page** adds one. Under them, **Add
    blocks**: page content (image, heading, text, button, divider, spacer) and
    questions — **Single choice**, **Multiple choice**, **Dropdown**, **Short
    answer**, **Long answer**, **Rating**, **NPS** and **Matrix**.
-4. Click a block on the page to edit it on the right: its text, its options,
+3. Click a block on the page to edit it on the right: its text, its options,
    whether an answer is required, its look, and its **Display logic** — show it
    always, or only when an earlier answer matches.
-5. **Style** sets the survey's colours, fonts, progress bar and numbering;
+4. **Style** sets the survey's colours, fonts, progress bar and numbering;
    **Settings** holds the name, who can answer (a personal link per contact, or
    anyone with the link), one response per contact, and link tracking.
-6. **Preview** shows the survey as a respondent sees it, page by page, and lets
+5. **Preview** shows the survey as a respondent sees it, page by page, and lets
    you answer it. **Copy link** copies the survey address.
-7. **Save**. **Save as template** keeps the survey as a template of your own.
+6. **Save**. **Save as template** keeps the survey as a template of your own.
 
-A survey used by an active campaign says so at the top: saved changes reach
-respondents right away.
+7. **Add to campaign** / **Add to journey** saves the survey, attaches it and
+   takes you back to the step. **Cancel** or **‹ Back** returns without
+   attaching.
+
+**Edit**, beside a chosen survey, opens it the same way. A survey attached in
+several places changes in all of them, and a survey used by an active campaign
+says so at the top: saved changes reach respondents right away.
 
 ### Attach it to a campaign or a journey
 
 - **Campaign** → step **Channel & content** → on the channel card, **Attach
-  survey** and pick it.
+  survey** and pick an existing one (or create one, as above).
   - **SMS, e-mail, push**: a `{{SURVEY_LINK}}` chip appears with the other
     placeholders. Click in the text where the link should go, then click the
     chip. The preview prints a personal link; the card reminds you if the link
     is not in the text yet.
   - **In-App, Web Self Care, Chatbot**: nothing to insert — the questions
     render inside the card, under your content.
-- **Journey** → click a **Delivery** step → **Attach survey**. The same rule:
+- **Journey** → click a message step → **More options** → **Survey**. The same rule:
   a link placeholder for sending channels, in the card for self care and chat.
 
 ### Read the results

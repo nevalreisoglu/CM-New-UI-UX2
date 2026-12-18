@@ -8,7 +8,6 @@ const PAGES = [
   ['Campaign', 'view-campaigns'],
   ['Journey Builder', 'view-journeys', 'Device back in stock'],
   ['Segments', 'view-segmentation'],
-  ['Surveys', 'view-surveys'],
   ['Reports', 'view-reports'],
   // the open tab follows the page name in the breadcrumb
   ['Operation analysis', 'view-opsan', 'Deliveries'],
@@ -63,6 +62,8 @@ test.describe('navigation', () => {
     }
     await app.locator('#par-subnav button[data-sec="chan"]').click();
     await expect(app.locator('#par-ch-table')).not.toContainText('Decision API');
+    // No Surveys page either: a survey is created where it is attached (SV8).
+    await expect(app.locator('.nav button[data-view="surveys"]')).toHaveCount(0);
     // No Templates page: templates are created and edited inside the campaign (T6).
     await expect(app.locator('.nav button[data-view="templates"]')).toHaveCount(0);
   });

@@ -16,7 +16,7 @@ const SHOTS = path.join(__dirname, 'shots');
 const AA = 4.5, AA_LARGE = 3.0;
 
 const VIEWS = ['dashboard', 'start', 'programs', 'campaigns', 'journeys', 'monitor',
-  'segmentation', 'surveys', 'reports', 'opsan', 'datamart', 'parameters', 'about'];
+  'segmentation', 'reports', 'opsan', 'datamart', 'parameters', 'about'];
 
 const probe = () => {
   const lum = (rgb) => {
@@ -143,7 +143,7 @@ const probe = () => {
     ['ops-empty', async () => { await page.keyboard.press('Escape'); await page.evaluate(() => { opsScope.camp = '436'; renderOpsan(); }); }],
     ['ops-surveys', async () => { await page.keyboard.press('Escape'); await page.click('#ops-reset'); await page.click('[data-opt="srv"]'); }],
     ['ops-survey-response', async () => { await page.click('#ops-grid tbody tr[data-oid]'); await page.waitForTimeout(250); }],
-    ['survey-editor', async () => { await page.keyboard.press('Escape'); await page.click('.nav button[data-view="surveys"]'); await page.evaluate(() => SRVX.open('SRV-01')); }],
+    ['survey-editor', async () => { await page.keyboard.press('Escape'); await page.evaluate(() => showView('surveys')); await page.evaluate(() => SRVX.open('SRV-01')); }],
     ['survey-results', async () => { await page.click('#srv-card [data-act="tab"][data-v="results"]'); }],
     ['survey-style', async () => { await page.click('#srv-card [data-act="tab"][data-v="style"]'); }],
     ['survey-settings', async () => { await page.click('#srv-card [data-act="tab"][data-v="settings"]'); }],
@@ -153,6 +153,9 @@ const probe = () => {
     ['survey-preview', async () => { await page.click('#srv-card [data-act="crcancel"]'); await page.click('#srv-card [data-act="svprev"]'); }],
     ['survey-preview-closed', async () => { await page.click('#srv-card #sx-modal [data-act="close"]'); }],
     ['survey-attach-pull', async () => { await page.click('.nav button[data-view="campaigns"]'); await page.click('#camp-new'); await page.fill('#cc-name', 'Audit'); await page.click('#cc-start'); await page.evaluate(() => { campDraft.channels = ['wsc']; syncPlans(campDraft); campDraft.plans[0].survey = 'SRV-02'; campStep = 3; renderCampaigns(); }); }],
+    ['survey-from-campaign', async () => { await page.click('[data-srvnew]'); }],
+    ['survey-from-campaign-editor', async () => { await page.click('#srv-card [data-act="crsel"] >> nth=0'); await page.fill('#srv-card #cr-n', 'Audit survey'); await page.click('#srv-card [data-act="crgo"]'); }],
+    ['survey-added', async () => { await page.click('#srvx-add'); }],
     ['dashboard-executive', async () => { await page.selectOption('#role-sel', 'cmo'); await page.click('.nav button[data-view="dashboard"]'); }],
     ['dashboard-marketer', async () => { await page.selectOption('#role-sel', 'marketer'); await page.click('.nav button[data-view="dashboard"]'); await page.click('#db-card .db-hd .tile[data-dbc]'); }],
     ['journey-list', async () => { await page.keyboard.press('Escape'); await page.selectOption('#role-sel', 'admin'); await page.click('.nav button[data-view="journeys"]'); await page.click('#jbx-host #bBack'); }],

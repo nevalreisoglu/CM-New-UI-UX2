@@ -41,7 +41,7 @@ const S = '#srv-card ';
   const p = await open(browser);
 
   // ---- list and templates
-  await p.click('.nav button[data-view="surveys"]');
+  await p.evaluate(() => showView('surveys'));
   await p.waitForSelector(S + '[data-act="newsv"]');
   const n0 = await p.evaluate(() => SURVEYS.length);
   check(n0 === 10, `the app reads ${n0} surveys from the module (10 seeded)`);
@@ -110,7 +110,7 @@ const S = '#srv-card ';
   check(await p.locator('#pv-1 .srv-form').count() === 1, 'In-App: the questions render inside the card');
   await p.screenshot({ path: path.join(SHOTS, 'srv-attach.png'), fullPage: true });
   await p.click('#camp-saveclose');
-  await p.click('.nav button[data-view="surveys"]');
+  await p.evaluate(() => showView('surveys'));
   const used = await p.evaluate((id) => { const st = SRVX.state(); const it = st.S.items.find((i) => i.name === 'Store visit feedback'); return it.campaigns.map((c) => c.name).join(); }, made.id);
   check(used.includes('Survey carrier'), `the survey lists the campaign that carries it (${used})`);
 
@@ -121,6 +121,42 @@ const S = '#srv-card ';
   check(await p.locator('#ops-card .ops-srv').count() > 0, 'Operation analysis › Surveys renders the seeded survey');
   await p.click('#ops-srvopen');
   check((await p.textContent(S + '#sx-app')).includes('Renewal NPS'), 'Open survey lands on the survey in the module');
+
+  check(await p.locator('#srvx-back').isVisible() && await p.locator('#srvx-add').count() === 0, 'it opens with a way back to Operation analysis and nothing to add');
+  await p.click('#srvx-back');
+  check(await p.evaluate(() => curView) === 'opsan', 'Back returns to Operation analysis');
+
+  // ---- no Surveys page (SV8): a survey is created from the campaign channel and added to it
+  check(await p.locator('.nav button[data-view="surveys"]').count() === 0, 'the menu has no Surveys entry');
+  await p.click('.nav button[data-view="campaigns"]');
+  await p.evaluate(() => { campOpen('2004'); campStep = 3; renderCampaigns(); });
+  await p.click('[data-srvnew]');
+  check(await p.evaluate(() => curView) === 'surveys' && /Create survey/.test(await p.textContent('#srvx-top')), '+ New survey opens the survey creation, with Add to campaign');
+  check(/Campaign.*Survey/s.test(await p.textContent('#crumb')) && await p.locator('.nav button[data-view="campaigns"].active').count() === 1, 'the breadcrumb and the menu stay on Campaign');
+  await p.click('#srvx-add');
+  check(await p.evaluate(() => curView) === 'surveys', 'Add is refused while there is no survey yet');
+  await p.click(S + '[data-act="crsel"] >> nth=0');
+  await p.fill(S + '#cr-n', 'Upgrade follow-up');
+  await p.click(S + '[data-act="crgo"]');
+  await p.screenshot({ path: path.join(SHOTS, 'srv-from-campaign.png') });
+  await p.click('#srvx-add');
+  const att = await p.evaluate(() => ({ v: curView, step: campStep, name: (srvById(campDraft.plans.find((x) => x.survey).survey) || {}).name }));
+  check(att.v === 'campaigns' && att.step === 3 && att.name === 'Upgrade follow-up', `Add to campaign attaches it and returns to the step (${JSON.stringify(att)})`);
+  await p.click('[data-srvedit]');
+  check(/Edit survey/.test(await p.textContent('#srvx-top')) && (await p.textContent(S + '#sx-app')).includes('Upgrade follow-up'), 'Edit opens the attached survey');
+  await p.click('#srvx-cancel');
+  check(await p.evaluate(() => curView) === 'campaigns', 'Cancel returns to the campaign');
+  // ---- and from a journey Delivery step
+  await p.click('.nav button[data-view="journeys"]');
+  const sid = await p.evaluate(() => { const s = JBX.cur().steps.find((x) => x.type === 'delivery'); JBX.select(s.id); return s.id; });
+  await p.evaluate(() => JBX.root.querySelectorAll('details').forEach((d) => { d.open = true; }));
+  await p.click('#jbx-host [data-sv="new"]');
+  await p.click(S + '[data-act="crsel"] >> nth=0');
+  await p.fill(S + '#cr-n', 'Journey feedback');
+  await p.click(S + '[data-act="crgo"]');
+  await p.click('#srvx-add');
+  const js = await p.evaluate((i) => ({ v: curView, name: (srvById(JBX.cur().steps.find((x) => x.id === i).delivery.surveyId) || {}).name }), sid);
+  check(js.v === 'journeys' && js.name === 'Journey feedback', `Add to journey attaches it to the Delivery step (${JSON.stringify(js)})`);
 
   // ---- nothing is kept in browser storage, and no real name is on the page
   check(await p.evaluate(() => Object.keys(localStorage).every((k) => !/survey/i.test(k))), 'the module keeps nothing in browser storage');
