@@ -2,6 +2,12 @@
 
 Version numbers follow the published artifact versions.
 
+## v85 — 21 Dec 2026
+**Calculate in place; offer selection as in the current ECM** (decisions C41, C42).
+- **Targeting**: *Calculate* shows its result inside the Target audience box — customers reached, when it was calculated, the send order and the arithmetic (included, removed by your excludes, removed by global exclusion lists) — instead of a toast. A changed target marks the result as out of date.
+- **Offer**: manual selection is the current ECM's screen — *Campaign Offers* with a counter and **Done**, **Search & Select** (brand, category, search, a tick per offer-and-benefit row, select-all) and **Paste IDs**; Done shows the ranked list with ↑, Remove and **Edit selection**.
+- Tests: two new specs in `campaign.spec.js` (the old benefit spec is replaced); the brand audit adds both states.
+
 ## v84 — 18 Dec 2026
 **No Surveys page** (decision SV8). The Surveys menu entry is removed. **+ New survey** and **Edit** beside *Attach survey* in a campaign's Channel & content step, and under *Survey* on a journey Delivery step, open the survey editor as a page of that campaign or journey, with **Add to campaign** / **Add to journey**, Cancel and a way back. *Open survey ›* in Operation analysis opens the same page. Tests: `tests/srv.js` covers the new flow; the navigation spec and the brand audit follow.
 

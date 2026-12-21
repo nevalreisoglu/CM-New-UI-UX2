@@ -55,6 +55,8 @@ Olgay Bey, then the customer.
   Readiness is "ready to submit" (six items, five when the type makes the offer or the target optional); approval is a state
   (`campApproval`), not an item. Rules and Schedule need an explicit choice (`rulesMode`,
   `sched.trigger`), never a default. There is no readiness side panel.
+- **Offer step** (C42): manual selection is a table of offer × benefit rows (`ofCatalog`, `ofManualHtml`, `ofBind`, `#of-table`, `[data-ofrow]`);
+  `c.offerRows` is the ticked rows in rank order and `c.offers` follows it (`ofSync`). Targeting's Calculate writes its result into `#tg-result` (C41), never a toast.
 - **Templates vs content**: `SLOT_DEFS` / `TEMPLATES` define the *design* (slot structure per channel; created with
   `tplDlg` from *+ New template* in Channel & content and *Edit* beside the list, T4, T6). `CONTENT_ITEMS` and the per-delivery slot values are the
   *text*. `tplFor` / `slotsFor` / `planPreviewHtml` bind them.

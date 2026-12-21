@@ -157,10 +157,13 @@ Step by step:
 2. **Targeting** — two columns: available segments on the left, the target on
    the right, with a live count of customers and of the segments you included
    and excluded; the global exclusion lists are a separate quiet line, since
-   the marketer did not add them. Exclusions are channel-scoped.
-3. **Offer / NBO** — name offers, or hand the choice to Next Best Offer.
-   Each offer shows its **benefit** — the discount, bonus or gift defined on
-   the offer; there is no separate benefit catalogue. An optional promo code, for
+   the marketer did not add them. Exclusions are channel-scoped. **Calculate**
+   shows its result in the same box, with the arithmetic behind the number.
+3. **Offer / NBO** — pick offers, or hand the choice to Next Best Offer.
+   Manual selection is the current ECM's screen: a table of offers with their
+   **benefit** (the discount, bonus or gift defined on the offer), filtered by
+   brand, category and search or filled by pasting IDs, ticked row by row;
+   **Done** shows the ranked list. An optional promo code, for
    manually chosen offers only: a switch, then Personal (a pool of unique
    codes), Generic (one code, with a usage limit and the quantity this campaign may use) or Hybrid, picked from
    defined codes rather than typed.

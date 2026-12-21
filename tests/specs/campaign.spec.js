@@ -306,14 +306,48 @@ test.describe('campaign creation screen', () => {
     expect(await app.evaluate(() => promoMissing(campDraft))).toBe('');
   });
 
-  test('the Offer step shows each offer\'s benefit (C32)', async ({ app }) => {
+  test('offers are ticked in a table of offers and benefits (C42)', async ({ app }) => {
     await openNewCampaign(app);
     await app.evaluate(() => { campStep = 2; renderCampaigns(); });
     const manual = app.locator('#camp-card [data-strat="Manual"]');
     if (await manual.count()) await manual.click();
-    await app.locator('#of-add').click();
-    await expect(app.locator('#camp-card th', { hasText: 'Benefit' })).toBeVisible();
-    await expect(app.locator('#camp-card td[data-benefit]')).toHaveText('+10% top-up bonus · 7 days');
+    await expect(app.locator('#of-count')).toHaveText('0 offers - 0 benefits (max 100)');
+    // search narrows the rows; select-all ticks what is shown
+    await app.locator('#of-q').fill('top-up');
+    await expect(app.locator('#of-table tr[data-ofkey]:not([hidden])')).toHaveCount(2);
+    await app.locator('#of-all').check();
+    await expect(app.locator('#of-count')).toHaveText('1 offer - 2 benefits (max 100)');
+    await app.locator('#of-q').fill('');
+    // an offer without a benefit counts as an offer only
+    await app.locator('#of-cat').selectOption('Service');
+    await app.locator('#of-table tr[data-ofkey]:not([hidden]) input').check();
+    await expect(app.locator('#of-count')).toHaveText('2 offers - 2 benefits (max 100)');
+    // Paste IDs adds by id and says what it did not find
+    await app.locator('[data-oftab="paste"]').click();
+    await app.locator('#of-paste').fill('OFR-1071, OFR-9999');
+    await app.locator('#of-pasteadd').click();
+    await expect(app.locator('#of-pastemsg')).toHaveText('1 offer added · not found: OFR-9999');
+    // Done shows the ranked list
+    await app.locator('#of-done').click();
+    await expect(app.locator('#camp-card td[data-benefit]')).toHaveText(['+10% top-up bonus · 7 days', '+15% top-up bonus · 3 days', 'No benefits', '1 GB + 100 min gift · 14 days']);
+    await app.locator('#camp-card [data-rmo="0"]').click();
+    await app.locator('#camp-card [data-rmo="0"]').click();
+    expect(await app.evaluate(() => campDraft.offers)).toEqual(['OFR-1060', 'OFR-1071']);
+    await app.locator('#of-edit').click();
+    await expect(app.locator('#of-table')).toBeVisible();
+  });
+
+  test('Calculate shows its result in the Target audience box (C41)', async ({ app }) => {
+    await app.evaluate(() => { showView('campaigns'); campOpen('433'); campStep = 1; renderCampaigns(); });
+    await expect(app.locator('#tg-result')).toBeHidden();
+    await app.locator('#tg-calc').click();
+    await expect(app.locator('#tg-result .tgres-main b')).toHaveText('12');
+    await expect(app.locator('#tg-result')).toContainText('customers will be reached');
+    await expect(app.locator('#tg-result')).toContainText('in the included segments');
+    await expect(app.locator('.toast', { hasText: 'calculated' })).toHaveCount(0);
+    // a change to the target marks the result as out of date
+    await app.locator('#camp-card [data-rm="1"]').click();
+    await expect(app.locator('#tg-result')).toContainText('The target changed');
   });
 
   test('stop and delete from the list; approval before the start date waits (C27)', async ({ app }) => {

@@ -128,6 +128,8 @@ const probe = () => {
     ['campaign-create', async () => { await page.click('.nav button[data-view="campaigns"]'); await page.click('#camp-new'); await page.click('[data-obj="Retention"]'); }],
     ['campaign-editor', async () => { await page.click('#cc-skip'); }],
     ['campaign-stepper-states', async () => { await page.fill('#camp-card input[data-k="name"]', 'Audit'); await page.click('.stepper button[data-step="1"]'); await page.click('.stepper button[data-step="3"]'); await page.click('#camp-goalchip'); }],
+    ['campaign-offer-select', async () => { await page.keyboard.press('Escape'); await page.evaluate(() => { campDraft.strategy = 'Manual'; campDraft.ofPick = true; campDraft.ofTab = 'search'; campStep = 2; renderCampaigns(); }); await page.waitForSelector('#of-table'); }],
+    ['campaign-target-calculated', async () => { await page.evaluate(() => { campStep = 1; renderCampaigns(); }); await page.click('#tg-calc'); await page.waitForTimeout(1000); }],
     ['campaign-rules-standard', async () => { await page.keyboard.press('Escape'); await page.click('.stepper button[data-step="4"]'); await page.click('[data-rmode="standard"]'); }],
     ['campaign-schedule-choice', async () => { await page.click('.stepper button[data-step="5"]'); }],
     ['campaign-summary-missing', async () => { await page.click('.stepper button[data-step="3"]'); await page.click('.stepper button[data-step="7"]'); }],
