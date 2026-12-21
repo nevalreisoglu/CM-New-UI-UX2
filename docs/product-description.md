@@ -31,7 +31,7 @@ what, in what order, with what feedback.
 
 | Role | What they do | What they see |
 | --- | --- | --- |
-| **Marketer** | Builds campaigns, journeys, segments, surveys and content. | Dashboard, Program, Campaign, Journey Builder, Segments, Surveys, Reports, Operation analysis, Journey Monitor. |
+| **Marketer** | Builds campaigns, journeys, segments, surveys and content. | Dashboard, Program, Campaign, Journey Builder, Segments, Reports, Operation analysis, Journey Monitor. |
 | **Approver** (checker) | Reviews and activates what marketers submit. | The same plan/operate pages (Operation analysis included), plus the approval actions. No audience, survey or content authoring. |
 | **Admin** | Configures the platform: channels, senders, rule defaults, form fields, templates, licences. | Everything, including Datamart, Parameters and Release & licences. |
 | **CMO / Executive** | Watches outcomes. | Dashboard, Program and Reports only. Never the build pages. |
@@ -490,7 +490,7 @@ are slices of that history.
 
 ---
 
-## 8e. Surveys (Audience & content)
+## 8e. Surveys (inside the campaign and the journey)
 
 **The principle: a native feedback capability inside ECM.** Surveys ran through LimeSurvey; answers stayed in another tool.
 Natively, responses land in the Event DataMart and become segmentable — the
@@ -501,9 +501,10 @@ detractors of last month are an audience like any other.
   telemarketing) has **Attach survey**; the journey Delivery step has the same
   control. SMS, e-mail and push get a personal `{{SURVEY_LINK}}` placeholder;
   In-App, Web Self Care and Chatbot render the questions inside the card.
-- **The list** is cards or a table, with search and filters, and a
-  **Templates** tab: ready-made surveys by use case and the ones a marketer
-  saves.
+- **There is no Surveys page** (decision SV8). **+ New survey** and **Edit**
+  beside *Attach survey* open the survey editor as a page of that campaign or
+  journey, with **Add to campaign** / **Add to journey** — the same pattern as
+  templates and the journey content page: content is created where it is used.
 - **A new survey** starts from scratch or from a template, then opens in the
   editor with five tabs: **Content** (pages, a thank-you page, and blocks —
   image, heading, text, button, divider, spacer, single choice, multiple

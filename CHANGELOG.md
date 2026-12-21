@@ -2,6 +2,9 @@
 
 Version numbers follow the published artifact versions.
 
+## v84 — 18 Dec 2026
+**No Surveys page** (decision SV8). The Surveys menu entry is removed. **+ New survey** and **Edit** beside *Attach survey* in a campaign's Channel & content step, and under *Survey* on a journey Delivery step, open the survey editor as a page of that campaign or journey, with **Add to campaign** / **Add to journey**, Cancel and a way back. *Open survey ›* in Operation analysis opens the same page. Tests: `tests/srv.js` covers the new flow; the navigation spec and the brand audit follow.
+
 ## v83 — 18 Dec 2026
 **Journey tab replaced by Journey Builder V2** (decision X15). The Journey Builder page is the journey team's builder, embedded in a shadow root on `#jbx-host` (`window.JBX`): versions with an approval flow, a step tree with **+** on every connection, three start types with recipes, Email / SMS / Push, Duration wait, Segment / Engagement / Shuffle split, Control group, Journey settings, Test send, history, undo / redo, minimap, full screen; **Journeys** and **Create journey** are dialogs.
 - Added to it: the steps **Offer**, **Next best offer**, **Parallel**, **External call** and **Call journey**; the channels **Web push** and **Web self-care**; **Approve & activate** / **Reject** for approvers; **Monitor**; **Create content** / **Edit content** (the journey content page, now with a content name); a survey on a Delivery step; **Preview on devices** in Test send.

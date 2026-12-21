@@ -38,8 +38,8 @@ Olgay Bey, then the customer.
 ## Architecture in one page
 
 - **Views** are switched by `data-view` on the left nav: `dashboard`, `programs`,
-  `campaigns`, `journeys`, `monitor`, `segmentation`, `surveys`, `offers`, `reports`,
-  `opsan` (Operation analysis), `policies`, `parameters`, `about`. There is no Decision API page (X13); there is no Templates page either (T6): templates are created and edited inside the campaign.
+  `campaigns`, `journeys`, `monitor`, `segmentation`, `offers`, `reports`,
+  `opsan` (Operation analysis), `policies`, `parameters`, `about`. There is no Decision API page (X13) and no Surveys menu entry (SV8: the `surveys` view is opened by `srvOpen` from a campaign or a journey, never from the menu); there is no Templates page either (T6): templates are created and edited inside the campaign.
   Parameters is four sections, one shown at a time (`parSec`, `parGo`, `#par-subnav [data-sec]`, P3); Category and Sub Category are `CAMP_CFG` switches (`cfgCat`, `cfgSub`, C39). Each has a `render<View>()` function.
 - **Roles** — `marketer`, `approver`, `admin`, `cmo` — are applied by `applyRole()`
   reading `data-roles` attributes. Every new screen or control must declare its roles.
@@ -71,9 +71,10 @@ Olgay Bey, then the customer.
   grid (`OPS_COLS`, `opsGridHtml`). Its rows come from `opsData()`, a seeded 90-day history.
   Elimination reasons are `ELIM_REASONS`, shared with the dashboard funnel.
 - **Surveys** are content: attached per channel as `plan.survey` or on a journey
-  Delivery step (`cfg.survey`). The Surveys page is a self-contained module in a shadow root on
+  Delivery step (`cfg.survey`). The survey editor is a self-contained module in a shadow root on
   `#srv-card` (`window.SRVX`, template `#srvx-tpl`, second `<script>`; decision SV7) — tests reach
-  it with `#srv-card …` selectors. It rebuilds the app's `SURVEYS` on save (`sync`); results are in
+  it with `#srv-card …` selectors. It has no menu entry (SV8): `srvOpen({from,id,what,target,done})` shows it with the `#srvx-top` bar
+  (Back · Cancel · Add), `srvAdd` hands the saved survey back through `done(id)`. It rebuilds the app's `SURVEYS` on save (`sync`); results are in
   the module and in the Surveys tab of Operation analysis.
 - **Journey Builder** is a self-contained module in a shadow root on `#jbx-host` (`window.JBX`, template `#jbx-tpl`,
   last `<script>`; decision X15) — tests reach it with `#jbx-host …` selectors and `JBX.state()` / `JBX.cur()` / `JBX.select(id)`.
