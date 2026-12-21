@@ -377,15 +377,37 @@ and excluded; the global exclusion lists are on their own line underneath —
 not add them. Exclusion lists are channel-scoped — excluding by SMS does not
 exclude by e-mail.
 
+**Calculate** works out the target and shows the result in the same box,
+above the prioritization column: how many customers will be reached, and how
+that number comes about — in the included segments, removed by your exclude
+segments, removed by global exclusion lists. If you change the target
+afterwards, the box says the result is out of date until you press Calculate
+again.
+
 **+ New segment…** here takes you to Segments; save it and come back, and it is
 in the list.
 
 #### 3 · Offer / NBO
 
-Name the offers, or set the strategy to **NBO** and let Next Best Offer decide.
-The table shows each offer's **Benefit** — its discount, bonus or gift, as
-defined on the offer; you do not choose a benefit separately. Optional for Information, Event and
-Survey campaigns.
+Choose **Manual offer setup** to pick the offers yourself, or **Next Best
+Offer** to let the decisioning pick one per customer. Optional for
+Information, Event and Survey campaigns.
+
+With Manual, **Campaign Offers** lists the catalogue, one row per offer and
+benefit — the benefit is the discount, bonus or gift defined on the offer, so
+an offer with two benefits is listed twice and one without reads *No
+benefits*.
+
+- **Search & Select** — narrow the table with **All brands**, **All
+  categories** and the search box (offer name, offer ID, benefit name or
+  benefit ID), then tick the rows. The box in the header ticks everything
+  shown.
+- **Paste IDs** — paste offer IDs separated by a comma, a space or a new line
+  and press **Add offers**; the line beside the button says how many were
+  added and which IDs were not found.
+- The counter at the top right reads *n offers - n benefits (max 100)*.
+- **Done** shows what you chose as a ranked list: **↑** moves a row up,
+  **Remove** takes it out, **Edit selection** opens the table again.
 
 **Promo code** — with offers you picked yourself, turn the switch on to give
 the customer a code to claim the offer (with Next Best Offer there is none,

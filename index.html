@@ -886,6 +886,27 @@ body{font-size:14px;line-height:1.43}
 .btn.outline{border-color:var(--line);color:var(--ink)}
 .hintline{font-size:12.5px}
 .note{font-size:12.5px;border-left:3px solid var(--warn)}
+.ofhead{display:flex;align-items:center;gap:10px;margin:10px 20px 6px;padding-left:10px;border-left:3px solid var(--orange)}
+.ofhead .grow{flex:1}
+.offilters{display:grid;grid-template-columns:minmax(150px,1fr) minmax(150px,1fr) 2fr;gap:8px;padding:0 20px 10px}
+.offilters select,.offilters input{height:36px}
+.offilters input{padding:0 10px;border:1px solid var(--line);border-radius:4px}
+#camp-card td.mono{white-space:nowrap}
+.ofscroll{max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:6px}
+.ofscroll .tbl thead th{position:sticky;top:0;z-index:1}
+.ofscroll .tbl tr:last-child td{border-bottom:0}
+.tgres{border-top:1px solid var(--line-2);background:var(--ok-soft);padding:10px 12px}
+.tgres.flash{animation:tgresin .9s ease-out}
+@keyframes tgresin{from{background:#BFE3C1}to{background:var(--ok-soft)}}
+.tgres-main{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;color:var(--ink)}
+.tgres-main b{font-size:22px;line-height:28px;font-weight:700;font-variant-numeric:tabular-nums}
+.tgres-main span{font-size:14px;font-weight:500}
+.tgres-main small{margin-left:auto;color:var(--ink-2);font-size:12px}
+.tgres-steps{display:flex;gap:6px 18px;flex-wrap:wrap;margin-top:6px;font-size:12.5px;color:var(--ink-2)}
+.tgres-steps b{color:var(--ink);font-variant-numeric:tabular-nums}
+.tgres-steps .res b{color:var(--ok)}
+.tgres-stale{font-size:12.5px;color:var(--ink-2)}
+.tgres:has(.tgres-stale){background:var(--surface-2)}
 .kpi{font-size:12.5px}
 .tabs button{font-size:14px;line-height:20px;padding:9px 14px}
 .subnav button{font-size:13px}
@@ -2043,15 +2064,37 @@ and excluded; the global exclusion lists are on their own line underneath —
 not add them. Exclusion lists are channel-scoped — excluding by SMS does not
 exclude by e-mail.
 
+**Calculate** works out the target and shows the result in the same box,
+above the prioritization column: how many customers will be reached, and how
+that number comes about — in the included segments, removed by your exclude
+segments, removed by global exclusion lists. If you change the target
+afterwards, the box says the result is out of date until you press Calculate
+again.
+
 **+ New segment…** here takes you to Segments; save it and come back, and it is
 in the list.
 
 #### 3 · Offer / NBO
 
-Name the offers, or set the strategy to **NBO** and let Next Best Offer decide.
-The table shows each offer's **Benefit** — its discount, bonus or gift, as
-defined on the offer; you do not choose a benefit separately. Optional for Information, Event and
-Survey campaigns.
+Choose **Manual offer setup** to pick the offers yourself, or **Next Best
+Offer** to let the decisioning pick one per customer. Optional for
+Information, Event and Survey campaigns.
+
+With Manual, **Campaign Offers** lists the catalogue, one row per offer and
+benefit — the benefit is the discount, bonus or gift defined on the offer, so
+an offer with two benefits is listed twice and one without reads *No
+benefits*.
+
+- **Search & Select** — narrow the table with **All brands**, **All
+  categories** and the search box (offer name, offer ID, benefit name or
+  benefit ID), then tick the rows. The box in the header ticks everything
+  shown.
+- **Paste IDs** — paste offer IDs separated by a comma, a space or a new line
+  and press **Add offers**; the line beside the button says how many were
+  added and which IDs were not found.
+- The counter at the top right reads *n offers - n benefits (max 100)*.
+- **Done** shows what you chose as a ranked list: **↑** moves a row up,
+  **Remove** takes it out, **Edit selection** opens the table again.
 
 **Promo code** — with offers you picked yourself, turn the switch on to give
 the customer a code to claim the offer (with Next Best Offer there is none,
@@ -3678,6 +3721,48 @@ const OFFERS = [
 /* the benefit of an offer is its discount or gift — what the customer gets (decision C32) */
 const OFFER_BENEFIT={'OFR-1042':'+10% top-up bonus · 7 days','OFR-1043':'5 GB extra data · 30 days','OFR-1051':'First month free · 30 days','OFR-1060':'Set by the agent on the call','OFR-1071':'1 GB + 100 min gift · 14 days'};
 const offerBenefit=o=>o.benefit||OFFER_BENEFIT[o.id]||'—';
+  /* Offer selection as in the current ECM (decision C42): one row per offer and benefit, ticked in a table.
+     c.offerRows holds the ticked rows in rank order; c.offers (the offer ids) is kept in step for everything else. */
+  const OFFER_META={
+    'OFR-1042':{brand:'Demo Telco',cat:'Bonus',benefits:[{id:'6001605',name:'+10% top-up bonus · 7 days'},{id:'6001606',name:'+15% top-up bonus · 3 days'}]},
+    'OFR-1043':{brand:'Demo Telco',cat:'Add-on',benefits:[{id:'6001610',name:'5 GB extra data · 30 days'},{id:'6001611',name:'5 GB extra data · 30 days, 20% off'}]},
+    'OFR-1051':{brand:'Demo Telco',cat:'Plan',benefits:[{id:'6001620',name:'First month free · 30 days'},{id:'6001621',name:'50% off for 3 months'}]},
+    'OFR-1060':{brand:'Demo Telco',cat:'Service',benefits:[]},
+    'OFR-1071':{brand:'Demo Telco Youth',cat:'Plan',benefits:[{id:'6001630',name:'1 GB + 100 min gift · 14 days'}]}};
+  const OF_MAX=100;
+  function ofCatalog(){ return OFFERS.flatMap(o=>{ const m=OFFER_META[o.id]||{brand:'Demo Telco',cat:'Plan',benefits:[]}; return (m.benefits.length?m.benefits:[null]).map(b=>({key:o.id+'|'+(b?b.id:''),o,brand:m.brand,cat:m.cat,b})); }); }
+  function ofRows(c){ const cat=ofCatalog(); let rows=(c.offerRows||[]).filter(k=>cat.some(r=>r.key===k)&&(c.offers||[]).includes(k.split('|')[0]));
+    (c.offers||[]).forEach(id=>{ if(!rows.some(k=>k.split('|')[0]===id)){ const r=cat.find(x=>x.o.id===id); if(r) rows.push(r.key); } }); c.offerRows=rows; return rows; }
+  function ofSync(c){ c.offers=[...new Set((c.offerRows||[]).map(k=>k.split('|')[0]))]; }
+  function ofCountTxt(c){ const rows=ofRows(c); const b=rows.filter(k=>k.split('|')[1]).length; return `${c.offers.length} offer${c.offers.length===1?'':'s'} - ${b} benefit${b===1?'':'s'} (max ${OF_MAX})`; }
+  function ofMatch(r,c){ const q=(c.ofQ||'').trim().toLowerCase(); return (!c.ofBrand||r.brand===c.ofBrand)&&(!c.ofCat||r.cat===c.ofCat)&&(!q||[r.o.id,r.o.name,r.b?r.b.id:'',r.b?r.b.name:''].some(v=>String(v).toLowerCase().includes(q))); }
+  function ofManualHtml(c){ const cat=ofCatalog(), rows=ofRows(c), pick=(c.ofPick===undefined?(c.ofPick=!rows.length):c.ofPick), tab=c.ofTab||'search';
+    const head=`<div class="ofhead"><div class="h4" style="padding:0">Campaign Offers</div><span class="grow"></span><span class="pill warn" id="of-count">${ofCountTxt(c)}</span>${pick?'<button class="btn primary sm" id="of-done">✓ Done</button>':'<button class="btn outline sm" id="of-edit">Edit selection</button>'}</div>`;
+    if(!pick) return head+`<div class="padx"><table class="tbl"><thead><tr><th style="width:56px">Order</th><th>Offer ID</th><th>Offer Name</th><th>Brand</th><th>Category</th><th>Benefit ID</th><th>Benefit Name ${tip('What the customer gets with the offer: its discount, bonus or gift, as defined on the offer.')}</th><th style="width:120px">Actions</th></tr></thead><tbody>${rows.map((k,i)=>{ const r=cat.find(x=>x.key===k); return `<tr><td class="num">${i+1}</td><td class="mono">${r.o.id}</td><td><b>${esc(r.o.name)}</b></td><td>${esc(r.brand)}</td><td>${esc(r.cat)}</td><td class="mono">${r.b?r.b.id:'-'}</td><td data-benefit>${r.b?esc(r.b.name):'No benefits'}</td><td><span class="act"><button class="btn sm outline" data-upo="${i}" ${i===0?'disabled':''} title="Move up">↑</button><button class="btn sm outline" data-rmo="${i}">Remove</button></span></td></tr>`; }).join('')||'<tr><td colspan="8" class="empty">No offer yet. Press <b>Edit selection</b> and tick what the customer gets.</td></tr>'}</tbody></table></div>`;
+    const brands=[...new Set(cat.map(r=>r.brand))], cats=[...new Set(cat.map(r=>r.cat))];
+    return head+`<div class="chtabs" id="of-tabs" role="tablist"><button role="tab" data-oftab="search" class="${tab==='search'?'on':''}" aria-selected="${tab==='search'}">Search &amp; Select</button><button role="tab" data-oftab="paste" class="${tab==='paste'?'on':''}" aria-selected="${tab==='paste'}">Paste IDs</button></div>
+    ${tab==='paste'?`<div class="padx"><div class="fld"><label for="of-paste">Offer IDs</label><textarea id="of-paste" rows="4" placeholder="OFR-1042, OFR-1043 …"></textarea><small style="color:var(--ink-2)">Separate the IDs with a comma, a space or a new line. Each offer is added with its first benefit.</small></div><div style="margin-top:8px;display:flex;gap:10px;align-items:center"><button class="btn primary sm" id="of-pasteadd">Add offers</button><span id="of-pastemsg" role="status" style="font-size:12.5px;color:var(--ink-2)"></span></div></div>`
+    :`<div class="offilters"><select id="of-brand" aria-label="Brand"><option value="">All brands</option>${brands.map(x=>`<option ${c.ofBrand===x?'selected':''}>${esc(x)}</option>`).join('')}</select><select id="of-cat" aria-label="Category"><option value="">All categories</option>${cats.map(x=>`<option ${c.ofCat===x?'selected':''}>${esc(x)}</option>`).join('')}</select><input id="of-q" type="search" value="${esc(c.ofQ||'')}" placeholder="Search by offer name, offer ID, benefit name or benefit ID…" aria-label="Search offers"></div>
+    <div class="padx"><div class="ofscroll"><table class="tbl" id="of-table"><thead><tr><th style="width:40px"><input type="checkbox" id="of-all" aria-label="Select all shown"></th><th>Offer ID</th><th>Offer Name</th><th>Brand</th><th>Category</th><th>Benefit ID</th><th>Benefit Name</th></tr></thead><tbody>${cat.map(r=>`<tr data-ofkey="${r.key}" ${ofMatch(r,c)?'':'hidden'}><td><input type="checkbox" data-ofrow="${r.key}" ${rows.includes(r.key)?'checked':''} aria-label="${esc(r.o.name)}${r.b?' — '+esc(r.b.name):''}"></td><td class="mono">${r.o.id}</td><td>${esc(r.o.name)}</td><td>${esc(r.brand)}</td><td>${esc(r.cat)}</td><td class="mono">${r.b?r.b.id:'-'}</td><td data-benefit>${r.b?esc(r.b.name):'No benefits'}</td></tr>`).join('')}<tr id="of-none" ${cat.some(r=>ofMatch(r,c))?'hidden':''}><td colspan="7" class="empty">No offer matches these filters.</td></tr></tbody></table></div></div>`}`; }
+  function ofBind(card,c,rr){ const g=id=>card.querySelector('#'+id), cat=ofCatalog();
+    card.querySelectorAll('[data-oftab]').forEach(b=>b.onclick=()=>{ c.ofTab=b.dataset.oftab; rr(); });
+    if(g('of-done')) g('of-done').onclick=()=>{ c.ofPick=false; rr(); };
+    if(g('of-edit')) g('of-edit').onclick=()=>{ c.ofPick=true; c.ofTab='search'; rr(); };
+    card.querySelectorAll('[data-rmo]').forEach(b=>b.onclick=()=>{ ofRows(c).splice(+b.dataset.rmo,1); ofSync(c); rr(); });
+    card.querySelectorAll('[data-upo]').forEach(b=>b.onclick=()=>{ const r=ofRows(c), i=+b.dataset.upo; if(i>0){ [r[i-1],r[i]]=[r[i],r[i-1]]; ofSync(c); rr(); } });
+    const shown=()=>[...card.querySelectorAll('#of-table tr[data-ofkey]:not([hidden])')];
+    const sync=()=>{ ofSync(c); if(g('of-count')) g('of-count').textContent=ofCountTxt(c); const all=g('of-all'); if(all){ const v=shown(), n=v.filter(tr=>tr.querySelector('input').checked).length; all.checked=v.length>0&&n===v.length; all.indeterminate=n>0&&n<v.length; } campStepSync(card); };
+    const filter=()=>{ let any=false; card.querySelectorAll('#of-table tr[data-ofkey]').forEach(tr=>{ const ok=ofMatch(cat.find(r=>r.key===tr.dataset.ofkey),c); tr.hidden=!ok; any=any||ok; }); if(g('of-none')) g('of-none').hidden=any; sync(); };
+    if(g('of-brand')) g('of-brand').onchange=e=>{ c.ofBrand=e.target.value; filter(); };
+    if(g('of-cat')) g('of-cat').onchange=e=>{ c.ofCat=e.target.value; filter(); };
+    if(g('of-q')) g('of-q').oninput=e=>{ c.ofQ=e.target.value; filter(); };
+    const set=(key,on)=>{ const r=ofRows(c), i=r.indexOf(key); if(on&&i<0){ if(r.length>=OF_MAX) return false; r.push(key); } if(!on&&i>=0) r.splice(i,1); ofSync(c); return true; };
+    card.querySelectorAll('[data-ofrow]').forEach(x=>x.onchange=()=>{ if(!set(x.dataset.ofrow,x.checked)) x.checked=false; sync(); });
+    if(g('of-all')){ g('of-all').onchange=e=>{ shown().forEach(tr=>{ const x=tr.querySelector('input'); x.checked=e.target.checked&&set(tr.dataset.ofkey,true); if(!e.target.checked) set(tr.dataset.ofkey,false); }); sync(); }; sync(); }
+    if(g('of-pasteadd')) g('of-pasteadd').onclick=()=>{ const ids=[...new Set(g('of-paste').value.split(/[\s,;]+/).map(x=>x.trim().toUpperCase()).filter(Boolean))]; if(!ids.length){ g('of-pastemsg').textContent='Paste at least one offer ID.'; return; }
+      let add=0; const miss=[]; ids.forEach(id=>{ const r=cat.find(x=>x.o.id===id); if(!r) miss.push(id); else if(!c.offers.includes(id)&&set(r.key,true)){ add++; ofSync(c); } });
+      c.ofPasteMsg=`${add} offer${add===1?'':'s'} added`+(miss.length?` · not found: ${miss.join(', ')}`:''); rr(); };
+    if(g('of-pastemsg')&&c.ofPasteMsg){ g('of-pastemsg').textContent=c.ofPasteMsg; c.ofPasteMsg=''; } }
 
 const JOURNEYS = [
   {id:'JRN-20', name:'Balance low — instant top-up nudge', desc:'Event-only demo journey with second-based timers', status:'Active', version:1, created:'2026-09-10', createdBy:DEMO_USERS.me,
@@ -3832,6 +3917,25 @@ const CAMP_CGS=['No Control Group','5% Control Group','10% Control Group','Exact
 const CAMP_PRESEND=['1 day','3 days','7 days','30 days','60 days','90 days','365 days'];
 /* meeting 3 follow-up: pre-sent period is a communication-rule default set by the admin, not a per-campaign field */
 const RULE_DEFAULTS={presend:'1 day',cooldown:{sms:'1 day',isms:'1 day',mms:'1 day',email:'3 days',whatsapp:'1 day',order:'—',push:'1 day',webpush:'1 day',tm:'7 days',inapp:'—',wsc:'—',chatbot:'—'},overlap:'1 Information · 1 Offer / day'};
+/* Calculate on Targeting: the result is shown in the Target audience box, not in a toast */
+function campCalcSig(c){ return JSON.stringify([c.type,(c.channels||[]).slice().sort(),(c.lists||[]).map(l=>l.id+l.mode),c.sortCol||'',c.sortDir||'']); }
+function campCalc(c){
+  const r=campAudience(c), o={sig:campCalcSig(c),count:r.count,at:new Date().toTimeString().slice(0,5)};
+  if(r.count===null) return o;
+  const inc=new Set(), own=new Set(), glob=new Set(excludedCids(c.channels));
+  if(c.type==='Universal'&&!campHasTarget(c)) DATAMART_ROWS.forEach(x=>inc.add(x.CUSTOMER_ID));
+  else (c.lists||[]).forEach(l=>{ const m=MLS.find(x=>x.id===l.id); if(!m) return; evalML(m).ids.forEach(i=>(l.mode==='Include'?inc:own).add(i)); });
+  let a=0,b=0; inc.forEach(i=>{ if(own.has(i)) a++; else if(glob.has(i)) b++; });
+  o.inc=inc.size; o.own=a; o.glob=b; return o;
+}
+function campCalcHtml(c){
+  const k=c.calc; if(!k) return '';
+  if(k.sig!==campCalcSig(c)) return `<div class="tgres-stale">The target changed since the last calculation. Press <b>Calculate</b> to refresh the result.</div>`;
+  if(k.count===null) return `<div class="tgres-main"><b>Event-driven</b><span>customers enter as the event happens — there is no fixed count</span></div>`;
+  const pr=c.sortCol?` · send order: ${esc(c.sortCol)}${c.sortDir?' ('+esc(c.sortDir.toLowerCase())+')':''}`:'';
+  return `<div class="tgres-main"><b>${k.count}</b><span>customer${k.count===1?'':'s'} will be reached</span><small>Calculated at ${k.at}${pr}</small></div>
+    <div class="tgres-steps"><span><b>${k.inc}</b> in the included segments</span><span><b>− ${k.own}</b> removed by your exclude segments</span><span><b>− ${k.glob}</b> removed by global exclusion lists</span><span class="res"><b>= ${k.count}</b> to reach</span></div>`;
+}
 function campAudience(c){
   if(c.eventDriven) return {count:null,inc:0,exc:0};
   if(c.type==='Universal'&&!campHasTarget(c)){ const ex=new Set(excludedCids(c.channels)); const all=[...new Set(DATAMART_ROWS.map(r=>r.CUSTOMER_ID))]; return {count:all.filter(i=>!ex.has(i)).length,inc:all.length,exc:ex.size}; }
@@ -5495,17 +5599,17 @@ function renderCampDetail(card){
       <div class="box"><div class="bh">Target audience ${tip(TIPS.target)}<span class="kpi" style="margin-left:auto;font-weight:400;text-align:right"><b id="tg-count">${a.count===null?'—':a.count}</b> customers · includes ${c.lists.filter(l=>l.mode==='Include').length} · excludes ${c.lists.filter(l=>l.mode==='Exclude').length}${(()=>{ const g=MLS.filter(m=>m.excl&&m.status==='Active'&&exclApplies(m,c.channels)).length; return g?`<br><small style="color:var(--ink-2)">+ ${g} global exclusion list${g===1?' is':'s are'} applied at send, per channel</small>`:''; })()}</span></div>
         <div style="overflow:auto;flex:1"><table class="tbl" style="table-layout:fixed"><thead><tr><th style="width:30px">#</th><th>Segment</th><th style="width:76px">Rule</th><th style="width:54px">Count</th><th style="width:54px">So far</th><th style="width:78px"></th></tr></thead>
         <tbody>${c.lists.map((l,i)=>{ const m=MLS.find(x=>x.id===l.id); if(!m) return ''; const part=campAudience({type:c.type,eventDriven:c.eventDriven,channels:c.channels,lists:c.lists.slice(0,i+1)}); return `<tr><td class="num">${i+1}</td><td style="overflow:hidden"><b>${esc(m.name)}</b><br><small style="color:var(--ink-3)">${m.id} · ${esc(m.group)}${m.excl?' · exclusion list':''}</small></td><td><span class="pill ${l.mode==='Include'?'ok':'bad'}">${l.mode}</span></td><td class="num">${evalML(m).count}</td><td class="num">${part.count}</td><td><span class="act"><button class="btn sm outline" data-up="${i}" ${i===0?'disabled':''} title="Move up">↑</button><button class="btn sm outline" data-rm="${i}" title="Remove from target">×</button></span></td></tr>`; }).join('')||'<tr><td colspan="6" class="empty">No one to reach yet. Use <b>Include</b> on the left to add a segment.</td></tr>'}</tbody></table></div>
+        <div id="tg-result" class="tgres" role="status" aria-live="polite" ${campCalcHtml(c)?'':'hidden'}>${campCalcHtml(c)}</div>
         <div style="padding:8px 10px;display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;border-top:1px solid var(--line-2)"><div class="fld" style="min-width:170px"><label>Prioritization column ${tip(TIPS.sortCol)}</label><select data-k="sortCol"><option value="">—</option>${DM_COLS.filter(x=>x.t==='num'||x.t==='date').map(x=>`<option ${c.sortCol===x.k?'selected':''}>${x.k}</option>`).join('')}</select></div><div class="fld" style="min-width:120px"><label>Sort</label><select data-k="sortDir"><option value="">—</option><option ${c.sortDir==='Ascending'?'selected':''}>Ascending</option><option ${c.sortDir==='Descending'?'selected':''}>Descending</option></select></div><div class="grow"></div><button class="btn primary sm" id="tg-calc">Calculate</button></div>
       </div>
     </div>
     <div class="note" style="margin:12px 20px 0">Order matters: segments are applied top to bottom; global exclusion lists (Segments › exclusion) are always applied last, per channel. The prioritization column decides who gets the send first when channel capacity is limited.</div>`; }
   else if(campStep===2){ body=`<div class="h4" style="padding-top:12px">Offer strategy <span style="font-weight:400;color:var(--ink-2)">— how offers are delivered to the audience</span></div>
     <div class="tcards">
-      <button class="tcard ${c.strategy==='Manual'?'on':''}" data-strat="Manual"><span class="ico">☰</span><span><b>Manual offer setup</b><small>Pick offers and rank them by priority.</small></span>${c.strategy==='Manual'?'<span class="chk">✔</span>':''}</button>
-      <button class="tcard ${c.strategy==='NBO'?'on':''}" data-strat="NBO"><span class="ico">✦</span><span><b>Next Best Offer</b><small>Digital Twin picks the most suitable offer per customer.</small></span>${c.strategy==='NBO'?'<span class="chk">✔</span>':''}</button>
+      <button class="tcard ${c.strategy==='Manual'?'on':''}" data-strat="Manual"><span class="ico">☰</span><span><b>Manual offer setup</b><small>Define a static list of offers and manually rank them by priority.</small></span>${c.strategy==='Manual'?'<span class="chk">✔</span>':''}</button>
+      <button class="tcard ${c.strategy==='NBO'?'on':''}" data-strat="NBO"><span class="ico">✦</span><span><b>Next Best Offer</b><small>Digital Twin finds and delivers the most suitable offer for each customer.</small></span>${c.strategy==='NBO'?'<span class="chk">✔</span>':''}</button>
     </div>
-    ${c.strategy==='Manual'?`<div class="toolrow" style="align-items:flex-end"><div class="fld" style="min-width:320px;flex:1"><label class="req">Offer</label><select id="of-offer">${OFFERS.filter(o=>!c.offers.includes(o.id)).map(o=>`<option value="${o.id}">${o.id} · ${esc(o.name)} — ${esc(o.catalog)}</option>`).join('')}</select></div><button class="btn primary sm" id="of-add" style="white-space:nowrap">+ Add offer</button></div>
-    <div class="padx"><table class="tbl"><thead><tr><th>Order</th><th>Offer</th><th>Benefit ${tip('What the customer gets: the offer\'s discount, bonus or gift. It is defined on the offer, not chosen per campaign.')}</th><th>Catalog offering</th><th>Priority</th><th>Eligibility <span style="font-weight:400;color:var(--ink-3)">(defined on the offer / BSS)</span></th><th>Actions</th></tr></thead><tbody>${c.offers.map((id,i)=>{ const o=OFFERS.find(x=>x.id===id); if(!o) return ''; return `<tr><td class="num">${i+1}</td><td><b>${o.id}</b> · ${esc(o.name)}</td><td data-benefit>${esc(offerBenefit(o))}</td><td class="mono">${esc(o.catalog)}</td><td class="num">${o.priority}</td><td>${o.eligibility.map(e=>`<span class="chip">${e.join(' ')}</span>`).join(' ')}</td><td><button class="btn sm outline" data-rmo="${i}">Remove</button></td></tr>`; }).join('')||'<tr><td colspan="7" class="empty">No offer yet. Choose what the customer gets and add it here.</td></tr>'}</tbody></table></div>`
+    ${c.strategy==='Manual'?ofManualHtml(c)
     :`<div class="form2"><div class="fld"><label>Candidate offers</label><select data-k="nboScope">${NBO_SCOPES.map(x=>`<option ${c.nboScope===x?'selected':''}>${x}</option>`).join('')}</select></div><div class="fld"><label>Minimum score</label><select data-k="nboMin">${NBO_MIN.map(x=>`<option ${c.nboMin===x?'selected':''}>${x}</option>`).join('')}</select></div><div class="fld"><label>Fallback offer</label><select data-k="nboFallback">${OFFERS.map(o=>`<option value="${o.id}" ${c.nboFallback===o.id?'selected':''}>${o.id} · ${esc(o.name)}</option>`).join('')}</select></div><div class="fld"><label>Business Assurance</label><select data-k="nboBa"><option>On — check eligibility & region before send</option><option>Off</option></select></div><div class="note span2">Digital Twin scores each customer against the candidate offers at run time; the chosen offer and its score are written to the delivery result.</div></div>`}
 ${c.strategy==='NBO'?'':promoBoxHtml(c)}`; }
   else if(campStep===3){ syncPlans(c); body=campContentHtml(c); }
@@ -5575,15 +5679,14 @@ ${c.strategy==='NBO'?'':promoBoxHtml(c)}`; }
     g('tg-grp').onchange=e=>{ tgGrp=e.target.value; renderCampDetail(card); };
     card.querySelectorAll('[data-tgadd]').forEach(b=>b.onclick=()=>{ if(c.lists.some(l=>l.id===b.dataset.tgadd)) return; c.lists.push({id:b.dataset.tgadd,mode:b.dataset.mode}); renderCampDetail(card); });
     g('tg-newseg').onclick=()=>{ showView('segmentation'); segLoad(null); toast('New segment','Save it, then come back to the campaign — it will be in the list.'); };
-    g('tg-calc').onclick=()=>{ const r=campAudience(c); g('tg-count').textContent=r.count===null?'event-driven':r.count; toast('Target audience calculated',`${r.count} customers after include/exclude and global exclusion lists.`); };
+    g('tg-calc').onclick=()=>{ const r=campAudience(c); g('tg-count').textContent=r.count===null?'event-driven':r.count; c.calc=campCalc(c); const b=g('tg-result'); b.innerHTML=campCalcHtml(c); b.hidden=false; b.classList.remove('flash'); void b.offsetWidth; b.classList.add('flash'); b.scrollIntoView({block:'nearest'}); };
     card.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{ c.lists.splice(+b.dataset.rm,1); renderCampDetail(card); });
     card.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{ const i=+b.dataset.up; if(i>0){ const t=c.lists[i]; c.lists[i]=c.lists[i-1]; c.lists[i-1]=t; renderCampDetail(card); } }); }
   if(campStep===2){ const pr=promoOf(c), rr=()=>renderCampDetail(card);
     if(g('promo-on')) g('promo-on').onclick=()=>{ pr.on=!pr.on; rr(); }; card.querySelectorAll('[data-pkind]').forEach(b=>b.onclick=()=>{ if(pr.kind!==b.dataset.pkind){ pr.kind=b.dataset.pkind; pr.code=''; } rr(); });
     if(g('promo-code')) g('promo-code').onchange=e=>{ pr.code=e.target.value; rr(); }; if(g('promo-manage')) g('promo-manage').onclick=()=>promoManage(c,rr); if(g('promo-qty')) g('promo-qty').onchange=e=>{ const v=parseInt(e.target.value); pr.qty=v>0?v:''; rr(); };
     card.querySelectorAll('[data-strat]').forEach(b=>b.onclick=()=>{ c.strategy=b.dataset.strat; if(c.strategy==='NBO'){ c.nboScope=c.nboScope||NBO_SCOPES[0]; c.nboMin=c.nboMin||NBO_MIN[1]; c.nboFallback=c.nboFallback||OFFERS[0].id; } renderCampDetail(card); });
-    if(g('of-add')) g('of-add').onclick=()=>{ const v=g('of-offer').value; if(v&&!c.offers.includes(v)){ c.offers.push(v); renderCampDetail(card); } };
-    card.querySelectorAll('[data-rmo]').forEach(b=>b.onclick=()=>{ c.offers.splice(+b.dataset.rmo,1); renderCampDetail(card); });
+    ofBind(card,c,rr);
   }
   bindDelivery(card,c,campStep);
 }
@@ -7463,7 +7566,7 @@ const TOURS={
     advance:'next'},
    {id:'offer', view:'campaigns', before:()=>tourCampStep(2), target:'#camp-card .tcards', placement:'top',
     skipIf:()=>campDraft&&!campOffers(campDraft),
-    title:'What are we giving?', body:'<b>Manual</b> means you name the offers yourself. <b>Next Best Offer</b> hands the choice to the model, per customer. Pick an offer and add it.',
+    title:'What are we giving?', body:'<b>Manual</b> means you name the offers yourself. <b>Next Best Offer</b> hands the choice to the model, per customer. Tick an offer in the table.',
     advance:{until:()=>campDraft&&(campDraft.strategy==='NBO'||(campDraft.offers||[]).length>0)},
     sample:()=>{ const o=renewalOffer(); campDraft.strategy='Manual'; if(!campDraft.offers.includes(o)) campDraft.offers.push(o); tourRerenderCamp(); }},
    {id:'content', view:'campaigns', before:()=>tourCampStep(3), target:'#camp-card [data-slot="body"][data-v="A"]', placement:'right',
